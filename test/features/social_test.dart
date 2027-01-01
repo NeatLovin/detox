@@ -34,11 +34,11 @@ void main() {
 
     test('every stored value belongs to exactly one reaction', () {
       expect(
-        [for (final k in FeedReactionKind.values) ...k.values]..sort(),
+        [for (final k in FeedReactionKind.values) ...k.stored]..sort(),
         [...feedReactionValues]..sort(),
       );
       for (final k in FeedReactionKind.values) {
-        expect(k.values, contains(k.value));
+        expect(k.stored, contains(k.value));
       }
     });
 

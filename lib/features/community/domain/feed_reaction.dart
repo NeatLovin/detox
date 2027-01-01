@@ -13,16 +13,16 @@ enum FeedReactionKind {
   bravo('🔥', {'🔥', '👏', '😂'}),
   support('❤️', {'❤️', '💪'});
 
-  const FeedReactionKind(this.value, this.values);
+  const FeedReactionKind(this.value, this.stored);
 
   /// Value sent to the server.
   final String value;
 
   /// Values read as this reaction.
-  final Set<String> values;
+  final Set<String> stored;
 
   static FeedReactionKind? of(String? value) =>
-      FeedReactionKind.values.where((k) => k.values.contains(value)).firstOrNull;
+      FeedReactionKind.values.where((k) => k.stored.contains(value)).firstOrNull;
 }
 
 /// A relapse only gets support (same rule in SQL).

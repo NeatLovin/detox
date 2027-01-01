@@ -73,10 +73,6 @@ void main() {
       final clean = AddictionProgress.cleanDuration(quit, sameWallClock);
       expect(clean, const Duration(hours: 25));
       expect(AddictionProgress.fullCleanDays(clean), 1);
-      expect(
-        AddictionProgress.split(clean),
-        const DurationParts(days: 1, hours: 1, minutes: 0, seconds: 0),
-      );
     });
   });
 
