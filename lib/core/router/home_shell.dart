@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/gamification/presentation/engagement_providers.dart';
-import '../../features/gamification/presentation/level_up_dialog.dart';
+import '../../features/gamification/domain/leveling.dart';
 import '../../features/health/presentation/health_providers.dart';
 import '../../features/notifications/presentation/push_service.dart';
-import '../../features/quests/presentation/quest_providers.dart';
+import '../../features/profile/presentation/sharing_notice_screen.dart';
 import '../../features/updates/presentation/update_banner.dart';
 import '../l10n/l10n.dart';
 import '../session/session_providers.dart';
+import '../utils/clock.dart';
 import '../utils/day.dart';
+import 'tab_bar.dart';
 
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.shell});
@@ -23,24 +24,18 @@ class HomeShell extends ConsumerStatefulWidget {
 
 class _HomeShellState extends ConsumerState<HomeShell> {
   late final AppLifecycleListener _lifecycle;
-  String _day = dayKey(DateTime.now());
 
   @override
   void initState() {
     super.initState();
-    // Day-scoped data (pledge, quests) must roll over when the app comes back
-    // to the foreground on a new day.
     _lifecycle = AppLifecycleListener(onResume: _onResume);
   }
 
   void _onResume() {
     ref.invalidate(latestReleaseProvider);
     ref.invalidate(healthSyncProvider);
-    final today = dayKey(DateTime.now());
-    if (today == _day) return;
-    _day = today;
-    ref.invalidate(pledgedTodayProvider);
-    ref.invalidate(questLogsProvider);
+    // Today's pledge and habits roll over when the app comes back on a new day.
+    if (ref.read(todayProvider) != dayOf(DateTime.now())) ref.invalidate(todayProvider);
   }
 
   @override
@@ -49,54 +44,43 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     super.dispose();
   }
 
-  StatefulNavigationShell get shell => widget.shell;
-
   @override
   Widget build(BuildContext context) {
-    // Register this device for push notifications (once per session).
+    // Once per session: notifications, and habits read from Health Connect.
     ref.watch(pushSetupProvider);
+    ref.watch(healthSyncProvider);
     // A tapped notification opens its screen.
     ref.listen(pendingNotificationRouteProvider, (_, route) {
       if (route == null) return;
       ref.read(pendingNotificationRouteProvider.notifier).set(null);
       if (context.mounted) GoRouter.of(context).go(route);
     });
-    // Level-up celebration, wherever the XP came from (written server side).
+    // XP is written server side: a new level can come from anywhere.
     ref.listen(playerStatsProvider, (previous, next) {
       final level = next.value?.level;
-      if (level != null &&
-          isLevelUp(previousLevel: previous?.value?.level, nextLevel: level)) {
-        showLevelUpDialog(context, level);
+      if (level != null && isLevelUp(previousLevel: previous?.value?.level, nextLevel: level)) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(context.l10n.levelReached(level))));
       }
     });
+
+    final profile = ref.watch(currentProfileProvider).value;
+    if (profile != null && !profile.isPrivate && profile.historyVisible == null) {
+      return const SharingNoticeScreen();
+    }
+
     final l10n = context.l10n;
+    final shell = widget.shell;
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: (index) =>
+      bottomNavigationBar: DetoxTabBar(
+        selected: shell.currentIndex,
+        onSelected: (index) =>
             shell.goBranch(index, initialLocation: index == shell.currentIndex),
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home),
-            label: l10n.navHome,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.task_alt_outlined),
-            selectedIcon: const Icon(Icons.task_alt),
-            label: l10n.navQuests,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.leaderboard_outlined),
-            selectedIcon: const Icon(Icons.leaderboard),
-            label: l10n.navCommunity,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: l10n.navProfile,
-          ),
+        tabs: [
+          (TabIcon.day, l10n.navToday),
+          (TabIcon.calendar, l10n.navTracking),
+          (TabIcon.group, l10n.navGroup),
         ],
       ),
     );

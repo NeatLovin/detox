@@ -2,7 +2,7 @@ import 'package:intl/intl.dart';
 
 const _locale = 'fr_CH';
 
-String _capitalize(String text) =>
+String capitalize(String text) =>
     text.isEmpty ? text : '${text[0].toUpperCase()}${text.substring(1)}';
 
 /// "21 h 15"
@@ -17,15 +17,15 @@ String formatDateTime(DateTime value) =>
 
 /// "Mercredi 16 décembre"
 String formatDayLong(DateTime value) =>
-    _capitalize(DateFormat('EEEE d MMMM', _locale).format(value.toLocal()));
+    capitalize(DateFormat('EEEE d MMMM', _locale).format(value.toLocal()));
 
 /// "Décembre", with the year when it is not [today]'s.
-String formatMonth(DateTime month, DateTime today) => _capitalize(
+String formatMonth(DateTime month, DateTime today) => capitalize(
   DateFormat(month.year == today.year ? 'MMMM' : 'MMMM yyyy', _locale).format(month),
 );
 
 /// "Déc."
-String formatMonthShort(DateTime month) => _capitalize(DateFormat('MMM', _locale).format(month));
+String formatMonthShort(DateTime month) => capitalize(DateFormat('MMM', _locale).format(month));
 
 String formatChf(double amount) => '${NumberFormat('#,##0.00', _locale).format(amount)} CHF';
 

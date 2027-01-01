@@ -22,7 +22,6 @@ void main() {
       event('relapse', {'addiction_label': 'une addiction privée'}),
     );
     expect(text, contains('une addiction privée'));
-    expect(text, contains('Envoie-lui de la force 💪'));
   });
 
   test('milestone, level up, joined', () {
@@ -35,32 +34,32 @@ void main() {
           'addiction_label': 'Snus',
         }),
       ),
-      'Bob : 7 jours clean (Snus)',
+      'a tenu 7 jours sans rechute (Snus)',
     );
     expect(
       FeedTile.textFor(l10n, event('level_up', {'level': 4})),
-      'Bob passe niveau 4',
+      'passe au niveau 4',
     );
     expect(
       FeedTile.textFor(l10n, event('joined', {})),
-      'Bob a rejoint Detox 👋',
+      'a rejoint le groupe',
     );
   });
 
-  test('V1 events', () {
-    expect(FeedTile.textFor(l10n, event('pledge', {})), contains('Bob'));
+  test('pledge, badge, habits and sport', () {
+    expect(FeedTile.textFor(l10n, event('pledge', {})), 's’engage pour la journée');
     expect(
       FeedTile.textFor(l10n, event('badge', {'badge': 'streak_7'})),
-      'Bob débloque le badge « Une semaine »',
+      'a obtenu le badge « Une semaine »',
     );
-    expect(
-      FeedTile.textFor(l10n, event('sos', {'addiction_label': 'une addiction privée'})),
-      contains('une addiction privée'),
-    );
-    expect(
-      FeedTile.textFor(l10n, event('sos_support', {'emoji': '💪', 'to_username': 'Alice'})),
-      'Bob envoie 💪 à Alice',
-    );
+    expect(event('sport_done', {}).type, FeedEventType.sportDone);
+    expect(FeedTile.textFor(l10n, event('sport_done', {})), 'a fait son sport');
+  });
+
+  test('former SOS events are not shown', () {
+    for (final type in ['sos', 'sos_support', 'sos_resolved']) {
+      expect(event(type, {}).type, FeedEventType.unknown);
+    }
   });
 
   test('old squad events read as unknown, not as a crash', () {
@@ -70,6 +69,6 @@ void main() {
   test('unknown event types do not crash', () {
     final e = event('boss_raid', {});
     expect(e.type, FeedEventType.unknown);
-    expect(FeedTile.textFor(l10n, e), contains('Bob'));
+    expect(FeedTile.textFor(l10n, e), isEmpty);
   });
 }

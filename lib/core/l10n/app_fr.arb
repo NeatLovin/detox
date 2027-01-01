@@ -1,32 +1,22 @@
 {
   "@@locale": "fr",
   "appTitle": "Detox",
-  "envMissingTitle": "Configuration manquante",
-  "envMissingBody": "SUPABASE_URL et SUPABASE_ANON_KEY sont vides.\n\nCrée env.json à partir de env.example.json puis lance :\nflutter run --dart-define-from-file=env.json",
   "commonRetry": "Réessayer",
   "commonCancel": "Annuler",
   "commonSave": "Enregistrer",
   "commonContinue": "Continuer",
-  "commonBack": "Retour",
-  "commonCopy": "Copier",
-  "commonCopied": "Copié !",
-  "commonShare": "Partager",
   "commonRequired": "Requis",
   "commonInvalidNumber": "Nombre invalide",
-  "errorGeneric": "Oups, quelque chose a coincé. Réessaie.",
+  "errorGeneric": "Ça n’a pas marché. Réessaie dans un instant.",
   "errorNetwork": "Pas de connexion. Vérifie ton réseau.",
   "errorInvalidOtp": "Code invalide ou expiré.",
   "errorOtpRateLimit": "Trop de demandes. Attends un peu avant de redemander un code.",
   "errorUsernameTaken": "Ce pseudo est déjà pris.",
   "errorUsernameInvalid": "3 à 20 caractères : lettres, chiffres, . _ -",
-  "errorRelapseInFuture": "La date ne peut pas être dans le futur.",
-  "errorRelapseBeforeStreak": "Cette date est avant le début de ta série actuelle.",
-  "errorQuitDateInFuture": "La date d'arrêt ne peut pas être dans le futur.",
+  "errorRelapseInFuture": "Cette date est dans le futur.",
+  "errorQuitDateInFuture": "La date d’arrêt ne peut pas être dans le futur.",
   "errorAddictionArchived": "Cette addiction est archivée.",
-  "errorTooManyAddictions": "Maximum 6 addictions actives, dont 2 perso. Archive-en une pour en ajouter une autre.",
-  "navHome": "Accueil",
-  "navProfile": "Profil",
-  "authTagline": "Arrête avec tes potes.\nLevel up chaque jour.",
+  "errorTooManyAddictions": "6 addictions maximum, dont 2 personnalisées. Archives-en une pour en ajouter une autre.",
   "authEmailLabel": "Ton email",
   "authEmailInvalid": "Email invalide",
   "authSendCode": "Recevoir mon code",
@@ -50,9 +40,9 @@
       }
     }
   },
-  "authCodeResent": "Nouveau code envoyé 📬",
-  "authChangeEmail": "Changer d'email",
-  "onboardingStep": "Étape {current}/{total}",
+  "authCodeResent": "Nouveau code envoyé",
+  "authChangeEmail": "Changer d’email",
+  "onboardingStep": "Étape {current} sur {total}",
   "@onboardingStep": {
     "placeholders": {
       "current": {
@@ -63,31 +53,22 @@
       }
     }
   },
-  "onboardingProfileTitle": "Crée ton perso",
+  "onboardingProfileTitle": "Choisis ton pseudo",
   "onboardingUsernameLabel": "Pseudo",
-  "onboardingUsernameAvailable": "Dispo ✅",
-  "onboardingAvatarTitle": "Choisis ton avatar",
+  "onboardingUsernameAvailable": "Ce pseudo est libre.",
   "onboardingAddictionsTitle": "Tu arrêtes quoi ?",
-  "onboardingAddictionsSubtitle": "Choisis une ou plusieurs addictions. Tout reste modifiable plus tard.",
+  "onboardingAddictionsSubtitle": "Une ou plusieurs addictions. Tout se modifie plus tard.",
   "onboardingSelectAtLeastOne": "Choisis au moins une addiction.",
-  "onboardingFinish": "C'est parti 🚀",
+  "onboardingFinish": "Commencer",
   "addictionLabelField": "Nom",
   "addictionUnitField": "Unité",
   "addictionUnitCostField": "Coût par unité (CHF)",
-  "addictionBaselineField": "Conso de base par jour",
-  "addictionPrivateToggle": "Privée",
-  "addictionPrivateHint": "Les autres joueurs ne verront jamais cette addiction.",
-  "addictionQuitDateField": "Date d'arrêt",
-  "addictionXpPerDay": "+{xp} XP par jour clean",
-  "@addictionXpPerDay": {
-    "placeholders": {
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
+  "addictionBaselineField": "Consommation par jour",
+  "addictionPrivateToggle": "Addiction privée",
+  "addictionPrivateHint": "Le groupe ne la verra jamais.",
+  "addictionQuitDateField": "Date d’arrêt",
   "addictionFormNewTitle": "Nouvelle addiction",
-  "addictionFormEditTitle": "Modifier l'addiction",
+  "addictionFormEditTitle": "Modifier l’addiction",
   "addictionTypeLabel": "{type, select, porn{Porno} snus{Snus} cigarette{Cigarette} vape{Vape} weed{Beuh} alcohol{Alcool} sugar{Sucre} other{Autre}}",
   "@addictionTypeLabel": {
     "placeholders": {
@@ -96,15 +77,7 @@
       }
     }
   },
-  "homeGreeting": "Salut {username} 👋",
-  "@homeGreeting": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "playerLevel": "Niv. {level}",
+  "playerLevel": "Niveau {level}",
   "@playerLevel": {
     "placeholders": {
       "level": {
@@ -112,75 +85,8 @@
       }
     }
   },
-  "playerXpProgress": "{current} / {total} XP",
-  "@playerXpProgress": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "playerHp": "{hp} HP",
-  "@playerHp": {
-    "placeholders": {
-      "hp": {
-        "type": "int"
-      }
-    }
-  },
-  "playerKo": "KO 😵 Chaque jour clean te rend +5 HP. Tu vas te relever.",
-  "playerLevelUp": "Niveau {level} ! ⬆️",
-  "@playerLevelUp": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "homeNoAddictions": "Aucune addiction suivie pour l'instant.",
+  "homeNoAddictions": "Tu ne suis aucune addiction pour l’instant.",
   "homeAddAddiction": "Ajouter une addiction",
-  "cardCleanFor": "Clean depuis",
-  "cardSaved": "Économisés",
-  "cardAvoided": "Évités",
-  "cardRecord": "Record",
-  "cardNextMilestone": "Prochain palier : {days} j",
-  "@cardNextMilestone": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "cardMilestoneBonus": "+{xp} XP",
-  "@cardMilestoneBonus": {
-    "placeholders": {
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
-  "cardAllMilestones": "Tous les paliers atteints 👑",
-  "cardPrivate": "Privée",
-  "durationCompact": "{days}j {hours}h {minutes}m {seconds}s",
-  "@durationCompact": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      },
-      "hours": {
-        "type": "int"
-      },
-      "minutes": {
-        "type": "int"
-      },
-      "seconds": {
-        "type": "int"
-      }
-    }
-  },
   "durationDays": "{count, plural, =0{0 jour} =1{1 jour} other{{count} jours}}",
   "@durationDays": {
     "placeholders": {
@@ -189,24 +95,9 @@
       }
     }
   },
-  "relapseButton": "J'ai rechuté",
-  "relapseSheetTitle": "Rechute · {label}",
-  "@relapseSheetTitle": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "relapseSheetSubtitle": "Pas de jugement ici. On note et on repart.",
-  "relapseWhen": "Quand ?",
-  "relapseNoteLabel": "Note (optionnelle)",
-  "relapseNoteHint": "Ce qui s'est passé, ce que tu retiens…",
-  "relapseShareToggle": "Partager dans le feed",
-  "relapseSharePrivateHint": "Addiction privée : le feed affichera seulement « une addiction privée ».",
-  "relapseConfirm": "Valider",
-  "relapseKindMessage": "Ça arrive. Ton XP et ton niveau restent. On repart. 💪",
-  "leaderboardTitle": "Classement général",
+  "relapseNoteLabel": "Une note, si tu veux",
+  "relapseNoteHint": "En soirée, après le repas…",
+  "relapseSharePrivateHint": "Le groupe verra une rechute, sans savoir laquelle.",
   "leaderboardXp": "{xp} XP",
   "@leaderboardXp": {
     "placeholders": {
@@ -215,23 +106,12 @@
       }
     }
   },
-  "leaderboardYou": "toi",
-  "feedTitle": "Le feed",
-  "feedEmpty": "Rien pour l'instant. Le premier palier arrive vite !",
-  "feedJoined": "{username} a rejoint Detox 👋",
-  "@feedJoined": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "feedMilestone": "{username} : {days, plural, =1{1 jour clean} other{{days} jours clean}} ({label})",
+  "feedTitle": "Ce qui s’est passé",
+  "feedEmpty": "Rien pour l’instant.",
+  "feedJoined": "a rejoint le groupe",
+  "feedMilestone": "{days, plural, =1{a tenu 1 jour} other{a tenu {days} jours}} sans rechute ({label})",
   "@feedMilestone": {
     "placeholders": {
-      "username": {
-        "type": "String"
-      },
       "days": {
         "type": "int"
       },
@@ -240,38 +120,24 @@
       }
     }
   },
-  "feedLevelUp": "{username} passe niveau {level}",
+  "feedLevelUp": "passe au niveau {level}",
   "@feedLevelUp": {
     "placeholders": {
-      "username": {
-        "type": "String"
-      },
       "level": {
         "type": "int"
       }
     }
   },
-  "feedRelapse": "{username} a rechuté ({label}). Envoie-lui de la force 💪",
+  "feedRelapse": "a partagé une rechute ({label})",
   "@feedRelapse": {
     "placeholders": {
-      "username": {
-        "type": "String"
-      },
       "label": {
         "type": "String"
       }
     }
   },
-  "feedUnknown": "{username} a fait un truc",
-  "@feedUnknown": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "timeAgoNow": "à l'instant",
-  "timeAgoMinutes": "il y a {n} min",
+  "timeAgoNow": "À l’instant",
+  "timeAgoMinutes": "Il y a {n} min",
   "@timeAgoMinutes": {
     "placeholders": {
       "n": {
@@ -279,7 +145,7 @@
       }
     }
   },
-  "timeAgoHours": "il y a {n} h",
+  "timeAgoHours": "Il y a {n} h",
   "@timeAgoHours": {
     "placeholders": {
       "n": {
@@ -287,7 +153,7 @@
       }
     }
   },
-  "timeAgoDays": "il y a {n} j",
+  "timeAgoDays": "{n, plural, =1{Hier} other{Il y a {n} jours}}",
   "@timeAgoDays": {
     "placeholders": {
       "n": {
@@ -295,70 +161,17 @@
       }
     }
   },
-  "profileEdit": "Modifier le profil",
-  "profileUpdated": "Profil mis à jour ✅",
-  "profileAddictionsTitle": "Mes addictions",
-  "profileArchivedTitle": "Archivées",
-  "profileArchive": "Archiver",
-  "profileArchiveConfirmTitle": "Archiver « {label} » ?",
-  "@profileArchiveConfirmTitle": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "profileArchiveConfirmBody": "Le suivi s'arrête. Ton XP et ton niveau restent.",
-  "profileSignOut": "Se déconnecter",
-  "profileStats": "Niv. {level} · {xp} XP",
-  "@profileStats": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      },
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
-  "navQuests": "Quêtes",
-  "errorTooManyQuests": "Maximum 8 quêtes actives. Archive-en une pour en ajouter une autre.",
-  "errorQuestDayOutOfRange": "Tu peux seulement noter aujourd’hui ou hier.",
-  "errorQuestArchived": "Cette quête est archivée.",
+  "profileEdit": "Changer de pseudo",
+  "profileUpdated": "Pseudo mis à jour",
+  "errorTooManyQuests": "8 habitudes maximum. Archives-en une pour en ajouter une autre.",
+  "errorQuestDayOutOfRange": "Ce jour ne peut plus être modifié.",
+  "errorQuestArchived": "Cette habitude est archivée.",
   "errorCravingInFuture": "L’envie ne peut pas être dans le futur.",
   "errorCravingTooOld": "Tu peux noter les envies des 7 derniers jours seulement.",
-  "errorSosNotFound": "Ce SOS n’existe plus.",
-  "errorSosOwnAlert": "Tu ne peux pas soutenir ton propre SOS.",
-  "errorSosExpired": "Ce SOS est trop ancien.",
-  "errorSosAlreadyResolved": "Ce SOS est déjà terminé.",
   "errorTooManyMotivations": "5 raisons maximum.",
-  "homeSosButton": "SOS",
-  "homeLogCraving": "Noter une envie",
-  "pledgeTitle": "Engagement du jour",
-  "pledgeBody": "Engage-toi devant tout le monde à tenir aujourd’hui.",
-  "pledgeButton": "Je m’engage 🤝",
-  "pledgeDone": "Engagé pour aujourd’hui ✅",
-  "xpGain": "+{xp} XP",
-  "@xpGain": {
-    "placeholders": {
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
-  "cravingSheetTitle": "Une envie ?",
-  "cravingSheetSubtitle": "La noter aide à repérer tes moments à risque.",
-  "cravingAddictionLabel": "Envie de quoi ?",
-  "cravingIntensity": "Intensité : {value}/5",
-  "@cravingIntensity": {
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
-  "cravingTriggerTitle": "Déclencheur",
-  "cravingTriggerLabel": "{trigger, select, stress{Stress} boredom{Ennui} party{Soirée} after_meal{Après le repas} morning{Réveil} screen{Écran} social{Avec des potes} tired{Fatigue} other{Autre}}",
+  "pledgeButton": "Je m’engage pour aujourd’hui",
+  "pledgeDone": "Engagé pour aujourd’hui",
+  "cravingTriggerLabel": "{trigger, select, stress{Stress} boredom{Ennui} party{Soirée} after_meal{Après le repas} morning{Au réveil} screen{Écran} social{Avec des potes} tired{Fatigue} other{Autre}}",
   "@cravingTriggerLabel": {
     "placeholders": {
       "trigger": {
@@ -366,10 +179,7 @@
       }
     }
   },
-  "cravingNoteLabel": "Note (optionnel)",
-  "cravingResisted": "J’ai résisté 💪",
-  "cravingGaveIn": "J’ai craqué",
-  "cravingSavedXp": "Bien joué ! +{xp} XP",
+  "cravingSavedXp": "Envie notée, bien joué. {xp} XP de plus",
   "@cravingSavedXp": {
     "placeholders": {
       "xp": {
@@ -377,159 +187,19 @@
       }
     }
   },
-  "cravingSaved": "Envie notée 📝",
-  "cravingJournalTitle": "Journal des envies",
-  "cravingJournalEmpty": "Aucune envie notée pour l’instant. Note la prochaine : c’est comme ça qu’on repère ses pièges.",
-  "cravingStats": "{resisted}/{total} envies résistées ({percent} %)",
-  "@cravingStats": {
-    "placeholders": {
-      "resisted": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "cravingTopTrigger": "Ton déclencheur n°1 : {trigger}",
-  "@cravingTopTrigger": {
-    "placeholders": {
-      "trigger": {
-        "type": "String"
-      }
-    }
-  },
-  "cravingResistedTag": "Résistée",
-  "cravingGaveInTag": "Craquée",
-  "cravingDelete": "Supprimer",
-  "sosPickAddiction": "SOS : envie de quoi ?",
-  "sosTitle": "Tiens bon",
-  "sosSubtitle": "Une envie dure rarement plus de quelques minutes. Respire avec le cercle.",
-  "sosBreathIn": "Inspire",
-  "sosBreathHold": "Bloque",
-  "sosBreathOut": "Expire",
-  "sosTimeLeft": "Encore {time}",
-  "@sosTimeLeft": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
-  "sosTimeUp": "Le plus dur est passé 💪",
-  "sosReasonsTitle": "Tes raisons",
-  "sosNoReasons": "Ajoute tes raisons d’arrêter dans ton profil : elles s’afficheront ici.",
-  "sosGroundingTitle": "Ancrage 5-4-3-2-1",
-  "sosGrounding5": "5 choses que tu vois",
-  "sosGrounding4": "4 choses que tu peux toucher",
-  "sosGrounding3": "3 sons que tu entends",
-  "sosGrounding2": "2 odeurs que tu sens",
-  "sosGrounding1": "1 goût dans ta bouche",
-  "sosSupportsReceived": "Soutien reçu",
-  "sosResisted": "J’ai tenu 💪",
-  "sosGaveIn": "J’ai craqué",
-  "sosVictory": "Victoire ! Envie résistée 🏆",
-  "sosLeaveConfirmTitle": "Quitter le SOS ?",
-  "sosLeaveConfirmBody": "Dis-nous comment ça s’est fini : ça compte pour ton journal.",
-  "sosCardTitle": "{username} traverse une envie ({label})",
-  "@sosCardTitle": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "sosCardSupport": "Envoie-lui de la force",
-  "sosCardSent": "Soutien envoyé {emoji}",
-  "@sosCardSent": {
-    "placeholders": {
-      "emoji": {
-        "type": "String"
-      }
-    }
-  },
-  "feedPledge": "{username} s’engage pour aujourd’hui 🤝",
-  "@feedPledge": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
-  "feedBadge": "{username} débloque le badge « {badge} »",
+  "cravingSaved": "Envie notée, bien joué",
+  "feedPledge": "s’engage pour la journée",
+  "feedBadge": "a obtenu le badge « {badge} »",
   "@feedBadge": {
     "placeholders": {
-      "username": {
-        "type": "String"
-      },
       "badge": {
         "type": "String"
       }
     }
   },
-  "feedSos": "{username} lance un SOS ({label}). Envoie-lui de la force !",
-  "@feedSos": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "feedSosSupport": "{username} envoie {emoji} à {to}",
-  "@feedSosSupport": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "emoji": {
-        "type": "String"
-      },
-      "to": {
-        "type": "String"
-      }
-    }
-  },
-  "feedSosResolved": "{username} a résisté à son envie ({label}) 🏆",
-  "@feedSosResolved": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "feedQuestsAllDone": "{username} a bouclé toutes ses quêtes du jour ✅",
-  "@feedQuestsAllDone": {
-    "placeholders": {
-      "username": {
-        "type": "String"
-      }
-    }
-  },
+  "feedQuestsAllDone": "a tenu toutes ses habitudes du jour",
   "badgesTitle": "Badges",
-  "badgesProgress": "{unlocked}/{total} débloqués",
-  "@badgesProgress": {
-    "placeholders": {
-      "unlocked": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "badgeName": "{badge, select, first_pledge{Premier engagement} pledge_streak_7{Parole tenue} first_resist{Première victoire} resist_10{Mur de briques} sos_first{Appel à l'aide} helper{Pote en or} streak_7{Une semaine} streak_30{Un mois} streak_90{Trois mois} comeback{Comeback} quest_streak_7{Régulier} level_5{Niveau 5} level_10{Niveau 10} other{Badge}}",
+  "badgeName": "{badge, select, first_pledge{Premier engagement} pledge_streak_7{Parole tenue} first_resist{Première victoire} resist_10{Mur de briques} sos_first{Appel à l’aide} helper{Pote en or} streak_7{Une semaine} streak_30{Un mois} streak_90{Trois mois} comeback{Comeback} quest_streak_7{Régulier} level_5{Niveau 5} level_10{Niveau 10} other{Badge}}",
   "@badgeName": {
     "placeholders": {
       "badge": {
@@ -537,7 +207,7 @@
       }
     }
   },
-  "badgeDescription": "{badge, select, first_pledge{Faire ton premier engagement du matin.} pledge_streak_7{T'engager 7 jours d'affilée.} first_resist{Résister à ta première envie.} resist_10{Résister à 10 envies.} sos_first{Tenir bon grâce au SOS.} helper{Soutenir 5 fois un pote en SOS.} streak_7{7 jours clean sur une addiction.} streak_30{30 jours clean sur une addiction.} streak_90{90 jours clean sur une addiction.} comeback{30 jours clean après une rechute.} quest_streak_7{Boucler une quête 7 jours d'affilée.} level_5{Atteindre le niveau 5.} level_10{Atteindre le niveau 10.} other{}}",
+  "badgeDescription": "{badge, select, first_pledge{S’engager une première fois.} pledge_streak_7{S’engager 7 jours d’affilée.} first_resist{Noter une première envie tenue.} resist_10{Tenir face à 10 envies.} sos_first{Tenir bon grâce à l’ancien bouton SOS.} helper{Soutenir 5 fois un pote avec l’ancien bouton SOS.} streak_7{7 jours sans rechute.} streak_30{30 jours sans rechute.} streak_90{90 jours sans rechute.} comeback{30 jours sans rechute après une rechute.} quest_streak_7{Tenir une habitude 7 jours d’affilée.} level_5{Atteindre le niveau 5.} level_10{Atteindre le niveau 10.} other{}}",
   "@badgeDescription": {
     "placeholders": {
       "badge": {
@@ -545,47 +215,7 @@
       }
     }
   },
-  "badgeLocked": "Pas encore débloqué",
-  "badgeUnlockedOn": "Débloqué le {date}",
-  "@badgeUnlockedOn": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "questsTitle": "Quêtes du jour",
-  "questsSummary": "{done}/{total} quêtes",
-  "@questsSummary": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "questsAllDoneHint": "Boucle toutes tes quêtes (3 min.) : +{xp} XP bonus",
-  "@questsAllDoneHint": {
-    "placeholders": {
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
-  "questsAllDone": "Journée bouclée ✅",
-  "questsEmpty": "Ajoute tes premières quêtes : eau, sport, sommeil…",
-  "questsAdd": "Ajouter une quête",
-  "questStreak": "🔥 {days} j",
-  "@questStreak": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "questTypeLabel": "{type, select, water{Eau} sport{Sport} sleep{Sommeil} steps{Pas} meditation{Méditation} reading{Lecture} no_screen{Sans écran} other{Perso}}",
+  "questTypeLabel": "{type, select, water{Eau} sport{Sport} sleep{Sommeil} steps{Pas} meditation{Méditation} reading{Lecture} no_screen{Sans écran} other{Personnalisée}}",
   "@questTypeLabel": {
     "placeholders": {
       "type": {
@@ -593,43 +223,12 @@
       }
     }
   },
-  "questFormNewTitle": "Nouvelle quête",
-  "questFormEditTitle": "Modifier la quête",
-  "questLabelField": "Nom",
-  "questUnitField": "Unité",
-  "questTargetField": "Objectif par jour",
-  "questArchive": "Archiver la quête",
-  "questSetValueTitle": "{label} aujourd’hui",
-  "@questSetValueTitle": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "questDone": "Fait",
-  "questsLimit": "Maximum {max} quêtes actives.",
-  "@questsLimit": {
-    "placeholders": {
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "motivationsTitle": "Mes raisons d’arrêter",
-  "motivationsSubtitle": "Elles s’affichent pendant un SOS.",
-  "motivationsAdd": "Ajouter une raison",
-  "motivationsHint": "Ex : avoir du souffle au foot",
-  "motivationsEmpty": "Aucune raison pour l’instant.",
   "commonDelete": "Supprimer",
   "commonEdit": "Modifier",
-  "navCommunity": "Classement",
-  "leaderboardEmpty": "Personne dans le classement pour l’instant.",
+  "leaderboardEmpty": "Personne dans le groupe pour l’instant.",
   "errorProfilePrivate": "Ce profil est privé.",
   "errorPlayerNotFound": "Joueur introuvable.",
-  "sosCommunityNotified": "Tout le monde est prévenu",
-  "sosPrivateNotShared": "Profil privé : personne n’est prévenu",
-  "playerPrivate": "Le profil de {username} est privé 🔒",
+  "playerPrivate": "Le profil de {username} est privé.",
   "@playerPrivate": {
     "placeholders": {
       "username": {
@@ -637,127 +236,26 @@
       }
     }
   },
-  "playerPrivateBody": "Ce profil est privé. Seuls son pseudo, son niveau et son XP apparaissent dans le classement.",
-  "playerSince": "Sur Detox depuis le {date}",
-  "@playerSince": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
-  "playerRankLabel": "Rang",
-  "playerLevelLabel": "Niveau",
-  "playerNoBadges": "Aucun badge pour l’instant.",
-  "playerAddictionsTitle": "Ses défis",
+  "playerPrivateBody": "Ce profil est privé. Seuls son pseudo, son niveau et son XP sont visibles.",
   "playerNoAddictions": "Aucune addiction publique.",
   "profilePrivateToggle": "Profil privé",
-  "profilePrivateOn": "Tu restes dans le classement (pseudo, niveau, XP), mais personne ne peut ouvrir ton profil ni voir ton feed ou tes SOS.",
-  "profilePrivateOff": "Tout le monde peut voir ton niveau, tes badges et tes addictions non privées.",
-  "onboardingQuestsTitle": "Tes défis du jour",
-  "onboardingQuestsSubtitle": "Les habitudes que tu veux tenir chaque jour. Chaque défi bouclé rapporte de l’XP, et tous les boucler donne un bonus.",
-  "onboardingQuestsNone": "Aucun défi choisi : tu pourras en ajouter plus tard dans l’onglet Quêtes.",
-  "onboardingCustomQuestHint": "Ex : prendre l’air 15 min",
-  "onboardingQuestToggleHint": "À cocher une fois par jour.",
-  "onboardingPrefsTitle": "Tes préférences",
-  "onboardingPrefsSubtitle": "Tout reste modifiable plus tard dans ton profil.",
-  "onboardingMotivationsSubtitle": "Pourquoi tu arrêtes ? Elles s’afficheront quand tu appuieras sur SOS. Optionnel.",
-  "updateTitle": "Nouvelle version dispo (build {build})",
-  "@updateTitle": {
-    "placeholders": {
-      "build": {
-        "type": "int"
-      }
-    }
-  },
+  "profilePrivateOn": "Le groupe voit seulement ton pseudo, ton niveau et ton XP.",
+  "profilePrivateOff": "Le groupe voit tes compteurs, tes jours de sport et les rechutes que tu partages.",
+  "onboardingPrefsTitle": "Derniers réglages",
+  "onboardingPrefsSubtitle": "Tout se modifie plus tard dans ton profil.",
+  "updateTitle": "Une nouvelle version est disponible",
   "updateInstall": "Installer",
   "updateLater": "Plus tard",
-  "updateDownloadHint": "Téléchargement lancé : ouvre le fichier .apk depuis la notification pour installer. Tes données sont conservées.",
+  "updateDownloadHint": "Téléchargement lancé. Ouvre le fichier depuis la notification pour installer, tes données sont conservées.",
   "updateOpenFailed": "Impossible d’ouvrir le lien de mise à jour.",
-  "levelUpTitle": "LEVEL UP !",
-  "levelUpBody": "Tu passes niveau {level}. Continue comme ça 💪",
-  "@levelUpBody": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
-  "levelUpContinue": "Let’s go",
-  "statsTitle": "Mes stats",
-  "statsCleanDays": "Jours clean",
-  "statsBestStreak": "Meilleure série",
-  "statsXpTitle": "XP des {days} derniers jours",
-  "@statsXpTitle": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "statsXpTotal": "{xp} XP gagnés",
-  "@statsXpTotal": {
-    "placeholders": {
-      "xp": {
-        "type": "int"
-      }
-    }
-  },
-  "statsQuestsTitle": "Quêtes bouclées · {days} jours",
-  "@statsQuestsTitle": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
-  "statsCravingsTitle": "Tes moments à risque",
-  "statsRiskiest": "Pic d’envies : {day}, {slot}",
-  "@statsRiskiest": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      },
-      "slot": {
-        "type": "String"
-      }
-    }
-  },
-  "statsWeekday": "{day, select, 0{lundi} 1{mardi} 2{mercredi} 3{jeudi} 4{vendredi} 5{samedi} other{dimanche}}",
-  "@statsWeekday": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "statsWeekdayShort": "{day, select, 0{Lun} 1{Mar} 2{Mer} 3{Jeu} 4{Ven} 5{Sam} other{Dim}}",
-  "@statsWeekdayShort": {
-    "placeholders": {
-      "day": {
-        "type": "String"
-      }
-    }
-  },
-  "statsFootnote": "Jours clean et argent : séries en cours de tes addictions actives. Envies : tes 50 dernières.",
   "healthTitle": "Health Connect",
-  "healthBody": "Remplis automatiquement tes quêtes pas, sommeil et sport depuis ton téléphone ou ta montre.",
+  "healthBody": "Remplit tes pas, ton sommeil et ton sport.",
   "healthConnect": "Connecter",
-  "healthInstall": "Installer Health Connect",
-  "healthDenied": "Accès refusé : tu peux toujours remplir tes quêtes à la main.",
-  "healthSynced": "{count, plural, =0{Health Connect connecté ✅} =1{1 quête mise à jour depuis Health Connect} other{{count} quêtes mises à jour depuis Health Connect}}",
-  "@healthSynced": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "healthConnected": "Pas, sommeil et sport synchronisés avec Health Connect",
-  "notifySosToggle": "Alertes SOS",
-  "notifySosHint": "Être prévenu quand quelqu’un lance un SOS, et quand on te soutient.",
-  "notifyRemindersToggle": "Rappels du jour",
-  "notifyRemindersHint": "Engagement à {pledge} h, quêtes restantes à {quests} h.",
+  "healthInstall": "Installer",
+  "healthDenied": "Accès refusé. Tu peux toujours noter à la main.",
+  "healthConnected": "Connecté",
+  "notifyRemindersToggle": "Notifications",
+  "notifyRemindersHint": "Engagement à {pledge} h, habitudes à {quests} h.",
   "@notifyRemindersHint": {
     "placeholders": {
       "pledge": {
@@ -769,23 +267,7 @@
     }
   },
   "timelineBodyTitle": "Ce qui change dans ton corps",
-  "timelineProgressTitle": "Ta progression",
-  "timelineHeader": "{label} : {reached}/{total} étapes franchies",
-  "@timelineHeader": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "reached": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "timelineAllReached": "Toutes les étapes franchies",
-  "timelineEmpty": "Pas encore de repères pour cette addiction.",
+  "timelineProgressTitle": "Les étapes",
   "timelineSource": "Source : {source}",
   "@timelineSource": {
     "placeholders": {
@@ -868,51 +350,42 @@
   },
   "alcoholSafetyNote": "Si tu bois beaucoup tous les jours, ne t’arrête pas d’un coup sans en parler à un médecin : le sevrage d’alcool peut être dangereux.",
   "brandDevelopedBy": "Développé par NeatLovin",
-  "settingsTitle": "Paramètres",
-  "settingsPrivacySection": "Confidentialité",
-  "settingsNotificationsSection": "Notifications",
-  "settingsAccountSection": "Compte",
-  "settingsSignedInAs": "Connecté avec {email}",
-  "@settingsSignedInAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsDeleteAccount": "Supprimer mon compte",
-  "settingsDeleteAccountHint": "Efface définitivement ton profil et toutes tes données.",
-  "settingsDeleteTitle": "Supprimer ton compte ?",
-  "settingsDeleteBody": "Ton profil, ton XP, tes badges, tes addictions, ton journal d’envies et tes quêtes seront effacés pour de bon, et tu disparaîtras du classement. Impossible de revenir en arrière.",
-  "settingsDeleteConfirmLabel": "Tape {word} pour confirmer",
-  "@settingsDeleteConfirmLabel": {
-    "placeholders": {
-      "word": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsDeleteConfirmButton": "Supprimer définitivement",
-  "settingsDeleted": "Ton compte a été supprimé. Prends soin de toi 💜",
-  "donateSection": "Soutenir Detox",
-  "donateBody": "Detox est gratuit et sans pub. Si l’app t’aide, tu peux soutenir son développement avec un don TWINT, du montant que tu veux.",
-  "donateSteps": "Ouvre TWINT → Envoyer → colle ce numéro. Merci 💜",
+  "donateBody": "Detox est gratuite et sans pub. Si elle t’aide, tu peux soutenir son développement par TWINT, du montant que tu veux.",
+  "donateSteps": "Dans TWINT : Envoyer, puis colle ce numéro.",
   "donateCopy": "Copier le numéro",
-  "donateCopied": "Numéro copié, colle-le dans TWINT",
-  "aboutSection": "À propos",
-  "aboutVersion": "Version {version}",
-  "@aboutVersion": {
+  "donateCopied": "Numéro copié",
+  "leaderboardWeekTab": "Semaine",
+  "leaderboardAllTimeTab": "Depuis le début",
+  "feedWeekWinner": "termine la semaine en tête avec {xp} XP",
+  "@feedWeekWinner": {
     "placeholders": {
-      "version": {
-        "type": "String"
+      "xp": {
+        "type": "int"
       }
     }
   },
-  "leaderboardWeekTab": "Semaine",
-  "leaderboardAllTimeTab": "Général",
-  "leaderboardWeekTitle": "Classement de la semaine",
-  "leaderboardWeekEndsDays": "Nouvelle semaine dans {days} j {hours} h",
-  "@leaderboardWeekEndsDays": {
+  "feedWeekWinnerTie": "termine la semaine en tête, ex æquo, avec {xp} XP",
+  "@feedWeekWinnerTie": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "errorOwnEvent": "Tu ne peux pas réagir à ton propre événement.",
+  "errorInvalidReaction": "Cette réaction n’est pas possible ici.",
+  "errorEventNotFound": "Cet événement n’est plus visible.",
+  "commonClose": "Fermer",
+  "commonLess": "Moins",
+  "commonMore": "Plus",
+  "navToday": "Aujourd’hui",
+  "navTracking": "Suivi",
+  "navGroup": "Groupe",
+  "errorRelapseBeforeQuit": "Cette date est avant le jour où tu as arrêté.",
+  "errorRelapseNotFound": "Cette rechute n’existe plus.",
+  "errorHistoryNotShared": "Cet historique n’est pas partagé.",
+  "streakDays": "{days, plural, =1{1 jour} other{{days} jours}} {hours} h",
+  "@streakDays": {
     "placeholders": {
       "days": {
         "type": "int"
@@ -922,47 +395,542 @@
       }
     }
   },
-  "leaderboardWeekEndsHours": "Nouvelle semaine dans {hours} h",
-  "@leaderboardWeekEndsHours": {
+  "streakHours": "{hours} h {minutes} min",
+  "@streakHours": {
     "placeholders": {
       "hours": {
+        "type": "int"
+      },
+      "minutes": {
         "type": "int"
       }
     }
   },
-  "leaderboardWeekEndsMinutes": "Nouvelle semaine dans {minutes} min",
-  "@leaderboardWeekEndsMinutes": {
+  "streakMinutes": "{minutes} min",
+  "@streakMinutes": {
     "placeholders": {
       "minutes": {
         "type": "int"
       }
     }
   },
-  "leaderboardWeekEmpty": "Personne n’a encore gagné d’XP cette semaine. À toi d’ouvrir le score !",
-  "feedWeekWinner": "{username} remporte la semaine avec {xp} XP 🏆",
-  "@feedWeekWinner": {
+  "durationHours": "{count} h",
+  "@durationHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekdayLetter": "{day, select, 0{L} 1{M} 2{M} 3{J} 4{V} 5{S} other{D}}",
+  "@weekdayLetter": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "weekdayName": "{day, select, 0{lundi} 1{mardi} 2{mercredi} 3{jeudi} 4{vendredi} 5{samedi} other{dimanche}}",
+  "@weekdayName": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOpenProfile": "Ouvrir ton profil",
+  "homeWithoutSince": "Sans {label} depuis",
+  "@homeWithoutSince": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWithout": "Sans {label}",
+  "@homeWithout": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "homeFirstStreak": "C’est ta première série.",
+  "homeNewRecord": "C’est ton record.",
+  "homeRecord": "Ton record est de {record}.",
+  "@homeRecord": {
+    "placeholders": {
+      "record": {
+        "type": "String"
+      }
+    }
+  },
+  "homeWeekTitle": "7 derniers jours",
+  "legendRelapse": "Rechute",
+  "legendSport": "Sport fait",
+  "legendGoal": "Objectif atteint",
+  "gridDone": "{count, plural, =0{aucun jour sur 7} =1{1 jour sur 7} other{{count} jours sur 7}}",
+  "@gridDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "gridRelapses": "{count, plural, =0{aucun jour de rechute} =1{1 jour de rechute} other{{count} jours de rechute}}",
+  "@gridRelapses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noteTitle": "Noter",
+  "noteSport": "Sport",
+  "noteSportHint": "C’est fait pour aujourd’hui",
+  "noteSportAlready": "Déjà noté aujourd’hui",
+  "noteSportSaved": "Sport noté pour aujourd’hui",
+  "noteRelapse": "Rechute",
+  "noteRelapseHint": "Le compteur repart de zéro",
+  "noteCraving": "Envie",
+  "noteCravingHint": "J’ai eu envie et j’ai tenu",
+  "notePastDay": "Noter un jour passé",
+  "relapseIntro": "Ton compteur repart de zéro. Ton XP et ton historique ne bougent pas.",
+  "relapseIntroPast": "Tes séries sont recalculées à partir de cette date. Ton XP ne bouge pas.",
+  "relapseEditTitle": "Rechute ({label})",
+  "@relapseEditTitle": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "relapseNow": "Maintenant",
+  "relapseEarlier": "Plus tôt",
+  "relapseShare": "Partager avec le groupe",
+  "relapseShareHint": "Ta note reste privée.",
+  "relapseSave": "Enregistrer la rechute",
+  "relapseSaved": "C’est noté. Tu repars d’ici.",
+  "relapseUpdated": "Rechute modifiée",
+  "relapseDeleted": "Rechute supprimée",
+  "relapseDelete": "Supprimer cette rechute",
+  "relapseDeleteTitle": "Supprimer cette rechute ?",
+  "relapseDeleteBody": "Ton compteur et ton record seront recalculés sans elle.",
+  "cravingReasons": "Pourquoi tu arrêtes",
+  "cravingStrength": "Force de l’envie",
+  "cravingLight": "Légère",
+  "cravingMedium": "Moyenne",
+  "cravingStrong": "Forte",
+  "cravingContext": "Le contexte, si tu veux",
+  "cravingSave": "J’ai tenu",
+  "habitTargetToday": "Objectif du jour : {target}",
+  "@habitTargetToday": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "habitReached": "Objectif atteint",
+  "habitNewTitle": "Nouvelle habitude",
+  "habitEditTitle": "Modifier l’habitude",
+  "habitNameField": "Nom",
+  "habitTargetField": "Objectif par jour",
+  "habitUnitField": "Unité",
+  "habitArchive": "Archiver cette habitude",
+  "habitYesNo": "Fait ou pas fait",
+  "habitYesNoHint": "Tu notes simplement si c’est fait ou pas.",
+  "habitsEmpty": "Tu ne suis aucune habitude pour l’instant.",
+  "habitsAdd": "Ajouter une habitude",
+  "habitsLimit": "{max} habitudes maximum.",
+  "@habitsLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "habitsHint": "Elles apparaissent sur l’écran Aujourd’hui. Le sport est aussi suivi dans le calendrier.",
+  "trackingPreviousMonth": "Mois précédent",
+  "trackingNextMonth": "Mois suivant",
+  "trackingSport": "Sport",
+  "trackingSportDone": "Sport fait",
+  "trackingRelapseCount": "{count, plural, =1{1 rechute} other{{count} rechutes}}",
+  "@trackingRelapseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackingCleanDays": "{count, plural, =0{aucun jour sans rechute} =1{1 jour sans rechute} other{{count} jours sans rechute}}",
+  "@trackingCleanDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackingSportDays": "{count, plural, =0{aucun avec sport} =1{1 avec sport} other{{count} avec sport}}",
+  "@trackingSportDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trackingSportOnly": "{count, plural, =0{aucun jour de sport} =1{1 jour de sport} other{{count} jours de sport}}",
+  "@trackingSportOnly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dayRelapse": "Rechute ({label}) à {time}",
+  "@dayRelapse": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayCraving": "Envie tenue ({label}) à {time}",
+  "@dayCraving": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "dayEmpty": "Rien de noté ce jour-là.",
+  "dayAddRelapse": "Ajouter une rechute",
+  "dayNoXp": "Corriger un jour passé met à jour tes stats. Ça ne donne pas d’XP.",
+  "trendMomentsQuestion": "Quand est-ce que je craque ?",
+  "trendMomentsQuestionOther": "Quels moments sont difficiles ?",
+  "trendMomentsNone": "Aucune rechute ces 12 dernières semaines.",
+  "trendMomentsFew": "Trop peu de rechutes pour voir une tendance.",
+  "trendMomentsBoth": "Surtout le {day}, et {slot}.",
+  "@trendMomentsBoth": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "trendMomentsDay": "Surtout le {day}.",
+  "@trendMomentsDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "trendMomentsSlot": "Surtout {slot}.",
+  "@trendMomentsSlot": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "trendMomentsSpread": "Aucun moment ne ressort vraiment.",
+  "trendSlot": "{slot, select, 0{la nuit, avant 6 h} 1{le matin} 2{l’après-midi} other{après 18 h}}",
+  "@trendSlot": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "trendHour": "{hour} h",
+  "@trendHour": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "trendMomentsLegend": "Rechutes par jour et par heure, sur {weeks} semaines.",
+  "@trendMomentsLegend": {
+    "placeholders": {
+      "weeks": {
+        "type": "int"
+      }
+    }
+  },
+  "trendMomentsNeeds": "Une tendance s’affiche à partir de {count} rechutes sur 12 semaines.",
+  "@trendMomentsNeeds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendSportQuestion": "Est-ce que le sport m’aide ?",
+  "trendSportQuestionOther": "Est-ce que le sport l’aide ?",
+  "trendSportFewer": "Tu craques moins les jours de sport.",
+  "trendSportFewerOther": "Moins de rechutes les jours de sport.",
+  "trendSportMore": "Tu craques plus les jours de sport.",
+  "trendSportMoreOther": "Plus de rechutes les jours de sport.",
+  "trendSportSame": "Pas de vraie différence pour l’instant.",
+  "trendSportFew": "Pas encore assez de jours pour le dire.",
+  "trendWithSport": "Avec sport",
+  "trendWithoutSport": "Sans sport",
+  "trendRatio": "{relapses} sur {days} jours",
+  "@trendRatio": {
+    "placeholders": {
+      "relapses": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trendSportChance": "Jours de rechute sur les {days} derniers jours. Avec si peu de jours, ça peut être le hasard.",
+  "@trendSportChance": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trendSportLegend": "Jours de rechute sur les {days} derniers jours.",
+  "@trendSportLegend": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trendEvolutionQuestion": "Est-ce que ça va mieux ?",
+  "trendEvolutionQuestionOther": "Et par rapport au mois dernier ?",
+  "trendEvolutionEarly": "{count, plural, =0{Aucune rechute ces 30 derniers jours.} =1{1 rechute ces 30 derniers jours.} other{{count} rechutes ces 30 derniers jours.}}",
+  "@trendEvolutionEarly": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendEvolutionFewer": "{count, plural, =1{1 rechute de moins que le mois d’avant.} other{{count} rechutes de moins que le mois d’avant.}}",
+  "@trendEvolutionFewer": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendEvolutionMore": "{count, plural, =1{1 rechute de plus que le mois d’avant.} other{{count} rechutes de plus que le mois d’avant.}}",
+  "@trendEvolutionMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendEvolutionSame": "Autant de rechutes que le mois d’avant.",
+  "trendEvolutionNone": "Aucune rechute depuis deux mois.",
+  "trendEvolutionLegend": "Rechutes par semaine.",
+  "leaderboardWeekPeriod": "Jusqu’à dimanche soir",
+  "leaderboardAllTimePeriod": "Joueur",
+  "leaderboardSportColumn": "Sport",
+  "leaderboardLevelColumn": "Niveau",
+  "leaderboardXpColumn": "XP",
+  "rankSemantics": "{rank}, {name}",
+  "@rankSemantics": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "feedSportDone": "a fait son sport",
+  "reactionBravo": "Bravo",
+  "reactionSupport": "Soutien",
+  "playerRecord": "Record",
+  "playerXpTotal": "XP au total",
+  "playerHistoryNotShared": "{username} n’a pas encore choisi de montrer son historique.",
+  "@playerHistoryNotShared": {
     "placeholders": {
       "username": {
         "type": "String"
+      }
+    }
+  },
+  "playerShared": "Tu vois ce que {username} partage avec le groupe. Ses notes et ses addictions privées restent cachées.",
+  "@playerShared": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "playerSharedMine": "C’est ce que le groupe voit de toi. Tes notes, tes addictions privées et tes rechutes non partagées restent cachées.",
+  "profileNone": "Aucune",
+  "profileLevel": "Niveau {level}, encore {left} XP avant le {next}",
+  "@profileLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
       },
+      "left": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTrackingSection": "Ton suivi",
+  "profileSettingsSection": "Réglages",
+  "profileAddictions": "Addictions",
+  "profileHabits": "Habitudes",
+  "profileReasons": "Mes raisons",
+  "profileArchived": "Archivées",
+  "profileArchivedOn": "Depuis le {date}",
+  "@profileArchivedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "badgesCount": "{unlocked} sur {total}",
+  "@badgesCount": {
+    "placeholders": {
+      "unlocked": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "badgesUnlocked": "Obtenus",
+  "badgesLeft": "À obtenir",
+  "levelReached": "Tu passes au niveau {level}",
+  "@levelReached": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "reasonsEmpty": "Note pourquoi tu arrêtes.",
+  "reasonsAdd": "Ajouter une raison",
+  "reasonsEdit": "Modifier la raison",
+  "reasonsExample": "Avoir du souffle au foot",
+  "reasonsHint": "Elles s’affichent quand tu notes une envie. Toi seul les vois.",
+  "appearanceTitle": "Apparence",
+  "appearanceMode": "{mode, select, light{Clair} dark{Sombre} other{Automatique}}",
+  "@appearanceMode": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "appearanceHint": "Automatique suit le réglage de ton téléphone.",
+  "donateTitle": "Soutenir l’app",
+  "accountTitle": "Compte",
+  "accountEmail": "Email",
+  "accountSignOut": "Se déconnecter",
+  "accountDelete": "Supprimer mon compte",
+  "accountDeleteHint": "Efface ton profil et toutes tes données.",
+  "accountDeleteTitle": "Supprimer ton compte ?",
+  "accountDeleteBody": "Ton profil, ton XP, tes badges, tes addictions, tes rechutes et tes habitudes seront effacés. Impossible de revenir en arrière.",
+  "accountDeleteConfirmLabel": "Tape {word} pour confirmer",
+  "@accountDeleteConfirmLabel": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "accountDeleteConfirmButton": "Supprimer",
+  "accountDeleted": "Ton compte a été supprimé. Prends soin de toi.",
+  "accountVersion": "{app}, build {build}",
+  "@accountVersion": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      },
+      "build": {
+        "type": "int"
+      }
+    }
+  },
+  "addictionNotFound": "Cette addiction n’existe plus.",
+  "addictionSaved": "Économisé",
+  "addictionAvoided": "Évité",
+  "addictionNextMilestone": "{days, plural, =1{Prochain palier : 1 jour} other{Prochain palier : {days} jours}}",
+  "@addictionNextMilestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "addictionMilestoneXp": "{xp} XP de bonus",
+  "@addictionMilestoneXp": {
+    "placeholders": {
       "xp": {
         "type": "int"
       }
     }
   },
-  "feedWeekWinnerTie": "{username} remporte la semaine ex æquo avec {xp} XP 🏆",
-  "@feedWeekWinnerTie": {
+  "addictionSince": "Arrêt depuis le",
+  "addictionVisibility": "Visibilité",
+  "addictionPrivate": "Privée",
+  "addictionPublic": "Visible par le groupe",
+  "archiveAction": "Archiver cette addiction",
+  "archiveTitle": "Archiver « {label} » ?",
+  "@archiveTitle": {
     "placeholders": {
-      "username": {
+      "label": {
         "type": "String"
-      },
-      "xp": {
-        "type": "int"
       }
     }
   },
-  "feedReact": "Réagir",
-  "errorOwnEvent": "Tu ne peux pas réagir à ton propre événement.",
-  "errorInvalidReaction": "Cette réaction n’est pas disponible ici.",
-  "errorEventNotFound": "Cet événement n’est plus visible."
+  "archiveBody": "Le suivi s’arrête. Ton XP, ton niveau et ton historique restent.",
+  "archiveConfirm": "Archiver",
+  "noticeTitle": "Le groupe peut maintenant voir ton suivi",
+  "noticeBody": "Chaque joueur a une page avec son calendrier et ses tendances. Choisis si tu montres les tiens.",
+  "noticeVisibleTitle": "Ce que les autres verront",
+  "noticeVisibleSport": "Tes jours de sport",
+  "noticeVisibleRelapses": "Les rechutes que tu as partagées",
+  "noticeVisibleRelapsesHint": "Y compris les anciennes.",
+  "noticeHiddenTitle": "Ce qui reste caché",
+  "noticeHiddenNotes": "Tes notes et tes envies",
+  "noticeHiddenAddictions": "Tes addictions privées",
+  "noticeHiddenRelapses": "Tes rechutes non partagées",
+  "noticeLater": "Tu peux changer d’avis à tout moment dans ton profil.",
+  "noticeKeepVisible": "Montrer mon suivi",
+  "noticeGoPrivate": "Passer en profil privé",
+  "onboardingProfileSubtitle": "C’est le nom que le groupe verra.",
+  "onboardingHabitsTitle": "Quelles habitudes tu veux suivre ?",
+  "onboardingHabitsSubtitle": "Tu les notes chaque jour. Tu peux aussi n’en choisir aucune.",
+  "onboardingCustomHabitHint": "Prendre l’air 15 min",
+  "trackingSummary": "{summary}.",
+  "@trackingSummary": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  }
 }

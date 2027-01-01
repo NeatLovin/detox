@@ -6,7 +6,6 @@ import 'addiction.dart';
 class AddictionPreset {
   const AddictionPreset({
     required this.type,
-    required this.emoji,
     required this.label,
     required this.unitLabel,
     required this.unitCost,
@@ -15,7 +14,6 @@ class AddictionPreset {
   });
 
   final AddictionType type;
-  final String emoji;
   final String label;
   final String unitLabel;
   final double unitCost;
@@ -27,7 +25,6 @@ abstract final class AddictionCatalog {
   static const presets = <AddictionPreset>[
     AddictionPreset(
       type: AddictionType.porn,
-      emoji: '🔞',
       label: 'Porno',
       unitLabel: 'sessions',
       unitCost: 0,
@@ -36,7 +33,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.snus,
-      emoji: '🫙',
       label: 'Snus',
       unitLabel: 'sachets',
       unitCost: 0.45,
@@ -45,7 +41,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.cigarette,
-      emoji: '🚬',
       label: 'Cigarette',
       unitLabel: 'cigarettes',
       unitCost: 0.45,
@@ -54,7 +49,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.vape,
-      emoji: '💨',
       label: 'Vape',
       unitLabel: 'sessions',
       unitCost: 0.30,
@@ -63,7 +57,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.weed,
-      emoji: '🌿',
       label: 'Beuh',
       unitLabel: 'joints',
       unitCost: 10,
@@ -72,7 +65,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.alcohol,
-      emoji: '🍺',
       label: 'Alcool',
       unitLabel: 'verres',
       unitCost: 6,
@@ -81,7 +73,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.sugar,
-      emoji: '🍬',
       label: 'Sucre',
       unitLabel: 'portions',
       unitCost: 2,
@@ -90,7 +81,6 @@ abstract final class AddictionCatalog {
     ),
     AddictionPreset(
       type: AddictionType.custom,
-      emoji: '✨',
       label: '',
       unitLabel: '',
       unitCost: 0,

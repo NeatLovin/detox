@@ -7,21 +7,18 @@ enum TimelineKind { body, progress }
 class HealthMilestone {
   const HealthMilestone({
     required this.after,
-    required this.emoji,
     required this.title,
     required this.body,
   });
 
   factory HealthMilestone.fromJson(Map<String, dynamic> json) => HealthMilestone(
     after: Duration(minutes: (json['after_minutes'] as num).toInt()),
-    emoji: json['emoji'] as String,
     title: json['title'] as String,
     body: json['body'] as String,
   );
 
   /// Time clean after which this milestone is reached.
   final Duration after;
-  final String emoji;
   final String title;
   final String body;
 }
@@ -55,31 +52,6 @@ class HealthTimeline {
 
   /// Safety note shown above the timeline (e.g. alcohol withdrawal).
   final String? warning;
-
-  List<HealthMilestone> reached(Duration clean) =>
-      milestones.where((m) => m.after <= clean).toList();
-
-  HealthMilestone? latest(Duration clean) {
-    final done = reached(clean);
-    return done.isEmpty ? null : done.last;
-  }
-
-  HealthMilestone? next(Duration clean) {
-    for (final m in milestones) {
-      if (m.after > clean) return m;
-    }
-    return null;
-  }
-
-  /// 0..1 progress from the previous milestone (or the start) to the next one.
-  double progressToNext(Duration clean) {
-    final upcoming = next(clean);
-    if (upcoming == null) return 1;
-    final from = latest(clean)?.after ?? Duration.zero;
-    final span = (upcoming.after - from).inSeconds;
-    if (span <= 0) return 1;
-    return ((clean - from).inSeconds / span).clamp(0.0, 1.0);
-  }
 }
 
 /// Every addiction type's timeline, parsed from assets/content/health_timeline_fr.json.

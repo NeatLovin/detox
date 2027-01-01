@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/clock.dart';
 import '../../../shared/widgets/empty_state.dart';
 import 'day_sheet.dart';
 import 'tracking_providers.dart';
@@ -32,7 +33,7 @@ class TrackingScreen extends ConsumerWidget {
                 skipLoadingOnReload: true,
                 data: (h) => HistoryView(
                   history: h,
-                  today: DateTime.now(),
+                  today: ref.watch(todayProvider),
                   onDayTap: (day) => showDaySheet(context, day),
                 ),
                 loading: () => const LoadingState(),

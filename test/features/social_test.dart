@@ -3,8 +3,6 @@ import 'dart:io';
 import 'package:detox/core/l10n/l10n.dart';
 import 'package:detox/features/community/domain/feed_event.dart';
 import 'package:detox/features/community/domain/feed_reaction.dart';
-import 'package:detox/features/community/domain/leaderboard_week.dart';
-import 'package:detox/features/community/presentation/community_screen.dart';
 import 'package:detox/features/community/presentation/widgets/feed_tile.dart';
 import 'package:detox/features/diagnostics/domain/crash_report.dart';
 import 'package:flutter/widgets.dart';
@@ -14,74 +12,67 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 void main() {
   final l10n = lookupAppLocalizations(const Locale('fr'));
 
-  group('LeaderboardWeek', () {
-    test('starts on Monday midnight', () {
-      final wednesday = DateTime(2026, 10, 21, 15, 30);
-      expect(LeaderboardWeek.startOf(wednesday), DateTime(2026, 10, 19));
-      expect(LeaderboardWeek.endOf(wednesday), DateTime(2026, 10, 26));
-    });
-
-    test('Monday and Sunday belong to the same week', () {
-      expect(LeaderboardWeek.startOf(DateTime(2026, 10, 19, 0, 0)), DateTime(2026, 10, 19));
-      expect(LeaderboardWeek.startOf(DateTime(2026, 10, 25, 23, 59)), DateTime(2026, 10, 19));
-    });
-
-    test('crosses months and years', () {
-      expect(LeaderboardWeek.startOf(DateTime(2027, 1, 2)), DateTime(2026, 12, 28));
-      expect(LeaderboardWeek.endOf(DateTime(2026, 12, 31)), DateTime(2027, 1, 4));
-    });
-
-    test('remaining time is shown in days and hours', () {
-      expect(
-        CommunityScreen.weekLeft(l10n, const Duration(days: 4, hours: 11, minutes: 5)),
-        'Nouvelle semaine dans 4 j 11 h',
-      );
-      expect(CommunityScreen.weekLeft(l10n, const Duration(hours: 5)), 'Nouvelle semaine dans 5 h');
-      expect(CommunityScreen.weekLeft(l10n, const Duration(seconds: 20)), 'Nouvelle semaine dans 1 min');
-    });
-  });
-
   group('Reactions', () {
-    FeedReaction r(String event, String user, String emoji) =>
-        FeedReaction(eventId: event, userId: user, emoji: emoji);
+    const bravo = FeedReactionKind.bravo;
+    const support = FeedReactionKind.support;
+    FeedReaction r(String event, String user, String value) =>
+        FeedReaction(eventId: event, userId: user, value: value);
 
-    test('are grouped by event with the player\'s own one', () {
+    test('are grouped by event, older values included', () {
       final summary = summarizeReactions([
-        r('e1', 'me', '🔥'),
+        r('e1', 'me', '👏'),
         r('e1', 'bob', '🔥'),
-        r('e1', 'ana', '👏'),
+        r('e1', 'ana', '💪'),
         r('e2', 'bob', '❤️'),
+        r('e2', 'ana', '?'),
       ], 'me');
-      expect(summary['e1']!.counts, {'🔥': 2, '👏': 1});
-      expect(summary['e1']!.mine, '🔥');
+      expect(summary['e1']!.counts, {bravo: 2, support: 1});
+      expect(summary['e1']!.mineKind, bravo);
+      expect(summary['e2']!.counts, {support: 1});
       expect(summary['e2']!.mine, isNull);
-      expect(summary['e1']!.ordered.map((e) => e.key), ['👏', '🔥']);
+    });
+
+    test('every stored value belongs to exactly one reaction', () {
+      expect(
+        [for (final k in FeedReactionKind.values) ...k.values]..sort(),
+        [...feedReactionValues]..sort(),
+      );
+      for (final k in FeedReactionKind.values) {
+        expect(k.values, contains(k.value));
+      }
     });
 
     test('toggle adds, replaces and removes like the server', () {
-      const none = ReactionSummary(counts: {'🔥': 1});
-      final added = none.toggle('👏');
-      expect(added, const ReactionSummary(counts: {'🔥': 1, '👏': 1}, mine: '👏'));
-      final replaced = added.toggle('🔥');
-      expect(replaced, const ReactionSummary(counts: {'🔥': 2}, mine: '🔥'));
-      expect(replaced.toggle('🔥'), none);
-      expect(ReactionSummary.empty.toggle('💪').toggle('💪'), ReactionSummary.empty);
+      const none = ReactionSummary(counts: {bravo: 1});
+      final added = none.toggle(support);
+      expect(added, ReactionSummary(counts: const {bravo: 1, support: 1}, mine: support.value));
+      final replaced = added.toggle(bravo);
+      expect(replaced, ReactionSummary(counts: const {bravo: 2}, mine: bravo.value));
+      expect(replaced.toggle(bravo), none);
     });
 
-    test('a relapse or an SOS only gets support', () {
-      expect(allowedReactions(FeedEventType.relapse), ['💪', '❤️']);
-      expect(allowedReactions(FeedEventType.sos), ['💪', '❤️']);
-      expect(allowedReactions(FeedEventType.milestone), feedReactionEmojis);
+    test('taking back a reaction sends the value that is stored', () {
+      const mine = ReactionSummary(counts: {bravo: 1}, mine: '👏');
+      expect(mine.valueToSend(bravo), '👏');
+      expect(mine.valueToSend(support), support.value);
+      expect(ReactionSummary.empty.valueToSend(bravo), bravo.value);
     });
 
-    test('emoji list matches the SQL check', () {
+    test('a relapse only gets support', () {
+      expect(allowedReactions(FeedEventType.relapse), [support]);
+      expect(allowedReactions(FeedEventType.milestone), FeedReactionKind.values);
+    });
+
+    test('stored values match the SQL check', () {
       final sql = File('supabase/migrations/20261021140000_social.sql').readAsStringSync();
       final block = RegExp(
         r'-- @rules:feed_reactions:begin(.*?)-- @rules:feed_reactions:end',
         dotAll: true,
       ).firstMatch(sql)!.group(1)!;
-      final emojis = [for (final m in RegExp("'([^']+)'").allMatches(block)) m.group(1)!];
-      expect(emojis, feedReactionEmojis);
+      expect(
+        [for (final m in RegExp("'([^']+)'").allMatches(block)) m.group(1)!],
+        feedReactionValues,
+      );
     });
   });
 
@@ -97,7 +88,7 @@ void main() {
     test('names the winner and the XP', () {
       final e = event({'xp': 420, 'tie': false});
       expect(e.type, FeedEventType.weekWinner);
-      expect(FeedTile.textFor(l10n, e), 'Bob remporte la semaine avec 420 XP 🏆');
+      expect(FeedTile.textFor(l10n, e), 'termine la semaine en tête avec 420 XP');
     });
 
     test('says when it is a tie', () {

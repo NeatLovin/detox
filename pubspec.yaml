@@ -40,8 +40,6 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
   supabase_flutter: ^2.18.3
-  flutter_animate: ^4.5.2
-  share_plus: ^13.3.1
   url_launcher: ^6.3.3
   health: ^13.2.1
   firebase_core: ^5.0.0

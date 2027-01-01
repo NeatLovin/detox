@@ -63,45 +63,12 @@ abstract final class AddictionProgress {
     return null;
   }
 
-  static DurationParts split(Duration duration) {
-    final d = duration.isNegative ? Duration.zero : duration;
-    return DurationParts(
-      days: d.inDays,
-      hours: d.inHours % 24,
-      minutes: d.inMinutes % 60,
-      seconds: d.inSeconds % 60,
-    );
-  }
-
-  /// Validates a relapse date. Mirrors the SQL checks in on_relapse_before_insert.
-  static RelapseTimeCheck checkRelapseTime({
-    required DateTime occurredAt,
-    required DateTime streakStartedAt,
-    required DateTime now,
-  }) {
-    if (occurredAt.toUtc().isAfter(now.toUtc().add(clockTolerance))) {
-      return RelapseTimeCheck.inFuture;
-    }
-    if (occurredAt.toUtc().isBefore(streakStartedAt.toUtc())) {
-      return RelapseTimeCheck.beforeStreak;
-    }
-    return RelapseTimeCheck.ok;
-  }
-
   /// A quit date may be in the past, never in the future.
   static bool isValidQuitDate(DateTime quitStartedAt, DateTime now) =>
       !quitStartedAt.toUtc().isAfter(now.toUtc().add(clockTolerance));
 
-  /// Earliest date offered by the relapse picker.
-  static DateTime earliestRelapse(DateTime streakStartedAt, DateTime now) {
-    final start = streakStartedAt.toLocal();
-    return start.isAfter(now) ? now : start;
-  }
-
   static int roundedUnits(double units) => math.max(0, units.floor());
 }
-
-enum RelapseTimeCheck { ok, inFuture, beforeStreak }
 
 class MilestoneProgress {
   const MilestoneProgress({
@@ -115,32 +82,4 @@ class MilestoneProgress {
   /// 0.0 → 1.0 between the previous milestone (or the streak start) and this one.
   final double ratio;
   final Duration remaining;
-}
-
-class DurationParts {
-  const DurationParts({
-    required this.days,
-    required this.hours,
-    required this.minutes,
-    required this.seconds,
-  });
-
-  final int days;
-  final int hours;
-  final int minutes;
-  final int seconds;
-
-  @override
-  bool operator ==(Object other) =>
-      other is DurationParts &&
-      other.days == days &&
-      other.hours == hours &&
-      other.minutes == minutes &&
-      other.seconds == seconds;
-
-  @override
-  int get hashCode => Object.hash(days, hours, minutes, seconds);
-
-  @override
-  String toString() => '${days}j ${hours}h ${minutes}m ${seconds}s';
 }

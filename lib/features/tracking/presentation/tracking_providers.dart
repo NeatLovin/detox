@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/session/session_providers.dart';
 import '../../../core/utils/day.dart';
+import '../../../core/session/session_providers.dart';
+import '../../../core/utils/clock.dart';
 import '../../addictions/domain/addiction.dart';
 import '../../addictions/presentation/addiction_providers.dart';
 import '../../community/presentation/community_providers.dart';
@@ -26,12 +27,13 @@ Future<List<Relapse>> myRelapses(Ref ref) async {
 Future<({Set<String> days, DateTime? since})> mySport(Ref ref) async {
   final tracking = ref.watch(trackingRepositoryProvider);
   final quests = ref.watch(questRepositoryProvider);
+  final today = ref.watch(todayProvider);
   final userId = await ref.watch(authStateProvider.future);
   if (userId == null) return (days: const <String>{}, since: null);
   final sport = (await quests.fetchMine()).where((q) => q.type == QuestType.sport).toList();
   final days = await tracking.fetchDoneDays(
     [for (final q in sport) q.id],
-    addDays(dayOf(DateTime.now()), -TrackingRepository.historyDays),
+    addDays(today, -TrackingRepository.historyDays),
   );
   DateTime? since;
   for (final q in sport) {

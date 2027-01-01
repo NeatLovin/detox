@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/utils/day.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
@@ -21,7 +22,7 @@ class TrendSections extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      _MomentsSection(moments: Moments.of(history.relapses), isMine: isMine),
+      _MomentsSection(moments: Moments.of(history, today), isMine: isMine),
       if (history.followsSport) ...[
         const _Separator(),
         _SportSection(effect: SportEffect.of(history, today), isMine: isMine),
@@ -135,7 +136,11 @@ class _MomentsSection extends StatelessWidget {
               ),
             ],
           ),
-          if (!moments.hasEnough) _Note(l10n.trendMomentsNeeds(Moments.minRelapses)),
+          _Note(
+            moments.hasEnough
+                ? l10n.trendMomentsLegend(Moments.windowWeeks)
+                : l10n.trendMomentsNeeds(Moments.minRelapses),
+          ),
         ],
       ],
     );

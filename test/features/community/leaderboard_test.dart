@@ -9,42 +9,21 @@ LeaderboardEntry entry(String name, {int xp = 0, int rank = 1, bool isPrivate = 
       rank: rank,
       userId: name.toLowerCase(),
       username: name,
-      avatarEmoji: '😎',
       level: 1,
       xp: xp,
       isPrivate: isPrivate,
     );
 
 void main() {
-  group('LeaderboardView', () {
-    test('sorted by total XP, podium = top 3', () {
-      final view = LeaderboardView.from([
-        entry('Bob', xp: 50),
-        entry('Alice', xp: 300),
-        entry('Dan', xp: 10),
-        entry('Charlie', xp: 120, isPrivate: true),
-      ]);
-      expect(view.podium.map((e) => e.username), ['Alice', 'Charlie', 'Bob']);
-      expect(view.others.map((e) => e.username), ['Dan']);
-      expect(view.entryOf('charlie')?.isPrivate, isTrue);
-      expect(view.entryOf('nobody'), isNull);
-      expect(view.usernames['dan'], 'Dan');
-    });
-
-    test('ties broken by name', () {
-      final view = LeaderboardView.from([
+  group('leaderboard', () {
+    test('sorted by XP, ties broken by name', () {
+      final sorted = sortedLeaderboard([
         entry('Zed', xp: 500),
-        entry('Amy', xp: 500),
+        entry('amy', xp: 500),
         entry('Max', xp: 900),
       ]);
-      expect(view.podium.map((e) => e.username), ['Max', 'Amy', 'Zed']);
-    });
-
-    test('empty and solo', () {
-      expect(LeaderboardView.from([]).all, isEmpty);
-      final solo = LeaderboardView.from([entry('Solo')]);
-      expect(solo.podium.length, 1);
-      expect(solo.others, isEmpty);
+      expect(sorted.map((e) => e.username), ['Max', 'amy', 'Zed']);
+      expect(sortedLeaderboard(const []), isEmpty);
     });
 
     test('parses the leaderboard RPC row', () {
@@ -94,11 +73,17 @@ void main() {
         },
       ],
     });
-    expect(p.rank, 2);
-    expect(p.hp, 75);
+    expect(p.level, 4);
     expect(p.badges.map((b) => b.key), [BadgeKey.streak7]);
     expect(p.addictions.single.label, 'Snus');
     expect(p.addictions.single.isPrivate, isFalse);
+  });
+
+  test('retired SOS badges are listed only for those who have them', () {
+    expect(BadgeKey.shown(const []), isNot(contains(BadgeKey.sosFirst)));
+    final unlocked = [UnlockedBadge(key: BadgeKey.sosFirst, unlockedAt: DateTime(2026))];
+    expect(BadgeKey.shown(unlocked), contains(BadgeKey.sosFirst));
+    expect(BadgeKey.shown(unlocked), isNot(contains(BadgeKey.helper)));
   });
 
   group('TimeAgo', () {

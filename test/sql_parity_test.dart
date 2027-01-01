@@ -11,7 +11,6 @@ import 'package:detox/features/cravings/domain/craving.dart';
 import 'package:detox/features/profile/data/motivation_repository.dart';
 import 'package:detox/features/quests/domain/quest.dart';
 import 'package:detox/features/quests/domain/quest_catalog.dart';
-import 'package:detox/features/sos/domain/sos.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Returns the content of the latest `-- @rules:<name>:begin … end` block
@@ -134,10 +133,6 @@ void main() {
 
     test('Craving triggers == SQL CHECK', () {
       expect(checkValues('trigger'), CravingTrigger.values.map((t) => t.dbValue).toSet());
-    });
-
-    test('SOS emojis == SQL CHECK', () {
-      expect(checkValues('emoji'), sosSupportEmojis.toSet());
     });
 
     test('Caps: quests and motivations', () {

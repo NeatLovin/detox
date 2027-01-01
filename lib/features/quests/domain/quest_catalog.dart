@@ -1,11 +1,11 @@
 import 'quest.dart';
 
-/// How a quest is filled in from its card.
+/// How a habit is filled in.
 enum QuestInput {
-  /// + / - buttons with a fixed step (water, sport, meditation…).
+  /// Counted with a fixed step (water, meditation…).
   stepper,
 
-  /// Free number typed in (sleep hours, steps).
+  /// Measured (sleep hours, steps).
   number,
 
   /// Done / not done (target 1).
@@ -15,7 +15,6 @@ enum QuestInput {
 class QuestPreset {
   const QuestPreset({
     required this.type,
-    required this.emoji,
     required this.label,
     required this.unitLabel,
     required this.target,
@@ -24,7 +23,6 @@ class QuestPreset {
   });
 
   final QuestType type;
-  final String emoji;
   final String label;
   final String unitLabel;
   final double target;
@@ -36,7 +34,6 @@ abstract final class QuestCatalog {
   static const presets = <QuestPreset>[
     QuestPreset(
       type: QuestType.water,
-      emoji: '💧',
       label: 'Boire de l’eau',
       unitLabel: 'verres',
       target: 8,
@@ -44,32 +41,29 @@ abstract final class QuestCatalog {
     ),
     QuestPreset(
       type: QuestType.sport,
-      emoji: '🏋️',
       label: 'Sport',
       unitLabel: 'min',
       target: 30,
-      input: QuestInput.stepper,
-      step: 10,
+      input: QuestInput.toggle,
     ),
     QuestPreset(
       type: QuestType.sleep,
-      emoji: '😴',
       label: 'Dormir assez',
       unitLabel: 'h',
       target: 7.5,
       input: QuestInput.number,
+      step: 0.5,
     ),
     QuestPreset(
       type: QuestType.steps,
-      emoji: '🚶',
       label: 'Marcher',
       unitLabel: 'pas',
       target: 8000,
       input: QuestInput.number,
+      step: 1000,
     ),
     QuestPreset(
       type: QuestType.meditation,
-      emoji: '🧘',
       label: 'Méditer',
       unitLabel: 'min',
       target: 10,
@@ -78,7 +72,6 @@ abstract final class QuestCatalog {
     ),
     QuestPreset(
       type: QuestType.reading,
-      emoji: '📖',
       label: 'Lire',
       unitLabel: 'min',
       target: 20,
@@ -87,7 +80,6 @@ abstract final class QuestCatalog {
     ),
     QuestPreset(
       type: QuestType.noScreen,
-      emoji: '📵',
       label: 'Pas d’écran après 23 h',
       unitLabel: 'fait',
       target: 1,
@@ -95,7 +87,6 @@ abstract final class QuestCatalog {
     ),
     QuestPreset(
       type: QuestType.custom,
-      emoji: '✨',
       label: '',
       unitLabel: 'fois',
       target: 1,

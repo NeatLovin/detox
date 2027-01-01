@@ -61,7 +61,6 @@ class QuestLog {
     required this.day,
     required this.value,
     required this.done,
-    this.xpAwarded = false,
   });
 
   factory QuestLog.fromJson(Map<String, dynamic> json) => QuestLog(
@@ -69,16 +68,12 @@ class QuestLog {
     day: parseDay(json['day'] as String),
     value: (json['value'] as num).toDouble(),
     done: json['done'] as bool? ?? false,
-    xpAwarded: json['xp_awarded'] as bool? ?? false,
   );
 
   final String questId;
   final DateTime day;
   final double value;
   final bool done;
-
-  /// True once this quest-day has paid its XP (never twice).
-  final bool xpAwarded;
 }
 
 /// Formats a quest value without a useless ".0" (7.5 h, 8 verres).
@@ -115,55 +110,26 @@ class QuestDraft {
       target <= 100000;
 }
 
-/// Today's view of one quest: progress, completion and streak.
+/// Today's value of one habit.
 class QuestProgress {
-  const QuestProgress({
-    required this.quest,
-    required this.value,
-    required this.streak,
-    this.xpAwarded = false,
-  });
+  const QuestProgress({required this.quest, required this.value});
 
-  /// Builds the view of [quest] for [today] from its logs.
-  factory QuestProgress.of(
-    DailyQuest quest,
-    Iterable<QuestLog> logs,
-    DateTime today,
-  ) {
-    final mine = logs.where((l) => l.questId == quest.id).toList();
-    final todayKey = dayKey(today);
-    final todayLog = mine.where((l) => dayKey(l.day) == todayKey).firstOrNull;
-    return QuestProgress(
-      quest: quest,
-      value: todayLog?.value ?? 0,
-      xpAwarded: todayLog?.xpAwarded ?? false,
-      streak: consecutiveDays(
-        mine.where((l) => l.done).map((l) => l.day),
-        today,
-      ),
-    );
+  /// Reads the value of [quest] for [today] from its logs.
+  factory QuestProgress.of(DailyQuest quest, Iterable<QuestLog> logs, DateTime today) {
+    final key = dayKey(today);
+    final log = logs.where((l) => l.questId == quest.id && dayKey(l.day) == key).firstOrNull;
+    return QuestProgress(quest: quest, value: log?.value ?? 0);
   }
 
   final DailyQuest quest;
   final double value;
-  final int streak;
-
-  /// Today's XP already paid (a quest-day pays once, even after undo/redo).
-  final bool xpAwarded;
 
   bool get done => value >= quest.target;
-
-  /// 0..1, for a progress bar.
-  double get ratio => quest.target <= 0 ? 0 : (value / quest.target).clamp(0.0, 1.0);
 }
 
-/// Summary of the day across all active quests.
+/// Today across all active habits.
 class QuestDay {
   const QuestDay(this.items);
 
   final List<QuestProgress> items;
-
-  int get doneCount => items.where((p) => p.done).length;
-  int get total => items.length;
-  bool get allDone => items.isNotEmpty && doneCount == total;
 }

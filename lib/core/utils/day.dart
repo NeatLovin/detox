@@ -19,18 +19,11 @@ DateTime parseDay(String value) {
   return DateTime(parts[0], parts[1], parts[2]);
 }
 
-/// Number of consecutive days ending today (or yesterday, if today is not
-/// done yet) found in [doneDays]. A streak still counts while today is open.
-int consecutiveDays(Iterable<DateTime> doneDays, DateTime today) {
-  final days = {for (final d in doneDays) dayKey(d)};
-  var cursor = dayOf(today);
-  if (!days.contains(dayKey(cursor))) {
-    cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
-  }
-  var count = 0;
-  while (days.contains(dayKey(cursor))) {
-    count++;
-    cursor = DateTime(cursor.year, cursor.month, cursor.day - 1);
-  }
-  return count;
-}
+/// [day] moved by [days], safe across clock changes.
+DateTime addDays(DateTime day, int days) => DateTime(day.year, day.month, day.day + days);
+
+/// Number of calendar days from [from] to [to].
+int daysBetween(DateTime from, DateTime to) =>
+    DateTime.utc(to.year, to.month, to.day)
+        .difference(DateTime.utc(from.year, from.month, from.day))
+        .inDays;

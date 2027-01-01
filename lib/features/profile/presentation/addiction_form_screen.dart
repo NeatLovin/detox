@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/button_spinner.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../addictions/data/addiction_repository.dart';
@@ -12,7 +14,7 @@ import '../../addictions/domain/addiction_limits.dart';
 import '../../addictions/domain/addiction_progress.dart';
 import '../../addictions/presentation/addiction_providers.dart';
 import '../../addictions/presentation/widgets/addiction_draft_form.dart';
-import '../../addictions/presentation/widgets/addiction_type_label.dart';
+import '../../addictions/presentation/widgets/addiction_type_picker.dart';
 
 /// Adds a new addiction, or edits one when [addictionId] is set.
 class AddictionFormScreen extends ConsumerWidget {
@@ -33,7 +35,10 @@ class AddictionFormScreen extends ConsumerWidget {
         if (existing == null) {
           return Scaffold(
             appBar: AppBar(),
-            body: EmptyState(emoji: '🤷', message: l10n.errorGeneric),
+            body: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppTheme.gutter),
+              child: EmptyState(message: l10n.addictionNotFound),
+            ),
           );
         }
         return _AddictionForm(existing: existing);
@@ -114,8 +119,9 @@ class _AddictionFormState extends ConsumerState<_AddictionForm> {
       } else {
         await repository.update(existing.id, _draft);
       }
+      if (!mounted) return;
       ref.invalidate(myAddictionsProvider);
-      if (mounted) Navigator.of(context).pop();
+      Navigator.of(context).pop();
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -129,7 +135,6 @@ class _AddictionFormState extends ConsumerState<_AddictionForm> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     final activeTypes = AddictionLimits.activeTypes(
       ref.watch(myAddictionsProvider).value ?? const [],
     ).toList();
@@ -143,28 +148,13 @@ class _AddictionFormState extends ConsumerState<_AddictionForm> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 8, AppTheme.gutter, 32),
           children: [
             if (!_isEdit) ...[
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final preset in AddictionCatalog.presets)
-                    ChoiceChip(
-                      avatar: Text(preset.emoji),
-                      label: Text(addictionTypeLabel(l10n, preset.type)),
-                      selected: _draft.type == preset.type,
-                      onSelected:
-                          AddictionLimits.canAdd(activeTypes, preset.type)
-                          ? (_) => setState(
-                              () => _draft = AddictionCatalog.draftFor(
-                                preset.type,
-                              ),
-                            )
-                          : null,
-                    ),
-                ],
+              AddictionTypePicker(
+                isSelected: (type) => type == _draft.type,
+                isEnabled: (type) => AddictionLimits.canAdd(activeTypes, type),
+                onTap: (type) => setState(() => _draft = AddictionCatalog.draftFor(type)),
               ),
               const SizedBox(height: 24),
             ],
@@ -175,22 +165,7 @@ class _AddictionFormState extends ConsumerState<_AddictionForm> {
               showQuitDate: !_isEdit,
               onChanged: (draft) => setState(() => _draft = draft),
             ),
-            if (atLimit) ...[
-              const SizedBox(height: 16),
-              Text(
-                l10n.errorTooManyAddictions,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
-            ],
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
-            ],
+            FormError(atLimit ? l10n.errorTooManyAddictions : _error),
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _busy || atLimit ? null : _save,

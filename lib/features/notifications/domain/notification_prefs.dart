@@ -6,9 +6,9 @@ abstract final class ReminderHours {
 }
 
 /// Route to open when a notification is tapped. Only in-app routes are
-/// accepted; anything else opens the home screen.
+/// accepted; anything else (such as the former /quests) opens the home screen.
 String routeForNotification(Map<String, dynamic> data) {
-  const allowed = {'/home', '/community', '/quests'};
+  const allowed = {'/home', '/community'};
   final route = data['route'];
   return route is String && allowed.contains(route) ? route : '/home';
 }

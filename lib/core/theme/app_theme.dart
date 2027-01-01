@@ -185,6 +185,9 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: c.ground,
       splashFactory: InkSparkle.splashFactory,
       extensions: [c],
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(Icons.chevron_left, size: 28),
+      ),
       dividerTheme: DividerThemeData(color: c.line, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
         backgroundColor: c.ground,

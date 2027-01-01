@@ -78,10 +78,12 @@ void main() {
       expect(Milestones.all.first.bonusXp, 20);
       expect(Milestones.all.last.bonusXp, 2000);
     });
+  });
 
-    test('a relapse costs HP only', () {
-      expect(Milestones.hpPerRelapse, 25);
-      expect(Milestones.hpPerCleanDay, 5);
-    });
+  test('level up only on a real increase, never on first load', () {
+    expect(isLevelUp(previousLevel: null, nextLevel: 5), isFalse);
+    expect(isLevelUp(previousLevel: 4, nextLevel: 4), isFalse);
+    expect(isLevelUp(previousLevel: 4, nextLevel: 5), isTrue);
+    expect(isLevelUp(previousLevel: 5, nextLevel: 4), isFalse);
   });
 }

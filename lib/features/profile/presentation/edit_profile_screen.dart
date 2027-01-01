@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/session/session_providers.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/button_spinner.dart';
+import '../../community/presentation/community_providers.dart';
 import '../../onboarding/domain/profile_rules.dart';
-import '../../onboarding/presentation/widgets/emoji_grid.dart';
 import '../data/profile_repository.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
@@ -21,9 +23,6 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   late final _usernameController = TextEditingController(
     text: ref.read(currentProfileProvider).value?.username ?? '',
   );
-  late String _avatar =
-      ref.read(currentProfileProvider).value?.avatarEmoji ??
-      ProfileRules.avatarEmojis.first;
   bool _busy = false;
   String? _error;
 
@@ -54,13 +53,11 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
         });
         return;
       }
-      await repository.updateProfile(
-        userId: profile.id,
-        username: username,
-        avatarEmoji: _avatar,
-      );
-      ref.invalidate(currentProfileProvider);
+      await repository.updateProfile(userId: profile.id, username: username);
       if (!mounted) return;
+      ref.invalidate(currentProfileProvider);
+      ref.invalidate(leaderboardProvider);
+      ref.invalidate(weekLeaderboardProvider);
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.profileUpdated)));
       Navigator.of(context).pop();
@@ -77,46 +74,28 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.profileEdit)),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 16, AppTheme.gutter, 32),
           children: [
-            Center(child: Text(_avatar, style: const TextStyle(fontSize: 72))),
-            const SizedBox(height: 16),
             TextFormField(
               controller: _usernameController,
+              enabled: !_busy,
               maxLength: 20,
               autocorrect: false,
               decoration: InputDecoration(
                 labelText: l10n.onboardingUsernameLabel,
                 helperText: l10n.errorUsernameInvalid,
+                counterText: '',
               ),
               validator: (value) => ProfileRules.isValidUsername(value ?? '')
                   ? null
                   : l10n.errorUsernameInvalid,
             ),
-            const SizedBox(height: 16),
-            Text(
-              l10n.onboardingAvatarTitle,
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            EmojiGrid(
-              selected: _avatar,
-              onSelected: (emoji) => setState(() => _avatar = emoji),
-            ),
-            if (_error != null) ...[
-              const SizedBox(height: 16),
-              Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
-            ],
+            FormError(_error),
             const SizedBox(height: 24),
             FilledButton(
               onPressed: _busy ? null : _save,

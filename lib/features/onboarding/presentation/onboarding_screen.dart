@@ -6,29 +6,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/session/session_providers.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/button_spinner.dart';
+import '../../../shared/widgets/rows.dart';
 import '../../addictions/data/addiction_repository.dart';
 import '../../addictions/domain/addiction.dart';
 import '../../addictions/domain/addiction_catalog.dart';
 import '../../addictions/domain/addiction_limits.dart';
 import '../../addictions/presentation/widgets/addiction_draft_form.dart';
 import '../../addictions/presentation/widgets/addiction_type_label.dart';
+import '../../addictions/presentation/widgets/addiction_type_picker.dart';
 import '../../profile/data/motivation_repository.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../quests/data/quest_repository.dart';
 import '../../quests/domain/quest.dart';
 import '../../quests/domain/quest_catalog.dart';
-import '../../quests/presentation/widgets/quest_draft_tile.dart';
+import '../../quests/presentation/habit_picker.dart';
+import '../../quests/presentation/widgets/habit_draft_fields.dart';
 import '../domain/profile_rules.dart';
-import 'widgets/emoji_grid.dart';
 
 enum _UsernameStatus { unknown, checking, available, taken }
 
-/// Profile → addictions → daily challenges (quests) → preferences.
+/// Name, addictions, daily habits, then privacy and reasons.
 const _stepCount = 4;
 
-/// Suggested on first launch: three quests make the all-done bonus reachable.
-const _suggestedQuests = [QuestType.water, QuestType.sport, QuestType.sleep];
+/// Suggested on first launch: sport is what the calendar follows.
+const _suggestedQuests = [QuestType.sport, QuestType.sleep];
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -44,7 +48,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _questsFormKey = GlobalKey<FormState>();
 
   int _step = 0;
-  String _avatar = ProfileRules.avatarEmojis.first;
   _UsernameStatus _usernameStatus = _UsernameStatus.unknown;
   Timer? _debounce;
   final _drafts = <AddictionType, AddictionDraft>{};
@@ -89,15 +92,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _goTo(3);
   }
 
-  void _toggleQuest(QuestType type, bool selected) {
-    setState(() {
-      if (selected) {
-        _quests[type] = QuestCatalog.draftFor(type);
-      } else {
-        _quests.remove(type);
-      }
-    });
-  }
+  void _toggleQuest(QuestType type) => setState(() {
+    if (_quests.remove(type) == null) _quests[type] = QuestCatalog.draftFor(type);
+  });
 
   void _onUsernameChanged(String value) {
     _debounce?.cancel();
@@ -141,16 +138,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     _profileFormKey.currentState!.validate();
   }
 
-  void _toggle(AddictionType type, bool selected) {
-    setState(() {
-      if (selected) {
-        _drafts[type] = AddictionCatalog.draftFor(type);
-      } else {
-        _drafts.remove(type);
-      }
-      _error = null;
-    });
-  }
+  void _toggle(AddictionType type) => setState(() {
+    if (_drafts.remove(type) == null) _drafts[type] = AddictionCatalog.draftFor(type);
+    _error = null;
+  });
 
   Future<void> _finish() async {
     final l10n = context.l10n;
@@ -167,7 +158,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             .createProfile(
               userId: userId,
               username: _usernameController.text,
-              avatarEmoji: _avatar,
               isPrivate: _isPrivate,
             );
         _profileCreated = true;
@@ -219,302 +209,213 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.onboardingStep(_step + 1, _stepCount)),
+          automaticallyImplyLeading: false,
           leading: _step > 0
               ? BackButton(onPressed: _busy ? null : () => _goTo(_step - 1))
               : null,
-          bottom: PreferredSize(
-            preferredSize: const Size.fromHeight(4),
-            child: LinearProgressIndicator(value: (_step + 1) / _stepCount),
+          titleSpacing: _step > 0 ? 0 : AppTheme.gutter,
+          title: Text(
+            l10n.onboardingStep(_step + 1, _stepCount),
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(color: context.colors.muted),
           ),
         ),
         body: SafeArea(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: switch (_step) {
-              0 => _buildProfileStep(l10n),
-              1 => _buildAddictionsStep(l10n),
-              2 => _buildQuestsStep(l10n),
-              _ => _buildPreferencesStep(l10n),
-            },
-          ),
+          child: switch (_step) {
+            0 => _buildProfileStep(l10n),
+            1 => _buildAddictionsStep(l10n),
+            2 => _buildHabitsStep(l10n),
+            _ => _buildPreferencesStep(l10n),
+          },
         ),
       ),
     );
+  }
+
+  /// Same layout for every step: title, explanation, content, then a button
+  /// that stays at the bottom.
+  Widget _page({
+    required String step,
+    required String title,
+    required String subtitle,
+    required List<Widget> children,
+    required VoidCallback? onContinue,
+    required String action,
+    GlobalKey<FormState>? formKey,
+  }) {
+    final text = Theme.of(context).textTheme;
+    final page = Column(
+      children: [
+        Expanded(
+          // Not lazy: fields scrolled out of sight must still be validated.
+          child: SingleChildScrollView(
+            key: ValueKey(step),
+            padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 8, AppTheme.gutter, 24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(header: true, child: Text(title, style: text.headlineLarge)),
+                const SizedBox(height: 8),
+                Text(subtitle, style: text.bodyMedium?.copyWith(color: context.colors.muted)),
+                const SizedBox(height: 22),
+                ...children,
+                FormError(_error),
+              ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 8, AppTheme.gutter, 16),
+          child: FilledButton(
+            onPressed: _busy ? null : onContinue,
+            child: _busy ? const ButtonSpinner() : Text(action),
+          ),
+        ),
+      ],
+    );
+    return formKey == null ? page : Form(key: formKey, child: page);
   }
 
   Widget _buildProfileStep(AppLocalizations l10n) {
-    final theme = Theme.of(context);
+    final c = context.colors;
     final suffix = switch (_usernameStatus) {
       _UsernameStatus.checking => const Padding(
         padding: EdgeInsets.all(14),
-        child: SizedBox.square(
-          dimension: 18,
-          child: CircularProgressIndicator(strokeWidth: 2),
-        ),
+        child: SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
       ),
-      _UsernameStatus.available => const Icon(
-        Icons.check_circle,
-        color: Colors.greenAccent,
-      ),
-      _UsernameStatus.taken => Icon(
-        Icons.cancel,
-        color: theme.colorScheme.error,
-      ),
+      _UsernameStatus.available => Icon(Icons.check, color: c.ink),
+      _UsernameStatus.taken => Icon(Icons.close, color: Theme.of(context).colorScheme.error),
       _UsernameStatus.unknown => null,
     };
-
-    return Form(
-      key: _profileFormKey,
-      child: ListView(
-        key: const ValueKey('profile-step'),
-        padding: const EdgeInsets.all(24),
-        children: [
-          Center(child: Text(_avatar, style: const TextStyle(fontSize: 72))),
-          const SizedBox(height: 8),
-          Text(
-            l10n.onboardingProfileTitle,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.headlineMedium,
+    return _page(
+      step: 'profile-step',
+      formKey: _profileFormKey,
+      title: l10n.onboardingProfileTitle,
+      subtitle: l10n.onboardingProfileSubtitle,
+      onContinue: _goToAddictions,
+      action: l10n.commonContinue,
+      children: [
+        TextFormField(
+          controller: _usernameController,
+          maxLength: 20,
+          autocorrect: false,
+          decoration: InputDecoration(
+            labelText: l10n.onboardingUsernameLabel,
+            helperText: _usernameStatus == _UsernameStatus.available
+                ? l10n.onboardingUsernameAvailable
+                : l10n.errorUsernameInvalid,
+            counterText: '',
+            suffixIcon: suffix,
           ),
-          const SizedBox(height: 24),
-          TextFormField(
-            controller: _usernameController,
-            maxLength: 20,
-            autocorrect: false,
-            decoration: InputDecoration(
-              labelText: l10n.onboardingUsernameLabel,
-              helperText: _usernameStatus == _UsernameStatus.available
-                  ? l10n.onboardingUsernameAvailable
-                  : l10n.errorUsernameInvalid,
-              suffixIcon: suffix,
-            ),
-            validator: (value) {
-              if (!ProfileRules.isValidUsername(value ?? '')) {
-                return l10n.errorUsernameInvalid;
-              }
-              if (_usernameStatus == _UsernameStatus.taken) {
-                return l10n.errorUsernameTaken;
-              }
-              return null;
-            },
-            onChanged: _onUsernameChanged,
-          ),
-          const SizedBox(height: 16),
-          Text(l10n.onboardingAvatarTitle, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 12),
-          EmojiGrid(
-            selected: _avatar,
-            onSelected: (emoji) => setState(() => _avatar = emoji),
-          ),
-          const SizedBox(height: 24),
-          FilledButton(
-            onPressed: _busy ? null : _goToAddictions,
-            child: _busy ? const ButtonSpinner() : Text(l10n.commonContinue),
-          ),
-        ],
-      ),
+          validator: (value) {
+            if (!ProfileRules.isValidUsername(value ?? '')) return l10n.errorUsernameInvalid;
+            if (_usernameStatus == _UsernameStatus.taken) return l10n.errorUsernameTaken;
+            return null;
+          },
+          onChanged: _onUsernameChanged,
+        ),
+      ],
     );
   }
 
-  Widget _buildAddictionsStep(AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return Form(
-      key: _addictionsFormKey,
-      child: ListView(
-        key: const ValueKey('addictions-step'),
-        padding: const EdgeInsets.all(24),
-        children: [
-          Text(
-            l10n.onboardingAddictionsTitle,
-            style: theme.textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(l10n.onboardingAddictionsSubtitle),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final preset in AddictionCatalog.presets)
-                FilterChip(
-                  avatar: Text(preset.emoji),
-                  label: Text(addictionTypeLabel(l10n, preset.type)),
-                  selected: _drafts.containsKey(preset.type),
-                  // Unselected chips are disabled once the cap is reached.
-                  onSelected:
-                      _busy ||
-                          (!_drafts.containsKey(preset.type) &&
-                              !AddictionLimits.canAdd(
-                                _drafts.keys,
-                                preset.type,
-                              ))
-                      ? null
-                      : (value) => _toggle(preset.type, value),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          for (final entry in _drafts.entries) ...[
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      '${AddictionCatalog.of(entry.key).emoji}  '
-                      '${addictionTypeLabel(l10n, entry.key)}',
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    AddictionDraftForm(
-                      key: ValueKey(entry.key),
-                      draft: entry.value,
-                      onChanged: (draft) =>
-                          setState(() => _drafts[entry.key] = draft),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_error != null) ...[
-            Text(
-              _error!,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: theme.colorScheme.error),
-            ),
-            const SizedBox(height: 12),
-          ],
-          FilledButton(
-            onPressed: _busy ? null : _goToQuests,
-            child: Text(l10n.commonContinue),
-          ),
-        ],
+  Widget _buildAddictionsStep(AppLocalizations l10n) => _page(
+    step: 'addictions-step',
+    formKey: _addictionsFormKey,
+    title: l10n.onboardingAddictionsTitle,
+    subtitle: l10n.onboardingAddictionsSubtitle,
+    onContinue: _goToQuests,
+    action: l10n.commonContinue,
+    children: [
+      AddictionTypePicker(
+        isSelected: _drafts.containsKey,
+        // The others are disabled once the cap is reached.
+        isEnabled: (type) =>
+            !_busy &&
+            (_drafts.containsKey(type) || AddictionLimits.canAdd(_drafts.keys, type)),
+        onTap: _toggle,
       ),
-    );
-  }
+      for (final entry in _drafts.entries) ...[
+        const SizedBox(height: 28),
+        Text(
+          addictionTypeLabel(l10n, entry.key),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
+        AddictionDraftForm(
+          key: ValueKey(entry.key),
+          draft: entry.value,
+          onChanged: (draft) => setState(() => _drafts[entry.key] = draft),
+        ),
+      ],
+    ],
+  );
 
-  Widget _buildQuestsStep(AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    final atCap = _quests.length >= QuestLimits.maxActive;
-    return Form(
-      key: _questsFormKey,
-      child: ListView(
-        key: const ValueKey('quests-step'),
-        padding: const EdgeInsets.all(24),
-        children: [
-          Text(l10n.onboardingQuestsTitle, style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(l10n.onboardingQuestsSubtitle),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final preset in QuestCatalog.presets)
-                FilterChip(
-                  avatar: Text(preset.emoji),
-                  label: Text(l10n.questTypeLabel(preset.type.dbValue)),
-                  selected: _quests.containsKey(preset.type),
-                  onSelected: _busy || (atCap && !_quests.containsKey(preset.type))
-                      ? null
-                      : (value) => _toggleQuest(preset.type, value),
-                ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          for (final entry in _quests.entries) ...[
-            QuestDraftTile(
-              key: ValueKey(entry.key),
-              draft: entry.value,
-              onChanged: (draft) => _quests[entry.key] = draft,
-              onRemove: () => _toggleQuest(entry.key, false),
-            ),
-            const SizedBox(height: 12),
-          ],
-          if (_quests.isEmpty)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                l10n.onboardingQuestsNone,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-          FilledButton(
-            onPressed: _busy ? null : _goToPreferences,
-            child: Text(l10n.commonContinue),
-          ),
-        ],
+  Widget _buildHabitsStep(AppLocalizations l10n) => _page(
+    step: 'habits-step',
+    formKey: _questsFormKey,
+    title: l10n.onboardingHabitsTitle,
+    subtitle: l10n.onboardingHabitsSubtitle,
+    onContinue: _goToPreferences,
+    action: l10n.commonContinue,
+    children: [
+      HabitPicker(
+        isSelected: _quests.containsKey,
+        isEnabled: (type) =>
+            !_busy && (_quests.containsKey(type) || _quests.length < QuestLimits.maxActive),
+        onTap: _toggleQuest,
       ),
-    );
-  }
+      const SizedBox(height: 28),
+      for (final entry in _quests.entries)
+        HabitDraftFields(
+          key: ValueKey(entry.key),
+          draft: entry.value,
+          onChanged: (draft) => _quests[entry.key] = draft,
+        ),
+    ],
+  );
 
   Widget _buildPreferencesStep(AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    return ListView(
-      key: const ValueKey('preferences-step'),
-      padding: const EdgeInsets.all(24),
+    final text = Theme.of(context).textTheme;
+    return _page(
+      step: 'preferences-step',
+      title: l10n.onboardingPrefsTitle,
+      subtitle: l10n.onboardingPrefsSubtitle,
+      onContinue: _finish,
+      action: l10n.onboardingFinish,
       children: [
-        Text(l10n.onboardingPrefsTitle, style: theme.textTheme.headlineMedium),
-        const SizedBox(height: 8),
-        Text(l10n.onboardingPrefsSubtitle),
-        const SizedBox(height: 16),
-        Card(
-          child: SwitchListTile(
-            value: _isPrivate,
-            secondary: Icon(_isPrivate ? Icons.lock : Icons.public),
-            title: Text(l10n.profilePrivateToggle),
-            subtitle: Text(
-              _isPrivate ? l10n.profilePrivateOn : l10n.profilePrivateOff,
-            ),
-            onChanged: _busy ? null : (v) => setState(() => _isPrivate = v),
-          ),
+        SwitchRow(
+          label: l10n.profilePrivateToggle,
+          detail: _isPrivate ? l10n.profilePrivateOn : l10n.profilePrivateOff,
+          value: _isPrivate,
+          onChanged: _busy ? null : (v) => setState(() => _isPrivate = v),
         ),
-        const SizedBox(height: 24),
-        Text(l10n.motivationsTitle, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 28),
+        Text(l10n.profileReasons, style: text.titleLarge),
         const SizedBox(height: 4),
-        Text(l10n.onboardingMotivationsSubtitle, style: theme.textTheme.bodySmall),
-        const SizedBox(height: 12),
+        Text(l10n.reasonsHint, style: text.bodySmall),
+        const SizedBox(height: 14),
         for (final (index, controller) in _motivations.indexed) ...[
           TextField(
             controller: controller,
             enabled: !_busy,
             maxLength: 140,
+            textCapitalization: TextCapitalization.sentences,
             decoration: InputDecoration(
-              hintText: index == 0 ? l10n.motivationsHint : null,
-              prefixIcon: const Icon(Icons.favorite_outline),
+              hintText: index == 0 ? l10n.reasonsExample : null,
+              counterText: '',
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 10),
         ],
         if (_motivations.length < maxMotivations)
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton.icon(
+            child: TextButton(
               onPressed: _busy
                   ? null
                   : () => setState(() => _motivations.add(TextEditingController())),
-              icon: const Icon(Icons.add),
-              label: Text(l10n.motivationsAdd),
+              child: Text(l10n.reasonsAdd),
             ),
           ),
-        if (_error != null) ...[
-          const SizedBox(height: 12),
-          Text(
-            _error!,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: theme.colorScheme.error),
-          ),
-        ],
-        const SizedBox(height: 16),
-        FilledButton(
-          onPressed: _busy ? null : _finish,
-          child: _busy ? const ButtonSpinner() : Text(l10n.onboardingFinish),
-        ),
       ],
     );
   }

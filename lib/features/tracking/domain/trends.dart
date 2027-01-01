@@ -13,10 +13,12 @@ class Moments {
     this.topSlot,
   });
 
-  factory Moments.of(Iterable<RelapseMark> relapses) {
+  factory Moments.of(History history, DateTime today) {
+    final now = dayOf(today);
     final weekdays = List.filled(7, 0);
     final slots = List.filled(4, 0);
-    for (final r in relapses) {
+    for (final r in history.relapses) {
+      if (daysBetween(dayOf(r.at), now) >= windowWeeks * 7) continue;
       final local = r.at.toLocal();
       weekdays[local.weekday - 1]++;
       slots[local.hour ~/ 6]++;
@@ -28,6 +30,8 @@ class Moments {
       topSlot: _standout(slots),
     );
   }
+
+  static const windowWeeks = 12;
 
   /// Under this many relapses, any pattern would be chance.
   static const minRelapses = 8;

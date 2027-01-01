@@ -64,13 +64,3 @@ abstract class AddictionDraft with _$AddictionDraft {
     required DateTime quitStartedAt,
   }) = _AddictionDraft;
 }
-
-@freezed
-abstract class RelapseInput with _$RelapseInput {
-  const factory RelapseInput({
-    required String addictionId,
-    required DateTime occurredAt,
-    String? note,
-    @Default(false) bool shared,
-  }) = _RelapseInput;
-}

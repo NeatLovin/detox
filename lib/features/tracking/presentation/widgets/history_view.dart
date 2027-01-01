@@ -67,10 +67,14 @@ class _HistoryViewState extends State<HistoryView> {
         : DateTime(first.year, first.month);
     final canGoBack = _month.isAfter(oldest);
 
-    final summary = [
-      if (calendar.hasTrackedDays) l10n.trackingCleanDays(calendar.cleanDays),
-      if (_showSport && all.followsSport) l10n.trackingSportDays(calendar.sportDays),
-    ].join(', ');
+    final tracked = calendar.hasTrackedDays;
+    final parts = [
+      if (tracked) l10n.trackingCleanDays(calendar.cleanDays),
+      if (_showSport && all.followsSport)
+        tracked
+            ? l10n.trackingSportDays(calendar.sportDays)
+            : l10n.trackingSportOnly(calendar.sportDays),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -123,9 +127,9 @@ class _HistoryViewState extends State<HistoryView> {
         ),
         const SizedBox(height: 16),
         MonthCalendar(month: calendar, onDayTap: widget.onDayTap),
-        if (summary.isNotEmpty) ...[
+        if (parts.isNotEmpty) ...[
           const SizedBox(height: 12),
-          Text(l10n.trackingSummary(summary), style: text.bodyLarge),
+          Text(capitalize(l10n.trackingSummary(parts.join(', '))), style: text.bodyLarge),
         ],
         const Padding(padding: EdgeInsets.symmetric(vertical: 20), child: Divider()),
         TrendSections(history: shown, today: widget.today, isMine: widget.isMine),

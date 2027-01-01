@@ -5,17 +5,16 @@ import '../data/community_repository.dart';
 import '../domain/feed_event.dart';
 import '../domain/feed_reaction.dart';
 import '../domain/leaderboard.dart';
-import '../domain/leaderboard_week.dart';
 import '../domain/player_profile.dart';
 
 part 'community_providers.g.dart';
 
 @riverpod
-Future<LeaderboardView> leaderboard(Ref ref) async {
+Future<List<LeaderboardEntry>> leaderboard(Ref ref) async {
   final userId = await ref.watch(authStateProvider.future);
-  if (userId == null) return LeaderboardView.from(const []);
+  if (userId == null) return const [];
   final entries = await ref.watch(communityRepositoryProvider).fetchLeaderboard();
-  return LeaderboardView.from(entries);
+  return sortedLeaderboard(entries);
 }
 
 /// Realtime global feed (newest first).
@@ -34,13 +33,13 @@ Future<PlayerProfile> playerProfile(Ref ref, String userId) =>
     ref.watch(communityRepositoryProvider).fetchPlayer(userId);
 
 @riverpod
-Future<LeaderboardView> weekLeaderboard(Ref ref) async {
+Future<List<LeaderboardEntry>> weekLeaderboard(Ref ref) async {
   final userId = await ref.watch(authStateProvider.future);
-  if (userId == null) return LeaderboardView.from(const []);
+  if (userId == null) return const [];
   final entries = await ref
       .watch(communityRepositoryProvider)
       .fetchWeekLeaderboard();
-  return LeaderboardView.from(entries);
+  return sortedLeaderboard(entries);
 }
 
 /// Leaderboard tab picked on the community screen (the week by default).

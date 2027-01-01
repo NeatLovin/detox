@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/clock.dart';
 import '../../../core/utils/day.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../shared/widgets/app_sheet.dart';
@@ -11,6 +12,7 @@ import '../../../shared/widgets/marks.dart';
 import '../../../shared/widgets/rows.dart';
 import '../../addictions/domain/addiction.dart';
 import '../../addictions/presentation/addiction_providers.dart';
+import '../../cravings/data/craving_repository.dart';
 import '../../cravings/domain/craving.dart';
 import '../../cravings/presentation/craving_providers.dart';
 import '../../quests/presentation/habit_actions.dart';
@@ -56,7 +58,26 @@ class DaySheet extends ConsumerStatefulWidget {
 class _DaySheetState extends ConsumerState<DaySheet> {
   /// Value switched but not confirmed by the server yet.
   bool? _pendingSport;
+  bool _busy = false;
   String? _error;
+
+  Future<void> _deleteCraving(String id) async {
+    final l10n = context.l10n;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(cravingRepositoryProvider).delete(id);
+      if (!mounted) return;
+      ref.invalidate(recentCravingsProvider);
+      await ref.read(recentCravingsProvider.future);
+    } catch (error) {
+      if (mounted) setState(() => _error = errorMessage(l10n, error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   Future<void> _setSport(bool done) async {
     final l10n = context.l10n;
@@ -81,7 +102,7 @@ class _DaySheetState extends ConsumerState<DaySheet> {
     final l10n = context.l10n;
     final c = context.colors;
     final key = dayKey(widget.day);
-    final isToday = widget.day == dayOf(DateTime.now());
+    final isToday = widget.day == ref.watch(todayProvider);
     final addictions = ref.watch(myAddictionsProvider).value ?? const <Addiction>[];
     final labels = {for (final a in addictions) a.id: a.label};
     final relapses = [
@@ -123,6 +144,11 @@ class _DaySheetState extends ConsumerState<DaySheet> {
                 ? null
                 : l10n.cravingTriggerLabel(e.trigger.dbValue),
             leading: DotMark(color: c.relapse, hollow: true),
+            trailing: IconButton(
+              tooltip: l10n.commonDelete,
+              onPressed: _busy ? null : () => _deleteCraving(e.id),
+              icon: const Icon(Icons.close, size: 20),
+            ),
           ),
         if (!followsSport && relapses.isEmpty && cravings.isEmpty)
           Padding(

@@ -103,15 +103,6 @@ class History {
   }
 }
 
-/// [day] moved by [days], safe across clock changes.
-DateTime addDays(DateTime day, int days) => DateTime(day.year, day.month, day.day + days);
-
-/// Number of calendar days from [from] to [to].
-int daysBetween(DateTime from, DateTime to) =>
-    DateTime.utc(to.year, to.month, to.day)
-        .difference(DateTime.utc(from.year, from.month, from.day))
-        .inDays;
-
 /// One day of the calendar.
 class CalendarDay {
   const CalendarDay({

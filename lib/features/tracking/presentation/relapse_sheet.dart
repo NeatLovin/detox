@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/utils/day.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
@@ -95,17 +96,21 @@ class _RelapseSheetState extends ConsumerState<RelapseSheet> {
   Future<void> _save(Addiction addiction) {
     final l10n = context.l10n;
     final shared = _shared ?? !addiction.isPrivate;
+    final quit = addiction.quitStartedAt;
+    final picked = _at ?? DateTime.now();
+    // The evening proposed for a past day can fall before the quit date.
+    final at = picked.isBefore(quit) ? quit : picked;
     return _run(
       (repo) => _isEdit
           ? repo.updateRelapse(
               id: widget.relapse!.id,
-              occurredAt: _at!,
+              occurredAt: at,
               note: _note.text,
               shared: shared,
             )
           : repo.addRelapse(
               addictionId: addiction.id,
-              occurredAt: _at ?? DateTime.now(),
+              occurredAt: at,
               note: _note.text,
               shared: shared,
             ),

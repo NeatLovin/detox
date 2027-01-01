@@ -108,6 +108,24 @@ class HealthRepository {
 
     return HealthReading(steps: steps, sleepMinutes: sleep, workoutMinutes: workout);
   }
+
+  /// Workouts started between [from] and [to]; empty when they cannot be read.
+  Future<List<Workout>> readWorkouts(DateTime from, DateTime to) async {
+    try {
+      await _configure();
+      final points = await _health.getHealthDataFromTypes(
+        types: const [HealthDataType.WORKOUT],
+        startTime: from,
+        endTime: to,
+      );
+      return [
+        for (final p in _health.removeDuplicates(points))
+          Workout(p.dateFrom, p.dateTo.difference(p.dateFrom).inMinutes),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
 }
 
 @Riverpod(keepAlive: true)
