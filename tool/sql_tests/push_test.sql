@@ -155,7 +155,7 @@ reset role;
 select private.send_reminders((private.zurich_today() + time '20:10') at time zone 'Europe/Zurich');
 select t2.eq(t2.pushed('reminder_quests', 'cccccccc-0000-0000-0000-00000000000b'), 1::bigint, 'quests reminder at 20 h');
 select t2.eq((select body from private.push_log where kind = 'reminder_quests'),
-  'Plus qu''une quête à boucler avant minuit. Tu gères !', 'quests reminder counts what is left');
+  'Il te reste une habitude à noter avant minuit.', 'quests reminder counts what is left');
 select t2.eq(t2.pushed('reminder_quests', 'cccccccc-0000-0000-0000-00000000000a'), 0::bigint, 'no quests, no reminder');
 
 update public.profiles set notify_reminders = false where id = 'cccccccc-0000-0000-0000-00000000000a';
