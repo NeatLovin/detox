@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlayerStats {
 
- String get userId; int get xp; int get level; int get hp;
+ String get userId; int get xp; int get level;
 /// Create a copy of PlayerStats
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PlayerStatsCopyWith<PlayerStats> get copyWith => _$PlayerStatsCopyWithImpl<Play
 @override
 bool operator ==(Object other) {
   final _this = this as PlayerStats;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerStats&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.xp, _this.xp) || other.xp == _this.xp)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.hp, _this.hp) || other.hp == _this.hp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerStats&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.xp, _this.xp) || other.xp == _this.xp)&&(identical(other.level, _this.level) || other.level == _this.level));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PlayerStats;
-  return Object.hash(runtimeType,_this.userId,_this.xp,_this.level,_this.hp);
+  return Object.hash(runtimeType,_this.userId,_this.xp,_this.level);
 }
 
 @override
 String toString() {
   final _this = this as PlayerStats;
-  return 'PlayerStats(userId: ${_this.userId}, xp: ${_this.xp}, level: ${_this.level}, hp: ${_this.hp})';
+  return 'PlayerStats(userId: ${_this.userId}, xp: ${_this.xp}, level: ${_this.level})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PlayerStatsCopyWith<$Res>  {
   factory $PlayerStatsCopyWith(PlayerStats value, $Res Function(PlayerStats) _then) = _$PlayerStatsCopyWithImpl;
 @useResult
 $Res call({
- String userId, int xp, int level, int hp
+ String userId, int xp, int level
 });
 
 
@@ -71,12 +71,11 @@ class _$PlayerStatsCopyWithImpl<$Res>
 
 /// Create a copy of PlayerStats
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? xp = null,Object? level = null,Object? hp = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? xp = null,Object? level = null,}) {
   return _then(PlayerStats(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,xp: null == xp ? _self.xp : xp // ignore: cast_nullable_to_non_nullable
 as int,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,hp: null == hp ? _self.hp : hp // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }
@@ -162,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  int xp,  int level,  int hp)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String userId,  int xp,  int level)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayerStats() when $default != null:
-return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
+return $default(_that.userId,_that.xp,_that.level);case _:
   return orElse();
 
 }
@@ -183,10 +182,10 @@ return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  int xp,  int level,  int hp)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String userId,  int xp,  int level)  $default,) {final _that = this;
 switch (_that) {
 case _PlayerStats():
-return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
+return $default(_that.userId,_that.xp,_that.level);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +202,10 @@ return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  int xp,  int level,  int hp)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String userId,  int xp,  int level)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayerStats() when $default != null:
-return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
+return $default(_that.userId,_that.xp,_that.level);case _:
   return null;
 
 }
@@ -217,14 +216,13 @@ return $default(_that.userId,_that.xp,_that.level,_that.hp);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _PlayerStats extends PlayerStats {
-  const _PlayerStats({required this.userId, this.xp = 0, this.level = 1, this.hp = 100}): super._();
+class _PlayerStats implements PlayerStats {
+  const _PlayerStats({required this.userId, this.xp = 0, this.level = 1});
   factory _PlayerStats.fromJson(Map<String, dynamic> json) => _$PlayerStatsFromJson(json);
 
 @override final  String userId;
 @override@JsonKey() final  int xp;
 @override@JsonKey() final  int level;
-@override@JsonKey() final  int hp;
 
 /// Create a copy of PlayerStats
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerStats&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.xp, xp) || other.xp == xp)&&(identical(other.level, level) || other.level == level)&&(identical(other.hp, hp) || other.hp == hp));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerStats&&(identical(other.userId, userId) || other.userId == userId)&&(identical(other.xp, xp) || other.xp == xp)&&(identical(other.level, level) || other.level == level));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,userId,xp,level,hp);
+    return Object.hash(runtimeType,userId,xp,level);
 }
 
 @override
 String toString() {
-    return 'PlayerStats(userId: $userId, xp: $xp, level: $level, hp: $hp)';
+    return 'PlayerStats(userId: $userId, xp: $xp, level: $level)';
 }
 
 
@@ -261,7 +259,7 @@ abstract mixin class _$PlayerStatsCopyWith<$Res> implements $PlayerStatsCopyWith
   factory _$PlayerStatsCopyWith(_PlayerStats value, $Res Function(_PlayerStats) _then) = __$PlayerStatsCopyWithImpl;
 @override @useResult
 $Res call({
- String userId, int xp, int level, int hp
+ String userId, int xp, int level
 });
 
 
@@ -278,12 +276,11 @@ class __$PlayerStatsCopyWithImpl<$Res>
 
 /// Create a copy of PlayerStats
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? xp = null,Object? level = null,Object? hp = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? userId = null,Object? xp = null,Object? level = null,}) {
   return _then(_PlayerStats(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
 as String,xp: null == xp ? _self.xp : xp // ignore: cast_nullable_to_non_nullable
 as int,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
-as int,hp: null == hp ? _self.hp : hp // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

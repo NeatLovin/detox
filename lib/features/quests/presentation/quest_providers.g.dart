@@ -85,7 +85,7 @@ final class QuestLogsProvider
   }
 }
 
-String _$questLogsHash() => r'486f0820a47478a210119b70951dc0ff1181bf9e';
+String _$questLogsHash() => r'1de44e36ac070a1763ac5868bed0750c39eb80db';
 
 /// Today's progress of every active quest.
 
@@ -124,4 +124,48 @@ final class QuestDayProvider
   }
 }
 
-String _$questDayHash() => r'9baeab71c65b0d80f89100d698d74e32b520b71b';
+String _$questDayHash() => r'1e30e24b2c799c95b32b4cb86eb8f5b048d1b20b';
+
+/// The active sport habit, or null when sport is not followed.
+
+@ProviderFor(sportHabit)
+final sportHabitProvider = SportHabitProvider._();
+
+/// The active sport habit, or null when sport is not followed.
+
+final class SportHabitProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DailyQuest?>,
+          DailyQuest?,
+          FutureOr<DailyQuest?>
+        >
+    with $FutureModifier<DailyQuest?>, $FutureProvider<DailyQuest?> {
+  /// The active sport habit, or null when sport is not followed.
+  SportHabitProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sportHabitProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sportHabitHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DailyQuest?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DailyQuest?> create(Ref ref) {
+    return sportHabit(ref);
+  }
+}
+
+String _$sportHabitHash() => r'0c1da986b2e5aaa0b03dcd422425605575b0c13d';

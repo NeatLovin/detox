@@ -48,27 +48,39 @@ final class HealthStateProvider
 
 String _$healthStateHash() => r'431d10440b311b1c1f1381d1bc221a5337f96644';
 
-/// Sync entry point for widgets (Riverpod function provider, re-run on demand
-/// with `ref.invalidate(healthSyncProvider)`).
+/// Fills steps, sleep and sport from Health Connect: today's values, and the
+/// sport of the last days the app was not opened. Returns how many values
+/// were written. Run by the home shell, again each time the app comes back.
+///
+/// Kept alive, and every dependency is read before the first await: this can
+/// take seconds, and a disposed ref may no longer be used.
 
 @ProviderFor(healthSync)
 final healthSyncProvider = HealthSyncProvider._();
 
-/// Sync entry point for widgets (Riverpod function provider, re-run on demand
-/// with `ref.invalidate(healthSyncProvider)`).
+/// Fills steps, sleep and sport from Health Connect: today's values, and the
+/// sport of the last days the app was not opened. Returns how many values
+/// were written. Run by the home shell, again each time the app comes back.
+///
+/// Kept alive, and every dependency is read before the first await: this can
+/// take seconds, and a disposed ref may no longer be used.
 
 final class HealthSyncProvider
     extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
     with $FutureModifier<int>, $FutureProvider<int> {
-  /// Sync entry point for widgets (Riverpod function provider, re-run on demand
-  /// with `ref.invalidate(healthSyncProvider)`).
+  /// Fills steps, sleep and sport from Health Connect: today's values, and the
+  /// sport of the last days the app was not opened. Returns how many values
+  /// were written. Run by the home shell, again each time the app comes back.
+  ///
+  /// Kept alive, and every dependency is read before the first await: this can
+  /// take seconds, and a disposed ref may no longer be used.
   HealthSyncProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'healthSyncProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -87,4 +99,4 @@ final class HealthSyncProvider
   }
 }
 
-String _$healthSyncHash() => r'19e8cea981c643769bedd0d027aac4e02ec7cca8';
+String _$healthSyncHash() => r'b144949359e10af4d858209678890988f2ff9a7a';

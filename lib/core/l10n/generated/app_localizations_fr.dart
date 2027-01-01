@@ -13,13 +13,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appTitle => 'Detox';
 
   @override
-  String get envMissingTitle => 'Configuration manquante';
-
-  @override
-  String get envMissingBody =>
-      'SUPABASE_URL et SUPABASE_ANON_KEY sont vides.\n\nCrée env.json à partir de env.example.json puis lance :\nflutter run --dart-define-from-file=env.json';
-
-  @override
   String get commonRetry => 'Réessayer';
 
   @override
@@ -32,25 +25,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonContinue => 'Continuer';
 
   @override
-  String get commonBack => 'Retour';
-
-  @override
-  String get commonCopy => 'Copier';
-
-  @override
-  String get commonCopied => 'Copié !';
-
-  @override
-  String get commonShare => 'Partager';
-
-  @override
   String get commonRequired => 'Requis';
 
   @override
   String get commonInvalidNumber => 'Nombre invalide';
 
   @override
-  String get errorGeneric => 'Oups, quelque chose a coincé. Réessaie.';
+  String get errorGeneric => 'Ça n’a pas marché. Réessaie dans un instant.';
 
   @override
   String get errorNetwork => 'Pas de connexion. Vérifie ton réseau.';
@@ -70,31 +51,18 @@ class AppLocalizationsFr extends AppLocalizations {
       '3 à 20 caractères : lettres, chiffres, . _ -';
 
   @override
-  String get errorRelapseInFuture => 'La date ne peut pas être dans le futur.';
-
-  @override
-  String get errorRelapseBeforeStreak =>
-      'Cette date est avant le début de ta série actuelle.';
+  String get errorRelapseInFuture => 'Cette date est dans le futur.';
 
   @override
   String get errorQuitDateInFuture =>
-      'La date d\'arrêt ne peut pas être dans le futur.';
+      'La date d’arrêt ne peut pas être dans le futur.';
 
   @override
   String get errorAddictionArchived => 'Cette addiction est archivée.';
 
   @override
   String get errorTooManyAddictions =>
-      'Maximum 6 addictions actives, dont 2 perso. Archive-en une pour en ajouter une autre.';
-
-  @override
-  String get navHome => 'Accueil';
-
-  @override
-  String get navProfile => 'Profil';
-
-  @override
-  String get authTagline => 'Arrête avec tes potes.\nLevel up chaque jour.';
+      '6 addictions maximum, dont 2 personnalisées. Archives-en une pour en ajouter une autre.';
 
   @override
   String get authEmailLabel => 'Ton email';
@@ -128,40 +96,37 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get authCodeResent => 'Nouveau code envoyé 📬';
+  String get authCodeResent => 'Nouveau code envoyé';
 
   @override
-  String get authChangeEmail => 'Changer d\'email';
+  String get authChangeEmail => 'Changer d’email';
 
   @override
   String onboardingStep(int current, int total) {
-    return 'Étape $current/$total';
+    return 'Étape $current sur $total';
   }
 
   @override
-  String get onboardingProfileTitle => 'Crée ton perso';
+  String get onboardingProfileTitle => 'Choisis ton pseudo';
 
   @override
   String get onboardingUsernameLabel => 'Pseudo';
 
   @override
-  String get onboardingUsernameAvailable => 'Dispo ✅';
-
-  @override
-  String get onboardingAvatarTitle => 'Choisis ton avatar';
+  String get onboardingUsernameAvailable => 'Ce pseudo est libre.';
 
   @override
   String get onboardingAddictionsTitle => 'Tu arrêtes quoi ?';
 
   @override
   String get onboardingAddictionsSubtitle =>
-      'Choisis une ou plusieurs addictions. Tout reste modifiable plus tard.';
+      'Une ou plusieurs addictions. Tout se modifie plus tard.';
 
   @override
   String get onboardingSelectAtLeastOne => 'Choisis au moins une addiction.';
 
   @override
-  String get onboardingFinish => 'C\'est parti 🚀';
+  String get onboardingFinish => 'Commencer';
 
   @override
   String get addictionLabelField => 'Nom';
@@ -173,28 +138,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addictionUnitCostField => 'Coût par unité (CHF)';
 
   @override
-  String get addictionBaselineField => 'Conso de base par jour';
+  String get addictionBaselineField => 'Consommation par jour';
 
   @override
-  String get addictionPrivateToggle => 'Privée';
+  String get addictionPrivateToggle => 'Addiction privée';
 
   @override
-  String get addictionPrivateHint =>
-      'Les autres joueurs ne verront jamais cette addiction.';
+  String get addictionPrivateHint => 'Le groupe ne la verra jamais.';
 
   @override
-  String get addictionQuitDateField => 'Date d\'arrêt';
-
-  @override
-  String addictionXpPerDay(int xp) {
-    return '+$xp XP par jour clean';
-  }
+  String get addictionQuitDateField => 'Date d’arrêt';
 
   @override
   String get addictionFormNewTitle => 'Nouvelle addiction';
 
   @override
-  String get addictionFormEditTitle => 'Modifier l\'addiction';
+  String get addictionFormEditTitle => 'Modifier l’addiction';
 
   @override
   String addictionTypeLabel(String type) {
@@ -212,72 +171,15 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String homeGreeting(String username) {
-    return 'Salut $username 👋';
-  }
-
-  @override
   String playerLevel(int level) {
-    return 'Niv. $level';
+    return 'Niveau $level';
   }
 
   @override
-  String playerXpProgress(int current, int total) {
-    return '$current / $total XP';
-  }
-
-  @override
-  String playerHp(int hp) {
-    return '$hp HP';
-  }
-
-  @override
-  String get playerKo =>
-      'KO 😵 Chaque jour clean te rend +5 HP. Tu vas te relever.';
-
-  @override
-  String playerLevelUp(int level) {
-    return 'Niveau $level ! ⬆️';
-  }
-
-  @override
-  String get homeNoAddictions => 'Aucune addiction suivie pour l\'instant.';
+  String get homeNoAddictions => 'Tu ne suis aucune addiction pour l’instant.';
 
   @override
   String get homeAddAddiction => 'Ajouter une addiction';
-
-  @override
-  String get cardCleanFor => 'Clean depuis';
-
-  @override
-  String get cardSaved => 'Économisés';
-
-  @override
-  String get cardAvoided => 'Évités';
-
-  @override
-  String get cardRecord => 'Record';
-
-  @override
-  String cardNextMilestone(int days) {
-    return 'Prochain palier : $days j';
-  }
-
-  @override
-  String cardMilestoneBonus(int xp) {
-    return '+$xp XP';
-  }
-
-  @override
-  String get cardAllMilestones => 'Tous les paliers atteints 👑';
-
-  @override
-  String get cardPrivate => 'Privée';
-
-  @override
-  String durationCompact(int days, int hours, int minutes, int seconds) {
-    return '${days}j ${hours}h ${minutes}m ${seconds}s';
-  }
 
   @override
   String durationDays(int count) {
@@ -292,42 +194,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get relapseButton => 'J\'ai rechuté';
+  String get relapseNoteLabel => 'Une note, si tu veux';
 
   @override
-  String relapseSheetTitle(String label) {
-    return 'Rechute · $label';
-  }
-
-  @override
-  String get relapseSheetSubtitle =>
-      'Pas de jugement ici. On note et on repart.';
-
-  @override
-  String get relapseWhen => 'Quand ?';
-
-  @override
-  String get relapseNoteLabel => 'Note (optionnelle)';
-
-  @override
-  String get relapseNoteHint => 'Ce qui s\'est passé, ce que tu retiens…';
-
-  @override
-  String get relapseShareToggle => 'Partager dans le feed';
+  String get relapseNoteHint => 'En soirée, après le repas…';
 
   @override
   String get relapseSharePrivateHint =>
-      'Addiction privée : le feed affichera seulement « une addiction privée ».';
-
-  @override
-  String get relapseConfirm => 'Valider';
-
-  @override
-  String get relapseKindMessage =>
-      'Ça arrive. Ton XP et ton niveau restent. On repart. 💪';
-
-  @override
-  String get leaderboardTitle => 'Classement général';
+      'Le groupe verra une rechute, sans savoir laquelle.';
 
   @override
   String leaderboardXp(int xp) {
@@ -335,109 +209,74 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get leaderboardYou => 'toi';
+  String get feedTitle => 'Ce qui s’est passé';
 
   @override
-  String get feedTitle => 'Le feed';
+  String get feedEmpty => 'Rien pour l’instant.';
 
   @override
-  String get feedEmpty =>
-      'Rien pour l\'instant. Le premier palier arrive vite !';
+  String get feedJoined => 'a rejoint le groupe';
 
   @override
-  String feedJoined(String username) {
-    return '$username a rejoint Detox 👋';
-  }
-
-  @override
-  String feedMilestone(String username, int days, String label) {
+  String feedMilestone(int days, String label) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
       locale: localeName,
-      other: '$days jours clean',
-      one: '1 jour clean',
+      other: 'a tenu $days jours',
+      one: 'a tenu 1 jour',
     );
-    return '$username : $_temp0 ($label)';
+    return '$_temp0 sans rechute ($label)';
   }
 
   @override
-  String feedLevelUp(String username, int level) {
-    return '$username passe niveau $level';
+  String feedLevelUp(int level) {
+    return 'passe au niveau $level';
   }
 
   @override
-  String feedRelapse(String username, String label) {
-    return '$username a rechuté ($label). Envoie-lui de la force 💪';
+  String feedRelapse(String label) {
+    return 'a partagé une rechute ($label)';
   }
 
   @override
-  String feedUnknown(String username) {
-    return '$username a fait un truc';
-  }
-
-  @override
-  String get timeAgoNow => 'à l\'instant';
+  String get timeAgoNow => 'À l’instant';
 
   @override
   String timeAgoMinutes(int n) {
-    return 'il y a $n min';
+    return 'Il y a $n min';
   }
 
   @override
   String timeAgoHours(int n) {
-    return 'il y a $n h';
+    return 'Il y a $n h';
   }
 
   @override
   String timeAgoDays(int n) {
-    return 'il y a $n j';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Il y a $n jours',
+      one: 'Hier',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get profileEdit => 'Modifier le profil';
+  String get profileEdit => 'Changer de pseudo';
 
   @override
-  String get profileUpdated => 'Profil mis à jour ✅';
-
-  @override
-  String get profileAddictionsTitle => 'Mes addictions';
-
-  @override
-  String get profileArchivedTitle => 'Archivées';
-
-  @override
-  String get profileArchive => 'Archiver';
-
-  @override
-  String profileArchiveConfirmTitle(String label) {
-    return 'Archiver « $label » ?';
-  }
-
-  @override
-  String get profileArchiveConfirmBody =>
-      'Le suivi s\'arrête. Ton XP et ton niveau restent.';
-
-  @override
-  String get profileSignOut => 'Se déconnecter';
-
-  @override
-  String profileStats(int level, int xp) {
-    return 'Niv. $level · $xp XP';
-  }
-
-  @override
-  String get navQuests => 'Quêtes';
+  String get profileUpdated => 'Pseudo mis à jour';
 
   @override
   String get errorTooManyQuests =>
-      'Maximum 8 quêtes actives. Archive-en une pour en ajouter une autre.';
+      '8 habitudes maximum. Archives-en une pour en ajouter une autre.';
 
   @override
-  String get errorQuestDayOutOfRange =>
-      'Tu peux seulement noter aujourd’hui ou hier.';
+  String get errorQuestDayOutOfRange => 'Ce jour ne peut plus être modifié.';
 
   @override
-  String get errorQuestArchived => 'Cette quête est archivée.';
+  String get errorQuestArchived => 'Cette habitude est archivée.';
 
   @override
   String get errorCravingInFuture => 'L’envie ne peut pas être dans le futur.';
@@ -447,61 +286,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tu peux noter les envies des 7 derniers jours seulement.';
 
   @override
-  String get errorSosNotFound => 'Ce SOS n’existe plus.';
-
-  @override
-  String get errorSosOwnAlert => 'Tu ne peux pas soutenir ton propre SOS.';
-
-  @override
-  String get errorSosExpired => 'Ce SOS est trop ancien.';
-
-  @override
-  String get errorSosAlreadyResolved => 'Ce SOS est déjà terminé.';
-
-  @override
   String get errorTooManyMotivations => '5 raisons maximum.';
 
   @override
-  String get homeSosButton => 'SOS';
+  String get pledgeButton => 'Je m’engage pour aujourd’hui';
 
   @override
-  String get homeLogCraving => 'Noter une envie';
-
-  @override
-  String get pledgeTitle => 'Engagement du jour';
-
-  @override
-  String get pledgeBody =>
-      'Engage-toi devant tout le monde à tenir aujourd’hui.';
-
-  @override
-  String get pledgeButton => 'Je m’engage 🤝';
-
-  @override
-  String get pledgeDone => 'Engagé pour aujourd’hui ✅';
-
-  @override
-  String xpGain(int xp) {
-    return '+$xp XP';
-  }
-
-  @override
-  String get cravingSheetTitle => 'Une envie ?';
-
-  @override
-  String get cravingSheetSubtitle =>
-      'La noter aide à repérer tes moments à risque.';
-
-  @override
-  String get cravingAddictionLabel => 'Envie de quoi ?';
-
-  @override
-  String cravingIntensity(int value) {
-    return 'Intensité : $value/5';
-  }
-
-  @override
-  String get cravingTriggerTitle => 'Déclencheur';
+  String get pledgeDone => 'Engagé pour aujourd’hui';
 
   @override
   String cravingTriggerLabel(String trigger) {
@@ -510,7 +301,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'boredom': 'Ennui',
       'party': 'Soirée',
       'after_meal': 'Après le repas',
-      'morning': 'Réveil',
+      'morning': 'Au réveil',
       'screen': 'Écran',
       'social': 'Avec des potes',
       'tired': 'Fatigue',
@@ -520,169 +311,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get cravingNoteLabel => 'Note (optionnel)';
-
-  @override
-  String get cravingResisted => 'J’ai résisté 💪';
-
-  @override
-  String get cravingGaveIn => 'J’ai craqué';
-
-  @override
   String cravingSavedXp(int xp) {
-    return 'Bien joué ! +$xp XP';
+    return 'Envie notée, bien joué. $xp XP de plus';
   }
 
   @override
-  String get cravingSaved => 'Envie notée 📝';
+  String get cravingSaved => 'Envie notée, bien joué';
 
   @override
-  String get cravingJournalTitle => 'Journal des envies';
+  String get feedPledge => 's’engage pour la journée';
 
   @override
-  String get cravingJournalEmpty =>
-      'Aucune envie notée pour l’instant. Note la prochaine : c’est comme ça qu’on repère ses pièges.';
-
-  @override
-  String cravingStats(int resisted, int total, int percent) {
-    return '$resisted/$total envies résistées ($percent %)';
+  String feedBadge(String badge) {
+    return 'a obtenu le badge « $badge »';
   }
 
   @override
-  String cravingTopTrigger(String trigger) {
-    return 'Ton déclencheur n°1 : $trigger';
-  }
-
-  @override
-  String get cravingResistedTag => 'Résistée';
-
-  @override
-  String get cravingGaveInTag => 'Craquée';
-
-  @override
-  String get cravingDelete => 'Supprimer';
-
-  @override
-  String get sosPickAddiction => 'SOS : envie de quoi ?';
-
-  @override
-  String get sosTitle => 'Tiens bon';
-
-  @override
-  String get sosSubtitle =>
-      'Une envie dure rarement plus de quelques minutes. Respire avec le cercle.';
-
-  @override
-  String get sosBreathIn => 'Inspire';
-
-  @override
-  String get sosBreathHold => 'Bloque';
-
-  @override
-  String get sosBreathOut => 'Expire';
-
-  @override
-  String sosTimeLeft(String time) {
-    return 'Encore $time';
-  }
-
-  @override
-  String get sosTimeUp => 'Le plus dur est passé 💪';
-
-  @override
-  String get sosReasonsTitle => 'Tes raisons';
-
-  @override
-  String get sosNoReasons =>
-      'Ajoute tes raisons d’arrêter dans ton profil : elles s’afficheront ici.';
-
-  @override
-  String get sosGroundingTitle => 'Ancrage 5-4-3-2-1';
-
-  @override
-  String get sosGrounding5 => '5 choses que tu vois';
-
-  @override
-  String get sosGrounding4 => '4 choses que tu peux toucher';
-
-  @override
-  String get sosGrounding3 => '3 sons que tu entends';
-
-  @override
-  String get sosGrounding2 => '2 odeurs que tu sens';
-
-  @override
-  String get sosGrounding1 => '1 goût dans ta bouche';
-
-  @override
-  String get sosSupportsReceived => 'Soutien reçu';
-
-  @override
-  String get sosResisted => 'J’ai tenu 💪';
-
-  @override
-  String get sosGaveIn => 'J’ai craqué';
-
-  @override
-  String get sosVictory => 'Victoire ! Envie résistée 🏆';
-
-  @override
-  String get sosLeaveConfirmTitle => 'Quitter le SOS ?';
-
-  @override
-  String get sosLeaveConfirmBody =>
-      'Dis-nous comment ça s’est fini : ça compte pour ton journal.';
-
-  @override
-  String sosCardTitle(String username, String label) {
-    return '$username traverse une envie ($label)';
-  }
-
-  @override
-  String get sosCardSupport => 'Envoie-lui de la force';
-
-  @override
-  String sosCardSent(String emoji) {
-    return 'Soutien envoyé $emoji';
-  }
-
-  @override
-  String feedPledge(String username) {
-    return '$username s’engage pour aujourd’hui 🤝';
-  }
-
-  @override
-  String feedBadge(String username, String badge) {
-    return '$username débloque le badge « $badge »';
-  }
-
-  @override
-  String feedSos(String username, String label) {
-    return '$username lance un SOS ($label). Envoie-lui de la force !';
-  }
-
-  @override
-  String feedSosSupport(String username, String emoji, String to) {
-    return '$username envoie $emoji à $to';
-  }
-
-  @override
-  String feedSosResolved(String username, String label) {
-    return '$username a résisté à son envie ($label) 🏆';
-  }
-
-  @override
-  String feedQuestsAllDone(String username) {
-    return '$username a bouclé toutes ses quêtes du jour ✅';
-  }
+  String get feedQuestsAllDone => 'a tenu toutes ses habitudes du jour';
 
   @override
   String get badgesTitle => 'Badges';
-
-  @override
-  String badgesProgress(int unlocked, int total) {
-    return '$unlocked/$total débloqués';
-  }
 
   @override
   String badgeName(String badge) {
@@ -691,7 +339,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'pledge_streak_7': 'Parole tenue',
       'first_resist': 'Première victoire',
       'resist_10': 'Mur de briques',
-      'sos_first': 'Appel à l\'aide',
+      'sos_first': 'Appel à l’aide',
       'helper': 'Pote en or',
       'streak_7': 'Une semaine',
       'streak_30': 'Un mois',
@@ -708,58 +356,22 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String badgeDescription(String badge) {
     String _temp0 = intl.Intl.selectLogic(badge, {
-      'first_pledge': 'Faire ton premier engagement du matin.',
-      'pledge_streak_7': 'T\'engager 7 jours d\'affilée.',
-      'first_resist': 'Résister à ta première envie.',
-      'resist_10': 'Résister à 10 envies.',
-      'sos_first': 'Tenir bon grâce au SOS.',
-      'helper': 'Soutenir 5 fois un pote en SOS.',
-      'streak_7': '7 jours clean sur une addiction.',
-      'streak_30': '30 jours clean sur une addiction.',
-      'streak_90': '90 jours clean sur une addiction.',
-      'comeback': '30 jours clean après une rechute.',
-      'quest_streak_7': 'Boucler une quête 7 jours d\'affilée.',
+      'first_pledge': 'S’engager une première fois.',
+      'pledge_streak_7': 'S’engager 7 jours d’affilée.',
+      'first_resist': 'Noter une première envie tenue.',
+      'resist_10': 'Tenir face à 10 envies.',
+      'sos_first': 'Tenir bon grâce à l’ancien bouton SOS.',
+      'helper': 'Soutenir 5 fois un pote avec l’ancien bouton SOS.',
+      'streak_7': '7 jours sans rechute.',
+      'streak_30': '30 jours sans rechute.',
+      'streak_90': '90 jours sans rechute.',
+      'comeback': '30 jours sans rechute après une rechute.',
+      'quest_streak_7': 'Tenir une habitude 7 jours d’affilée.',
       'level_5': 'Atteindre le niveau 5.',
       'level_10': 'Atteindre le niveau 10.',
       'other': '',
     });
     return '$_temp0';
-  }
-
-  @override
-  String get badgeLocked => 'Pas encore débloqué';
-
-  @override
-  String badgeUnlockedOn(String date) {
-    return 'Débloqué le $date';
-  }
-
-  @override
-  String get questsTitle => 'Quêtes du jour';
-
-  @override
-  String questsSummary(int done, int total) {
-    return '$done/$total quêtes';
-  }
-
-  @override
-  String questsAllDoneHint(int xp) {
-    return 'Boucle toutes tes quêtes (3 min.) : +$xp XP bonus';
-  }
-
-  @override
-  String get questsAllDone => 'Journée bouclée ✅';
-
-  @override
-  String get questsEmpty =>
-      'Ajoute tes premières quêtes : eau, sport, sommeil…';
-
-  @override
-  String get questsAdd => 'Ajouter une quête';
-
-  @override
-  String questStreak(int days) {
-    return '🔥 $days j';
   }
 
   @override
@@ -772,56 +384,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'meditation': 'Méditation',
       'reading': 'Lecture',
       'no_screen': 'Sans écran',
-      'other': 'Perso',
+      'other': 'Personnalisée',
     });
     return '$_temp0';
   }
-
-  @override
-  String get questFormNewTitle => 'Nouvelle quête';
-
-  @override
-  String get questFormEditTitle => 'Modifier la quête';
-
-  @override
-  String get questLabelField => 'Nom';
-
-  @override
-  String get questUnitField => 'Unité';
-
-  @override
-  String get questTargetField => 'Objectif par jour';
-
-  @override
-  String get questArchive => 'Archiver la quête';
-
-  @override
-  String questSetValueTitle(String label) {
-    return '$label aujourd’hui';
-  }
-
-  @override
-  String get questDone => 'Fait';
-
-  @override
-  String questsLimit(int max) {
-    return 'Maximum $max quêtes actives.';
-  }
-
-  @override
-  String get motivationsTitle => 'Mes raisons d’arrêter';
-
-  @override
-  String get motivationsSubtitle => 'Elles s’affichent pendant un SOS.';
-
-  @override
-  String get motivationsAdd => 'Ajouter une raison';
-
-  @override
-  String get motivationsHint => 'Ex : avoir du souffle au foot';
-
-  @override
-  String get motivationsEmpty => 'Aucune raison pour l’instant.';
 
   @override
   String get commonDelete => 'Supprimer';
@@ -830,10 +396,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonEdit => 'Modifier';
 
   @override
-  String get navCommunity => 'Classement';
-
-  @override
-  String get leaderboardEmpty => 'Personne dans le classement pour l’instant.';
+  String get leaderboardEmpty => 'Personne dans le groupe pour l’instant.';
 
   @override
   String get errorProfilePrivate => 'Ce profil est privé.';
@@ -842,36 +405,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get errorPlayerNotFound => 'Joueur introuvable.';
 
   @override
-  String get sosCommunityNotified => 'Tout le monde est prévenu';
-
-  @override
-  String get sosPrivateNotShared => 'Profil privé : personne n’est prévenu';
-
-  @override
   String playerPrivate(String username) {
-    return 'Le profil de $username est privé 🔒';
+    return 'Le profil de $username est privé.';
   }
 
   @override
   String get playerPrivateBody =>
-      'Ce profil est privé. Seuls son pseudo, son niveau et son XP apparaissent dans le classement.';
-
-  @override
-  String playerSince(String date) {
-    return 'Sur Detox depuis le $date';
-  }
-
-  @override
-  String get playerRankLabel => 'Rang';
-
-  @override
-  String get playerLevelLabel => 'Niveau';
-
-  @override
-  String get playerNoBadges => 'Aucun badge pour l’instant.';
-
-  @override
-  String get playerAddictionsTitle => 'Ses défis';
+      'Ce profil est privé. Seuls son pseudo, son niveau et son XP sont visibles.';
 
   @override
   String get playerNoAddictions => 'Aucune addiction publique.';
@@ -881,44 +421,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profilePrivateOn =>
-      'Tu restes dans le classement (pseudo, niveau, XP), mais personne ne peut ouvrir ton profil ni voir ton feed ou tes SOS.';
+      'Le groupe voit seulement ton pseudo, ton niveau et ton XP.';
 
   @override
   String get profilePrivateOff =>
-      'Tout le monde peut voir ton niveau, tes badges et tes addictions non privées.';
+      'Le groupe voit tes compteurs, tes jours de sport et les rechutes que tu partages.';
 
   @override
-  String get onboardingQuestsTitle => 'Tes défis du jour';
-
-  @override
-  String get onboardingQuestsSubtitle =>
-      'Les habitudes que tu veux tenir chaque jour. Chaque défi bouclé rapporte de l’XP, et tous les boucler donne un bonus.';
-
-  @override
-  String get onboardingQuestsNone =>
-      'Aucun défi choisi : tu pourras en ajouter plus tard dans l’onglet Quêtes.';
-
-  @override
-  String get onboardingCustomQuestHint => 'Ex : prendre l’air 15 min';
-
-  @override
-  String get onboardingQuestToggleHint => 'À cocher une fois par jour.';
-
-  @override
-  String get onboardingPrefsTitle => 'Tes préférences';
+  String get onboardingPrefsTitle => 'Derniers réglages';
 
   @override
   String get onboardingPrefsSubtitle =>
-      'Tout reste modifiable plus tard dans ton profil.';
+      'Tout se modifie plus tard dans ton profil.';
 
   @override
-  String get onboardingMotivationsSubtitle =>
-      'Pourquoi tu arrêtes ? Elles s’afficheront quand tu appuieras sur SOS. Optionnel.';
-
-  @override
-  String updateTitle(int build) {
-    return 'Nouvelle version dispo (build $build)';
-  }
+  String get updateTitle => 'Une nouvelle version est disponible';
 
   @override
   String get updateInstall => 'Installer';
@@ -928,150 +445,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateDownloadHint =>
-      'Téléchargement lancé : ouvre le fichier .apk depuis la notification pour installer. Tes données sont conservées.';
+      'Téléchargement lancé. Ouvre le fichier depuis la notification pour installer, tes données sont conservées.';
 
   @override
   String get updateOpenFailed => 'Impossible d’ouvrir le lien de mise à jour.';
 
   @override
-  String get levelUpTitle => 'LEVEL UP !';
-
-  @override
-  String levelUpBody(int level) {
-    return 'Tu passes niveau $level. Continue comme ça 💪';
-  }
-
-  @override
-  String get levelUpContinue => 'Let’s go';
-
-  @override
-  String get statsTitle => 'Mes stats';
-
-  @override
-  String get statsCleanDays => 'Jours clean';
-
-  @override
-  String get statsBestStreak => 'Meilleure série';
-
-  @override
-  String statsXpTitle(int days) {
-    return 'XP des $days derniers jours';
-  }
-
-  @override
-  String statsXpTotal(int xp) {
-    return '$xp XP gagnés';
-  }
-
-  @override
-  String statsQuestsTitle(int days) {
-    return 'Quêtes bouclées · $days jours';
-  }
-
-  @override
-  String get statsCravingsTitle => 'Tes moments à risque';
-
-  @override
-  String statsRiskiest(String day, String slot) {
-    return 'Pic d’envies : $day, $slot';
-  }
-
-  @override
-  String statsWeekday(String day) {
-    String _temp0 = intl.Intl.selectLogic(day, {
-      '0': 'lundi',
-      '1': 'mardi',
-      '2': 'mercredi',
-      '3': 'jeudi',
-      '4': 'vendredi',
-      '5': 'samedi',
-      'other': 'dimanche',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String statsWeekdayShort(String day) {
-    String _temp0 = intl.Intl.selectLogic(day, {
-      '0': 'Lun',
-      '1': 'Mar',
-      '2': 'Mer',
-      '3': 'Jeu',
-      '4': 'Ven',
-      '5': 'Sam',
-      'other': 'Dim',
-    });
-    return '$_temp0';
-  }
-
-  @override
-  String get statsFootnote =>
-      'Jours clean et argent : séries en cours de tes addictions actives. Envies : tes 50 dernières.';
-
-  @override
   String get healthTitle => 'Health Connect';
 
   @override
-  String get healthBody =>
-      'Remplis automatiquement tes quêtes pas, sommeil et sport depuis ton téléphone ou ta montre.';
+  String get healthBody => 'Remplit tes pas, ton sommeil et ton sport.';
 
   @override
   String get healthConnect => 'Connecter';
 
   @override
-  String get healthInstall => 'Installer Health Connect';
+  String get healthInstall => 'Installer';
 
   @override
-  String get healthDenied =>
-      'Accès refusé : tu peux toujours remplir tes quêtes à la main.';
+  String get healthDenied => 'Accès refusé. Tu peux toujours noter à la main.';
 
   @override
-  String healthSynced(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count quêtes mises à jour depuis Health Connect',
-      one: '1 quête mise à jour depuis Health Connect',
-      zero: 'Health Connect connecté ✅',
-    );
-    return '$_temp0';
-  }
+  String get healthConnected => 'Connecté';
 
   @override
-  String get healthConnected =>
-      'Pas, sommeil et sport synchronisés avec Health Connect';
-
-  @override
-  String get notifySosToggle => 'Alertes SOS';
-
-  @override
-  String get notifySosHint =>
-      'Être prévenu quand quelqu’un lance un SOS, et quand on te soutient.';
-
-  @override
-  String get notifyRemindersToggle => 'Rappels du jour';
+  String get notifyRemindersToggle => 'Notifications';
 
   @override
   String notifyRemindersHint(int pledge, int quests) {
-    return 'Engagement à $pledge h, quêtes restantes à $quests h.';
+    return 'Engagement à $pledge h, habitudes à $quests h.';
   }
 
   @override
   String get timelineBodyTitle => 'Ce qui change dans ton corps';
 
   @override
-  String get timelineProgressTitle => 'Ta progression';
-
-  @override
-  String timelineHeader(String label, int reached, int total) {
-    return '$label : $reached/$total étapes franchies';
-  }
-
-  @override
-  String get timelineAllReached => 'Toutes les étapes franchies';
-
-  @override
-  String get timelineEmpty => 'Pas encore de repères pour cette addiction.';
+  String get timelineProgressTitle => 'Les étapes';
 
   @override
   String timelineSource(String source) {
@@ -1155,119 +564,836 @@ class AppLocalizationsFr extends AppLocalizations {
   String get brandDevelopedBy => 'Développé par NeatLovin';
 
   @override
-  String get settingsTitle => 'Paramètres';
-
-  @override
-  String get settingsPrivacySection => 'Confidentialité';
-
-  @override
-  String get settingsNotificationsSection => 'Notifications';
-
-  @override
-  String get settingsAccountSection => 'Compte';
-
-  @override
-  String settingsSignedInAs(String email) {
-    return 'Connecté avec $email';
-  }
-
-  @override
-  String get settingsDeleteAccount => 'Supprimer mon compte';
-
-  @override
-  String get settingsDeleteAccountHint =>
-      'Efface définitivement ton profil et toutes tes données.';
-
-  @override
-  String get settingsDeleteTitle => 'Supprimer ton compte ?';
-
-  @override
-  String get settingsDeleteBody =>
-      'Ton profil, ton XP, tes badges, tes addictions, ton journal d’envies et tes quêtes seront effacés pour de bon, et tu disparaîtras du classement. Impossible de revenir en arrière.';
-
-  @override
-  String settingsDeleteConfirmLabel(String word) {
-    return 'Tape $word pour confirmer';
-  }
-
-  @override
-  String get settingsDeleteConfirmButton => 'Supprimer définitivement';
-
-  @override
-  String get settingsDeleted =>
-      'Ton compte a été supprimé. Prends soin de toi 💜';
-
-  @override
-  String get donateSection => 'Soutenir Detox';
-
-  @override
   String get donateBody =>
-      'Detox est gratuit et sans pub. Si l’app t’aide, tu peux soutenir son développement avec un don TWINT, du montant que tu veux.';
+      'Detox est gratuite et sans pub. Si elle t’aide, tu peux soutenir son développement par TWINT, du montant que tu veux.';
 
   @override
-  String get donateSteps => 'Ouvre TWINT → Envoyer → colle ce numéro. Merci 💜';
+  String get donateSteps => 'Dans TWINT : Envoyer, puis colle ce numéro.';
 
   @override
   String get donateCopy => 'Copier le numéro';
 
   @override
-  String get donateCopied => 'Numéro copié, colle-le dans TWINT';
-
-  @override
-  String get aboutSection => 'À propos';
-
-  @override
-  String aboutVersion(String version) {
-    return 'Version $version';
-  }
+  String get donateCopied => 'Numéro copié';
 
   @override
   String get leaderboardWeekTab => 'Semaine';
 
   @override
-  String get leaderboardAllTimeTab => 'Général';
+  String get leaderboardAllTimeTab => 'Depuis le début';
 
   @override
-  String get leaderboardWeekTitle => 'Classement de la semaine';
-
-  @override
-  String leaderboardWeekEndsDays(int days, int hours) {
-    return 'Nouvelle semaine dans $days j $hours h';
+  String feedWeekWinner(int xp) {
+    return 'termine la semaine en tête avec $xp XP';
   }
 
   @override
-  String leaderboardWeekEndsHours(int hours) {
-    return 'Nouvelle semaine dans $hours h';
+  String feedWeekWinnerTie(int xp) {
+    return 'termine la semaine en tête, ex æquo, avec $xp XP';
   }
-
-  @override
-  String leaderboardWeekEndsMinutes(int minutes) {
-    return 'Nouvelle semaine dans $minutes min';
-  }
-
-  @override
-  String get leaderboardWeekEmpty =>
-      'Personne n’a encore gagné d’XP cette semaine. À toi d’ouvrir le score !';
-
-  @override
-  String feedWeekWinner(String username, int xp) {
-    return '$username remporte la semaine avec $xp XP 🏆';
-  }
-
-  @override
-  String feedWeekWinnerTie(String username, int xp) {
-    return '$username remporte la semaine ex æquo avec $xp XP 🏆';
-  }
-
-  @override
-  String get feedReact => 'Réagir';
 
   @override
   String get errorOwnEvent => 'Tu ne peux pas réagir à ton propre événement.';
 
   @override
-  String get errorInvalidReaction => 'Cette réaction n’est pas disponible ici.';
+  String get errorInvalidReaction => 'Cette réaction n’est pas possible ici.';
 
   @override
   String get errorEventNotFound => 'Cet événement n’est plus visible.';
+
+  @override
+  String get commonClose => 'Fermer';
+
+  @override
+  String get commonLess => 'Moins';
+
+  @override
+  String get commonMore => 'Plus';
+
+  @override
+  String get navToday => 'Aujourd’hui';
+
+  @override
+  String get navTracking => 'Suivi';
+
+  @override
+  String get navGroup => 'Groupe';
+
+  @override
+  String get errorRelapseBeforeQuit =>
+      'Cette date est avant le jour où tu as arrêté.';
+
+  @override
+  String get errorRelapseNotFound => 'Cette rechute n’existe plus.';
+
+  @override
+  String get errorHistoryNotShared => 'Cet historique n’est pas partagé.';
+
+  @override
+  String streakDays(int days, int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days jours',
+      one: '1 jour',
+    );
+    return '$_temp0 $hours h';
+  }
+
+  @override
+  String streakHours(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String streakMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String durationHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String weekdayLetter(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '0': 'L',
+      '1': 'M',
+      '2': 'M',
+      '3': 'J',
+      '4': 'V',
+      '5': 'S',
+      'other': 'D',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String weekdayName(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      '0': 'lundi',
+      '1': 'mardi',
+      '2': 'mercredi',
+      '3': 'jeudi',
+      '4': 'vendredi',
+      '5': 'samedi',
+      'other': 'dimanche',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get homeOpenProfile => 'Ouvrir ton profil';
+
+  @override
+  String homeWithoutSince(String label) {
+    return 'Sans $label depuis';
+  }
+
+  @override
+  String homeWithout(String label) {
+    return 'Sans $label';
+  }
+
+  @override
+  String get homeFirstStreak => 'C’est ta première série.';
+
+  @override
+  String get homeNewRecord => 'C’est ton record.';
+
+  @override
+  String homeRecord(String record) {
+    return 'Ton record est de $record.';
+  }
+
+  @override
+  String get homeWeekTitle => '7 derniers jours';
+
+  @override
+  String get legendRelapse => 'Rechute';
+
+  @override
+  String get legendSport => 'Sport fait';
+
+  @override
+  String get legendGoal => 'Objectif atteint';
+
+  @override
+  String gridDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours sur 7',
+      one: '1 jour sur 7',
+      zero: 'aucun jour sur 7',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gridRelapses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours de rechute',
+      one: '1 jour de rechute',
+      zero: 'aucun jour de rechute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noteTitle => 'Noter';
+
+  @override
+  String get noteSport => 'Sport';
+
+  @override
+  String get noteSportHint => 'C’est fait pour aujourd’hui';
+
+  @override
+  String get noteSportAlready => 'Déjà noté aujourd’hui';
+
+  @override
+  String get noteSportSaved => 'Sport noté pour aujourd’hui';
+
+  @override
+  String get noteRelapse => 'Rechute';
+
+  @override
+  String get noteRelapseHint => 'Le compteur repart de zéro';
+
+  @override
+  String get noteCraving => 'Envie';
+
+  @override
+  String get noteCravingHint => 'J’ai eu envie et j’ai tenu';
+
+  @override
+  String get notePastDay => 'Noter un jour passé';
+
+  @override
+  String get relapseIntro =>
+      'Ton compteur repart de zéro. Ton XP et ton historique ne bougent pas.';
+
+  @override
+  String get relapseIntroPast =>
+      'Tes séries sont recalculées à partir de cette date. Ton XP ne bouge pas.';
+
+  @override
+  String relapseEditTitle(String label) {
+    return 'Rechute ($label)';
+  }
+
+  @override
+  String get relapseNow => 'Maintenant';
+
+  @override
+  String get relapseEarlier => 'Plus tôt';
+
+  @override
+  String get relapseShare => 'Partager avec le groupe';
+
+  @override
+  String get relapseShareHint => 'Ta note reste privée.';
+
+  @override
+  String get relapseSave => 'Enregistrer la rechute';
+
+  @override
+  String get relapseSaved => 'C’est noté. Tu repars d’ici.';
+
+  @override
+  String get relapseUpdated => 'Rechute modifiée';
+
+  @override
+  String get relapseDeleted => 'Rechute supprimée';
+
+  @override
+  String get relapseDelete => 'Supprimer cette rechute';
+
+  @override
+  String get relapseDeleteTitle => 'Supprimer cette rechute ?';
+
+  @override
+  String get relapseDeleteBody =>
+      'Ton compteur et ton record seront recalculés sans elle.';
+
+  @override
+  String get cravingReasons => 'Pourquoi tu arrêtes';
+
+  @override
+  String get cravingStrength => 'Force de l’envie';
+
+  @override
+  String get cravingLight => 'Légère';
+
+  @override
+  String get cravingMedium => 'Moyenne';
+
+  @override
+  String get cravingStrong => 'Forte';
+
+  @override
+  String get cravingContext => 'Le contexte, si tu veux';
+
+  @override
+  String get cravingSave => 'J’ai tenu';
+
+  @override
+  String habitTargetToday(String target) {
+    return 'Objectif du jour : $target';
+  }
+
+  @override
+  String get habitReached => 'Objectif atteint';
+
+  @override
+  String get habitNewTitle => 'Nouvelle habitude';
+
+  @override
+  String get habitEditTitle => 'Modifier l’habitude';
+
+  @override
+  String get habitNameField => 'Nom';
+
+  @override
+  String get habitTargetField => 'Objectif par jour';
+
+  @override
+  String get habitUnitField => 'Unité';
+
+  @override
+  String get habitArchive => 'Archiver cette habitude';
+
+  @override
+  String get habitYesNo => 'Fait ou pas fait';
+
+  @override
+  String get habitYesNoHint => 'Tu notes simplement si c’est fait ou pas.';
+
+  @override
+  String get habitsEmpty => 'Tu ne suis aucune habitude pour l’instant.';
+
+  @override
+  String get habitsAdd => 'Ajouter une habitude';
+
+  @override
+  String habitsLimit(int max) {
+    return '$max habitudes maximum.';
+  }
+
+  @override
+  String get habitsHint =>
+      'Elles apparaissent sur l’écran Aujourd’hui. Le sport est aussi suivi dans le calendrier.';
+
+  @override
+  String get trackingPreviousMonth => 'Mois précédent';
+
+  @override
+  String get trackingNextMonth => 'Mois suivant';
+
+  @override
+  String get trackingSport => 'Sport';
+
+  @override
+  String get trackingSportDone => 'Sport fait';
+
+  @override
+  String trackingRelapseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rechutes',
+      one: '1 rechute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackingCleanDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours sans rechute',
+      one: '1 jour sans rechute',
+      zero: 'aucun jour sans rechute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackingSportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count avec sport',
+      one: '1 avec sport',
+      zero: 'aucun avec sport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trackingSportOnly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours de sport',
+      one: '1 jour de sport',
+      zero: 'aucun jour de sport',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dayRelapse(String label, String time) {
+    return 'Rechute ($label) à $time';
+  }
+
+  @override
+  String dayCraving(String label, String time) {
+    return 'Envie tenue ($label) à $time';
+  }
+
+  @override
+  String get dayEmpty => 'Rien de noté ce jour-là.';
+
+  @override
+  String get dayAddRelapse => 'Ajouter une rechute';
+
+  @override
+  String get dayNoXp =>
+      'Corriger un jour passé met à jour tes stats. Ça ne donne pas d’XP.';
+
+  @override
+  String get trendMomentsQuestion => 'Quand est-ce que je craque ?';
+
+  @override
+  String get trendMomentsQuestionOther => 'Quels moments sont difficiles ?';
+
+  @override
+  String get trendMomentsNone => 'Aucune rechute ces 12 dernières semaines.';
+
+  @override
+  String get trendMomentsFew => 'Trop peu de rechutes pour voir une tendance.';
+
+  @override
+  String trendMomentsBoth(String day, String slot) {
+    return 'Surtout le $day, et $slot.';
+  }
+
+  @override
+  String trendMomentsDay(String day) {
+    return 'Surtout le $day.';
+  }
+
+  @override
+  String trendMomentsSlot(String slot) {
+    return 'Surtout $slot.';
+  }
+
+  @override
+  String get trendMomentsSpread => 'Aucun moment ne ressort vraiment.';
+
+  @override
+  String trendSlot(String slot) {
+    String _temp0 = intl.Intl.selectLogic(slot, {
+      '0': 'la nuit, avant 6 h',
+      '1': 'le matin',
+      '2': 'l’après-midi',
+      'other': 'après 18 h',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String trendHour(int hour) {
+    return '$hour h';
+  }
+
+  @override
+  String trendMomentsLegend(int weeks) {
+    return 'Rechutes par jour et par heure, sur $weeks semaines.';
+  }
+
+  @override
+  String trendMomentsNeeds(int count) {
+    return 'Une tendance s’affiche à partir de $count rechutes sur 12 semaines.';
+  }
+
+  @override
+  String get trendSportQuestion => 'Est-ce que le sport m’aide ?';
+
+  @override
+  String get trendSportQuestionOther => 'Est-ce que le sport l’aide ?';
+
+  @override
+  String get trendSportFewer => 'Tu craques moins les jours de sport.';
+
+  @override
+  String get trendSportFewerOther => 'Moins de rechutes les jours de sport.';
+
+  @override
+  String get trendSportMore => 'Tu craques plus les jours de sport.';
+
+  @override
+  String get trendSportMoreOther => 'Plus de rechutes les jours de sport.';
+
+  @override
+  String get trendSportSame => 'Pas de vraie différence pour l’instant.';
+
+  @override
+  String get trendSportFew => 'Pas encore assez de jours pour le dire.';
+
+  @override
+  String get trendWithSport => 'Avec sport';
+
+  @override
+  String get trendWithoutSport => 'Sans sport';
+
+  @override
+  String trendRatio(int relapses, int days) {
+    return '$relapses sur $days jours';
+  }
+
+  @override
+  String trendSportChance(int days) {
+    return 'Jours de rechute sur les $days derniers jours. Avec si peu de jours, ça peut être le hasard.';
+  }
+
+  @override
+  String trendSportLegend(int days) {
+    return 'Jours de rechute sur les $days derniers jours.';
+  }
+
+  @override
+  String get trendEvolutionQuestion => 'Est-ce que ça va mieux ?';
+
+  @override
+  String get trendEvolutionQuestionOther => 'Et par rapport au mois dernier ?';
+
+  @override
+  String trendEvolutionEarly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rechutes ces 30 derniers jours.',
+      one: '1 rechute ces 30 derniers jours.',
+      zero: 'Aucune rechute ces 30 derniers jours.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trendEvolutionFewer(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rechutes de moins que le mois d’avant.',
+      one: '1 rechute de moins que le mois d’avant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trendEvolutionMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rechutes de plus que le mois d’avant.',
+      one: '1 rechute de plus que le mois d’avant.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trendEvolutionSame => 'Autant de rechutes que le mois d’avant.';
+
+  @override
+  String get trendEvolutionNone => 'Aucune rechute depuis deux mois.';
+
+  @override
+  String get trendEvolutionLegend => 'Rechutes par semaine.';
+
+  @override
+  String get leaderboardWeekPeriod => 'Jusqu’à dimanche soir';
+
+  @override
+  String get leaderboardAllTimePeriod => 'Joueur';
+
+  @override
+  String get leaderboardSportColumn => 'Sport';
+
+  @override
+  String get leaderboardLevelColumn => 'Niveau';
+
+  @override
+  String get leaderboardXpColumn => 'XP';
+
+  @override
+  String rankSemantics(int rank, String name) {
+    return '$rank, $name';
+  }
+
+  @override
+  String get feedSportDone => 'a fait son sport';
+
+  @override
+  String get reactionBravo => 'Bravo';
+
+  @override
+  String get reactionSupport => 'Soutien';
+
+  @override
+  String get playerRecord => 'Record';
+
+  @override
+  String get playerXpTotal => 'XP au total';
+
+  @override
+  String playerHistoryNotShared(String username) {
+    return '$username n’a pas encore choisi de montrer son historique.';
+  }
+
+  @override
+  String playerShared(String username) {
+    return 'Tu vois ce que $username partage avec le groupe. Ses notes et ses addictions privées restent cachées.';
+  }
+
+  @override
+  String get playerSharedMine =>
+      'C’est ce que le groupe voit de toi. Tes notes, tes addictions privées et tes rechutes non partagées restent cachées.';
+
+  @override
+  String get profileNone => 'Aucune';
+
+  @override
+  String profileLevel(int level, int left, int next) {
+    return 'Niveau $level, encore $left XP avant le $next';
+  }
+
+  @override
+  String get profileTrackingSection => 'Ton suivi';
+
+  @override
+  String get profileSettingsSection => 'Réglages';
+
+  @override
+  String get profileAddictions => 'Addictions';
+
+  @override
+  String get profileHabits => 'Habitudes';
+
+  @override
+  String get profileReasons => 'Mes raisons';
+
+  @override
+  String get profileArchived => 'Archivées';
+
+  @override
+  String profileArchivedOn(String date) {
+    return 'Depuis le $date';
+  }
+
+  @override
+  String badgesCount(int unlocked, int total) {
+    return '$unlocked sur $total';
+  }
+
+  @override
+  String get badgesUnlocked => 'Obtenus';
+
+  @override
+  String get badgesLeft => 'À obtenir';
+
+  @override
+  String levelReached(int level) {
+    return 'Tu passes au niveau $level';
+  }
+
+  @override
+  String get reasonsEmpty => 'Note pourquoi tu arrêtes.';
+
+  @override
+  String get reasonsAdd => 'Ajouter une raison';
+
+  @override
+  String get reasonsEdit => 'Modifier la raison';
+
+  @override
+  String get reasonsExample => 'Avoir du souffle au foot';
+
+  @override
+  String get reasonsHint =>
+      'Elles s’affichent quand tu notes une envie. Toi seul les vois.';
+
+  @override
+  String get appearanceTitle => 'Apparence';
+
+  @override
+  String appearanceMode(String mode) {
+    String _temp0 = intl.Intl.selectLogic(mode, {
+      'light': 'Clair',
+      'dark': 'Sombre',
+      'other': 'Automatique',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get appearanceHint => 'Automatique suit le réglage de ton téléphone.';
+
+  @override
+  String get donateTitle => 'Soutenir l’app';
+
+  @override
+  String get accountTitle => 'Compte';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountSignOut => 'Se déconnecter';
+
+  @override
+  String get accountDelete => 'Supprimer mon compte';
+
+  @override
+  String get accountDeleteHint => 'Efface ton profil et toutes tes données.';
+
+  @override
+  String get accountDeleteTitle => 'Supprimer ton compte ?';
+
+  @override
+  String get accountDeleteBody =>
+      'Ton profil, ton XP, tes badges, tes addictions, tes rechutes et tes habitudes seront effacés. Impossible de revenir en arrière.';
+
+  @override
+  String accountDeleteConfirmLabel(String word) {
+    return 'Tape $word pour confirmer';
+  }
+
+  @override
+  String get accountDeleteConfirmButton => 'Supprimer';
+
+  @override
+  String get accountDeleted => 'Ton compte a été supprimé. Prends soin de toi.';
+
+  @override
+  String accountVersion(String app, int build) {
+    return '$app, build $build';
+  }
+
+  @override
+  String get addictionNotFound => 'Cette addiction n’existe plus.';
+
+  @override
+  String get addictionSaved => 'Économisé';
+
+  @override
+  String get addictionAvoided => 'Évité';
+
+  @override
+  String addictionNextMilestone(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Prochain palier : $days jours',
+      one: 'Prochain palier : 1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addictionMilestoneXp(int xp) {
+    return '$xp XP de bonus';
+  }
+
+  @override
+  String get addictionSince => 'Arrêt depuis le';
+
+  @override
+  String get addictionVisibility => 'Visibilité';
+
+  @override
+  String get addictionPrivate => 'Privée';
+
+  @override
+  String get addictionPublic => 'Visible par le groupe';
+
+  @override
+  String get archiveAction => 'Archiver cette addiction';
+
+  @override
+  String archiveTitle(String label) {
+    return 'Archiver « $label » ?';
+  }
+
+  @override
+  String get archiveBody =>
+      'Le suivi s’arrête. Ton XP, ton niveau et ton historique restent.';
+
+  @override
+  String get archiveConfirm => 'Archiver';
+
+  @override
+  String get noticeTitle => 'Le groupe peut maintenant voir ton suivi';
+
+  @override
+  String get noticeBody =>
+      'Chaque joueur a une page avec son calendrier et ses tendances. Choisis si tu montres les tiens.';
+
+  @override
+  String get noticeVisibleTitle => 'Ce que les autres verront';
+
+  @override
+  String get noticeVisibleSport => 'Tes jours de sport';
+
+  @override
+  String get noticeVisibleRelapses => 'Les rechutes que tu as partagées';
+
+  @override
+  String get noticeVisibleRelapsesHint => 'Y compris les anciennes.';
+
+  @override
+  String get noticeHiddenTitle => 'Ce qui reste caché';
+
+  @override
+  String get noticeHiddenNotes => 'Tes notes et tes envies';
+
+  @override
+  String get noticeHiddenAddictions => 'Tes addictions privées';
+
+  @override
+  String get noticeHiddenRelapses => 'Tes rechutes non partagées';
+
+  @override
+  String get noticeLater =>
+      'Tu peux changer d’avis à tout moment dans ton profil.';
+
+  @override
+  String get noticeKeepVisible => 'Montrer mon suivi';
+
+  @override
+  String get noticeGoPrivate => 'Passer en profil privé';
+
+  @override
+  String get onboardingProfileSubtitle => 'C’est le nom que le groupe verra.';
+
+  @override
+  String get onboardingHabitsTitle => 'Quelles habitudes tu veux suivre ?';
+
+  @override
+  String get onboardingHabitsSubtitle =>
+      'Tu les notes chaque jour. Tu peux aussi n’en choisir aucune.';
+
+  @override
+  String get onboardingCustomHabitHint => 'Prendre l’air 15 min';
+
+  @override
+  String trackingSummary(String summary) {
+    return '$summary.';
+  }
 }
