@@ -30,6 +30,8 @@ Future<void> _shoot(
   bool dark = false,
   double scroll = 0,
   List<String> taps = const [],
+  bool signedIn = true,
+  FakeProfiles? profiles,
 }) async {
   // flutter_test draws shadows as solid outlines unless told otherwise.
   debugDisableShadows = false;
@@ -40,7 +42,14 @@ Future<void> _shoot(
   tester.view.viewPadding = const FakeViewPadding(top: 84, bottom: 42);
   addTearDown(tester.view.reset);
 
-  await pumpDemo(tester, route: route, dark: dark, key: _shotKey);
+  await pumpDemo(
+    tester,
+    route: route,
+    dark: dark,
+    signedIn: signedIn,
+    profiles: profiles,
+    key: _shotKey,
+  );
   for (final label in taps) {
     await tester.tap(find.text(label).last);
     await settle(tester);
@@ -76,11 +85,21 @@ void main() {
     bool dark = false,
     double scroll = 0,
     List<String> taps = const [],
+    bool signedIn = true,
+    FakeProfiles? profiles,
   }) => testWidgets(
     name,
     skip: skip,
-    (tester) =>
-        _shoot(tester, name, route: route, dark: dark, scroll: scroll, taps: taps),
+    (tester) => _shoot(
+      tester,
+      name,
+      route: route,
+      dark: dark,
+      scroll: scroll,
+      taps: taps,
+      signedIn: signedIn,
+      profiles: profiles,
+    ),
   );
 
   shot('today');
@@ -99,4 +118,12 @@ void main() {
   shot('badges', route: Routes.badges);
   shot('habits', route: Routes.habits);
   shot('new-addiction', route: Routes.newAddiction);
+  shot('profile-dark', route: Routes.profile, dark: true);
+  shot('relapse-dark', dark: true, taps: ['Noter', 'Rechute']);
+  shot('player-trends', route: Routes.player(maxou), scroll: 1400);
+  shot('account', route: Routes.account);
+  shot('sign-in', signedIn: false);
+  shot('sign-in-dark', signedIn: false, dark: true);
+  shot('onboarding', profiles: FakeProfiles());
+  shot('sharing', profiles: FakeProfiles(profile: demoProfile(historyVisible: null)));
 }

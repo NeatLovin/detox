@@ -55,6 +55,44 @@ void main() {
     addTearDown(tester.view.reset);
   }
 
+  testWidgets('sign-in and onboarding fit on a small phone', (tester) async {
+    tester.view.physicalSize = const Size(340, 620);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await pumpDemo(tester, signedIn: false);
+    expect(find.text('Recevoir mon code'), findsOneWidget);
+    await closeDemo(tester);
+    await pumpDemo(tester, profiles: FakeProfiles());
+    expect(find.text('Choisis ton pseudo'), findsOneWidget);
+    await closeDemo(tester);
+  });
+
+  testWidgets('onboarding goes through its four steps', (tester) async {
+    usePhone(tester);
+    await pumpDemo(tester, profiles: FakeProfiles());
+    await tester.enterText(find.byType(TextFormField), 'Maxou');
+    await settle(tester);
+    Future<void> next() async {
+      await tester.tap(find.text('Continuer'));
+      await settle(tester);
+    }
+
+    await next();
+    expect(find.text('Tu arrêtes quoi ?'), findsOneWidget);
+    await next();
+    expect(find.text('Choisis au moins une addiction.'), findsOneWidget);
+    await tester.tap(find.text('Snus'));
+    await settle(tester);
+    await next();
+    expect(find.text('Quelles habitudes tu veux suivre ?'), findsOneWidget);
+    await next();
+    expect(find.text('Derniers réglages'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await closeDemo(tester);
+  });
+
   testWidgets('home says how long it has held', (tester) async {
     usePhone(tester);
     await pumpDemo(tester);

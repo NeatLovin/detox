@@ -29,4 +29,7 @@ String formatMonthShort(DateTime month) => capitalize(DateFormat('MMM', _locale)
 
 String formatChf(double amount) => '${NumberFormat('#,##0.00', _locale).format(amount)} CHF';
 
+/// "8 000", "7,5"
+String formatNumber(num value) => NumberFormat('#,##0.##', _locale).format(value);
+
 String formatCount(num value) => NumberFormat('#,##0', _locale).format(value.floor());

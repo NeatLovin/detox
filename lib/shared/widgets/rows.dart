@@ -40,47 +40,51 @@ class LinkRow extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 54),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                if (leading != null) ...[leading!, const SizedBox(width: 14)],
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        label,
-                        style: text.titleSmall?.copyWith(
-                          color: danger ? Theme.of(context).colorScheme.error : null,
+            child: LayoutBuilder(
+              builder: (context, constraints) => Row(
+                children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 14)],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          label,
+                          style: text.titleSmall?.copyWith(
+                            color: danger ? Theme.of(context).colorScheme.error : null,
+                          ),
                         ),
-                      ),
-                      if (detail != null) Text(detail!, style: text.bodySmall),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 12),
-                if (trailing != null)
-                  trailing!
-                else ...[
-                  if (value != null)
-                    Flexible(
-                      child: Text(
-                        value!,
-                        textAlign: TextAlign.end,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.labelMedium?.copyWith(
-                          color: c.muted,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
+                        if (detail != null) Text(detail!, style: text.bodySmall),
+                      ],
                     ),
-                  if (onTap != null) ...[
-                    const SizedBox(width: 6),
-                    Icon(Icons.chevron_right, size: 22, color: c.ink),
+                  ),
+                  const SizedBox(width: 12),
+                  if (trailing != null)
+                    trailing!
+                  else ...[
+                    if (value != null)
+                      // As wide as it needs, up to half of the line.
+                      ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.5),
+                        child: Text(
+                          value!,
+                          textAlign: TextAlign.end,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.labelMedium?.copyWith(
+                            color: c.muted,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    if (onTap != null) ...[
+                      const SizedBox(width: 6),
+                      Icon(Icons.chevron_right, size: 22, color: c.ink),
+                    ],
                   ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

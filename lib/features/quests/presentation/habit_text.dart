@@ -1,4 +1,5 @@
 import '../../../core/l10n/l10n.dart';
+import '../../../core/utils/formatters.dart';
 import '../domain/quest.dart';
 import '../domain/quest_catalog.dart';
 
@@ -12,4 +13,4 @@ String habitName(AppLocalizations l10n, DailyQuest habit) =>
 String? habitTarget(DailyQuest habit) =>
     habit.type == QuestType.sport || QuestCatalog.inputFor(habit) == QuestInput.toggle
     ? null
-    : '${formatQuestValue(habit.target).replaceAll('.', ',')} ${habit.unitLabel}';
+    : '${formatNumber(habit.target)} ${habit.unitLabel}';

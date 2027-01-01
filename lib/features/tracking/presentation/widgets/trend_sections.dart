@@ -351,6 +351,7 @@ class _Bars extends StatelessWidget {
                   SizedBox(
                     height: 16,
                     child: OverflowBox(
+                      minWidth: 0,
                       maxWidth: 60,
                       alignment: Alignment.center,
                       child: Text(

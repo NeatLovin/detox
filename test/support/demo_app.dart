@@ -1,10 +1,12 @@
 // The real app on demo data, for the widget tests and the README screenshots.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:detox/app.dart';
 import 'package:detox/core/router/app_router.dart';
+import 'package:detox/core/router/routes.dart';
 import 'package:detox/core/utils/clock.dart';
 import 'package:detox/core/utils/day.dart';
 import 'package:detox/features/addictions/data/addiction_repository.dart';
@@ -304,12 +306,16 @@ final _maxouActivity = PlayerActivity(
 // Fake repositories: what the screens read; anything else throws. ------------
 
 class _FakeAuth implements AuthRepository {
+  _FakeAuth({required this.signedIn});
+
+  final bool signedIn;
+
   @override
-  String? get currentUserId => me;
+  String? get currentUserId => signedIn ? me : null;
   @override
   String? get currentEmail => 'neatlovin@example.com';
   @override
-  Stream<String?> watchUserId() => Stream.value(me);
+  Stream<String?> watchUserId() => Stream.value(signedIn ? me : null);
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -321,6 +327,8 @@ class FakeProfiles implements ProfileRepository {
 
   @override
   Future<Profile?> fetchProfile(String userId) async => profile;
+  @override
+  Future<bool> isUsernameAvailable(String username) async => true;
   @override
   Future<Profile> updateSettings({
     required String userId,
@@ -511,11 +519,12 @@ Future<void> setUpDemo({String? iconsFont}) async {
   );
 }
 
-/// Starts the app signed in, on [route].
+/// Starts the app on [route], signed in unless told otherwise.
 Future<ProviderContainer> pumpDemo(
   WidgetTester tester, {
   String? route,
   bool dark = false,
+  bool signedIn = true,
   FakeProfiles? profiles,
   FakeTracking? tracking,
   List<Addiction>? addictions,
@@ -525,7 +534,7 @@ Future<ProviderContainer> pumpDemo(
   SharedPreferences.setMockInitialValues({'theme_mode': dark ? 'dark' : 'light'});
   final container = ProviderContainer(
     overrides: [
-      authRepositoryProvider.overrideWithValue(_FakeAuth()),
+      authRepositoryProvider.overrideWithValue(_FakeAuth(signedIn: signedIn)),
       profileRepositoryProvider.overrideWithValue(
         profiles ?? FakeProfiles(profile: demoProfile()),
       ),
@@ -558,7 +567,10 @@ Future<ProviderContainer> pumpDemo(
   );
   await settle(tester);
   if (route != null) {
-    container.read(appRouterProvider).go(route);
+    final router = container.read(appRouterProvider);
+    const tabs = {Routes.home, Routes.tracking, Routes.community};
+    // Pages open above the tabs, with a way back.
+    tabs.contains(route) ? router.go(route) : unawaited(router.push(route));
     await settle(tester);
   }
   return container;

@@ -105,7 +105,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         list == null || list.isEmpty ? l10n.profileNone : list.join(', ');
 
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          TextButton(
+            onPressed: () => context.push(Routes.editProfile),
+            child: Text(l10n.commonEdit),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 4, AppTheme.gutter, 32),
         children: [
@@ -128,11 +136,6 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                   ],
                 ),
-              ),
-              IconButton(
-                tooltip: l10n.profileEdit,
-                onPressed: () => context.push(Routes.editProfile),
-                icon: const Icon(Icons.edit_outlined),
               ),
             ],
           ),

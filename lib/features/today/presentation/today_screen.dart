@@ -99,7 +99,11 @@ class TodayScreen extends ConsumerWidget {
                         onRetry: () => ref.invalidate(myAddictionsProvider),
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    // Right under the lines of the other addictions, if any.
+                    if ((addictions.value?.length ?? 0) < 2) ...[
+                      const SizedBox(height: 24),
+                      const Divider(),
+                    ],
                     const _PledgeRow(),
                     const SizedBox(height: 26),
                     if (addictions.value case final list? when habits.hasValue)
@@ -226,7 +230,7 @@ class _PledgeRowState extends ConsumerState<_PledgeRow> {
       checked: done,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          border: Border.symmetric(horizontal: BorderSide(color: c.line)),
+          border: Border(bottom: BorderSide(color: c.line)),
         ),
         child: InkWell(
           onTap: pledged == null || done ? null : _pledge,
