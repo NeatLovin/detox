@@ -195,6 +195,7 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         elevation: 0,
         centerTitle: false,
+        titleSpacing: 0,
         foregroundColor: c.ink,
         titleTextStyle: text.titleLarge,
       ),

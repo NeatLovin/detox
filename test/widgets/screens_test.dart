@@ -167,7 +167,7 @@ void main() {
     usePhone(tester);
     final profiles = FakeProfiles(profile: demoProfile(historyVisible: null));
     await pumpDemo(tester, profiles: profiles);
-    expect(find.text('Le groupe peut maintenant voir ton suivi'), findsOneWidget);
+    expect(find.text('Montrer ton suivi au groupe ?'), findsOneWidget);
     await tester.tap(find.text('Passer en profil privé'));
     await settle(tester);
     expect(profiles.profile!.isPrivate, isTrue);
