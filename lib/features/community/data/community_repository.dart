@@ -57,10 +57,10 @@ class CommunityRepository {
       .map((rows) => [for (final row in rows) FeedReaction.fromJson(row)]);
 
   /// Returns the player's reaction after the call (null when removed).
-  Future<String?> react({required String eventId, required String emoji}) =>
+  Future<String?> react({required String eventId, required String value}) =>
       _client.rpc<String?>(
         'react_feed',
-        params: {'p_event_id': eventId, 'p_emoji': emoji},
+        params: {'p_event_id': eventId, 'p_emoji': value},
       );
 }
 

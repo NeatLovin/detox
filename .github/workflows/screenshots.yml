@@ -9,6 +9,7 @@ on:
     branches-ignore: [main]
     paths:
       - test/screenshots/**
+      - test/support/**
       - .github/workflows/screenshots.yml
 
 permissions:
@@ -36,39 +37,16 @@ jobs:
       - name: Codegen
         run: dart run build_runner build -d && flutter gen-l10n
 
-      # The test renderer has no system fonts: Roboto and Material Icons come
-      # from the Flutter SDK, color emoji from Google's Noto project.
-      - name: Fonts
-        run: |
-          set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/fonts"
-          fonts="$FLUTTER_ROOT/bin/cache/artifacts/material_fonts"
-          [ -d "$fonts" ] || flutter precache --universal --no-android --no-ios
-          cp "$FLUTTER_ROOT"/bin/cache/artifacts/material_fonts/Roboto-*.ttf \
-             "$FLUTTER_ROOT"/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf \
-             "$RUNNER_TEMP/fonts/"
-          # COLRv1 first (vector, drawn by Skia), the bitmap CBDT font as fallback.
-          for url in \
-            https://raw.githubusercontent.com/google/fonts/main/ofl/notocoloremoji/NotoColorEmoji-Regular.ttf \
-            https://raw.githubusercontent.com/googlefonts/noto-emoji/main/fonts/Noto-COLRv1.ttf \
-            https://raw.githubusercontent.com/googlefonts/noto-emoji/main/fonts/NotoColorEmoji.ttf; do
-            if curl -sSfL -o "$RUNNER_TEMP/fonts/NotoColorEmoji.ttf" "$url"; then
-              echo "::notice::emoji font: $url"; break
-            fi
-          done
-          test -s "$RUNNER_TEMP/fonts/NotoColorEmoji.ttf"
-          dejavu=$(fc-list : file | grep -m1 '/DejaVuSans.ttf' | cut -d: -f1 || true)
-          if [ -z "$dejavu" ]; then sudo apt-get install -y -qq fonts-dejavu-core > /dev/null; dejavu=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf; fi
-          cp "$dejavu" "$RUNNER_TEMP/fonts/DejaVuSans.ttf"
-          ls -la "$RUNNER_TEMP/fonts"
-
       - name: Render
         run: |
           set -o pipefail
+          # The test renderer has no system fonts: icons come from the SDK.
+          icons="$FLUTTER_ROOT/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf"
+          [ -f "$icons" ] || flutter precache --universal --no-android --no-ios
           rm -rf docs/screenshots
           if ! flutter test test/screenshots \
               --dart-define=SCREENSHOTS_DIR="$PWD/docs/screenshots" \
-              --dart-define=FONTS_DIR="$RUNNER_TEMP/fonts" 2>&1 | tee render.log; then
+              --dart-define=ICONS_FONT="$icons" 2>&1 | tee render.log; then
             grep -E 'EXCEPTION|Error|Expected|failed' render.log | head -15 | while IFS= read -r l; do echo "::error::${l:0:300}"; done
             exit 1
           fi

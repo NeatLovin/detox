@@ -4,8 +4,8 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/numbers.dart';
 import '../../../../shared/widgets/date_time_picker.dart';
+import '../../../../shared/widgets/rows.dart';
 import '../../domain/addiction.dart';
-import '../../domain/addiction_catalog.dart';
 
 /// Editable fields of an addiction. Must be placed inside a [Form]:
 /// validation runs through the parent form.
@@ -84,12 +84,9 @@ class _AddictionDraftFormState extends State<AddictionDraftForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (widget.draft.type == AddictionType.alcohol) ...[
-          Card(
-            color: Colors.orange.withValues(alpha: 0.15),
-            child: ListTile(
-              leading: const Icon(Icons.warning_amber_rounded, color: Colors.orange),
-              title: Text(l10n.alcoholSafetyNote),
-            ),
+          Text(
+            l10n.alcoholSafetyNote,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
         ],
@@ -146,29 +143,19 @@ class _AddictionDraftFormState extends State<AddictionDraftForm> {
             ),
           ],
         ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
+        const SizedBox(height: 8),
+        SwitchRow(
+          label: l10n.addictionPrivateToggle,
+          detail: l10n.addictionPrivateHint,
           value: widget.draft.isPrivate,
-          title: Text(l10n.addictionPrivateToggle),
-          subtitle: Text(l10n.addictionPrivateHint),
-          secondary: const Icon(Icons.lock_outline),
-          onChanged: (value) =>
-              widget.onChanged(widget.draft.copyWith(isPrivate: value)),
+          onChanged: (value) => widget.onChanged(widget.draft.copyWith(isPrivate: value)),
         ),
         if (widget.showQuitDate)
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.event_outlined),
-            title: Text(l10n.addictionQuitDateField),
-            subtitle: Text(formatDateTime(widget.draft.quitStartedAt)),
-            trailing: const Icon(Icons.edit_calendar_outlined),
+          LinkRow(
+            label: l10n.addictionQuitDateField,
+            value: formatDateTime(widget.draft.quitStartedAt),
             onTap: _pickQuitDate,
           ),
-        Text(
-          l10n.addictionXpPerDay(AddictionCatalog.xpPerDay(widget.draft.type)),
-          style: Theme.of(context).textTheme.labelLarge
-              ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
-        ),
       ],
     );
   }

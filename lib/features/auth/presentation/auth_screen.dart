@@ -6,8 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_sheet.dart';
 import '../../../shared/widgets/brand_subtitle.dart';
 import '../../../shared/widgets/button_spinner.dart';
+import '../../../shared/widgets/detox_mark.dart';
 import '../data/auth_repository.dart';
 import '../domain/auth_rules.dart';
 
@@ -93,55 +96,35 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final text = Theme.of(context).textTheme;
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 48, AppTheme.gutter, 24),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
+              constraints: BoxConstraints(minHeight: constraints.maxHeight - 72),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Center(
-                    child: Image.asset(
-                      'assets/brand/logo.png',
-                      width: 112,
-                      height: 112,
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const DetoxMark(),
+                      const SizedBox(height: 22),
+                      Text(l10n.appTitle, style: text.displaySmall),
+                      const BrandSubtitle(),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      fontWeight: FontWeight.w900,
-                      color: theme.colorScheme.primary,
-                    ),
+                  const SizedBox(height: 48),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (_codeSent) _buildCodeStep(l10n) else _buildEmailStep(l10n),
+                      FormError(_error),
+                    ],
                   ),
-                  const BrandSubtitle(),
-                  const SizedBox(height: 16),
-                  Text(
-                    l10n.authTagline,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 40),
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    child: _codeSent
-                        ? _buildCodeStep(l10n)
-                        : _buildEmailStep(l10n),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      _error!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: theme.colorScheme.error),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -164,10 +147,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             autofillHints: const [AutofillHints.email],
             textInputAction: TextInputAction.send,
             enabled: !_busy,
-            decoration: InputDecoration(
-              labelText: l10n.authEmailLabel,
-              prefixIcon: const Icon(Icons.alternate_email),
-            ),
+            decoration: InputDecoration(labelText: l10n.authEmailLabel),
             validator: (value) => AuthRules.isValidEmail(value ?? '')
                 ? null
                 : l10n.authEmailInvalid,
@@ -191,10 +171,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         key: const ValueKey('code-step'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            l10n.authCodeSentTo(_emailController.text.trim()),
-            textAlign: TextAlign.center,
-          ),
+          Text(l10n.authCodeSentTo(_emailController.text.trim())),
           const SizedBox(height: 16),
           TextFormField(
             controller: _codeController,
@@ -204,11 +181,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
             maxLength: AuthRules.otpLength,
             enabled: !_busy,
             autofocus: true,
-            style: const TextStyle(
-              fontSize: 28,
-              letterSpacing: 12,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.headlineLarge?.copyWith(letterSpacing: 12),
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: InputDecoration(
               labelText: l10n.authCodeLabel,

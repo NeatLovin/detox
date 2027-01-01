@@ -77,8 +77,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -86,9 +85,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -99,18 +96,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Detox'**
   String get appTitle;
-
-  /// No description provided for @envMissingTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Configuration manquante'**
-  String get envMissingTitle;
-
-  /// No description provided for @envMissingBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'SUPABASE_URL et SUPABASE_ANON_KEY sont vides.\n\nCrée env.json à partir de env.example.json puis lance :\nflutter run --dart-define-from-file=env.json'**
-  String get envMissingBody;
 
   /// No description provided for @commonRetry.
   ///
@@ -136,30 +121,6 @@ abstract class AppLocalizations {
   /// **'Continuer'**
   String get commonContinue;
 
-  /// No description provided for @commonBack.
-  ///
-  /// In fr, this message translates to:
-  /// **'Retour'**
-  String get commonBack;
-
-  /// No description provided for @commonCopy.
-  ///
-  /// In fr, this message translates to:
-  /// **'Copier'**
-  String get commonCopy;
-
-  /// No description provided for @commonCopied.
-  ///
-  /// In fr, this message translates to:
-  /// **'Copié !'**
-  String get commonCopied;
-
-  /// No description provided for @commonShare.
-  ///
-  /// In fr, this message translates to:
-  /// **'Partager'**
-  String get commonShare;
-
   /// No description provided for @commonRequired.
   ///
   /// In fr, this message translates to:
@@ -175,7 +136,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorGeneric.
   ///
   /// In fr, this message translates to:
-  /// **'Oups, quelque chose a coincé. Réessaie.'**
+  /// **'Ça n’a pas marché. Réessaie dans un instant.'**
   String get errorGeneric;
 
   /// No description provided for @errorNetwork.
@@ -211,19 +172,13 @@ abstract class AppLocalizations {
   /// No description provided for @errorRelapseInFuture.
   ///
   /// In fr, this message translates to:
-  /// **'La date ne peut pas être dans le futur.'**
+  /// **'Cette date est dans le futur.'**
   String get errorRelapseInFuture;
-
-  /// No description provided for @errorRelapseBeforeStreak.
-  ///
-  /// In fr, this message translates to:
-  /// **'Cette date est avant le début de ta série actuelle.'**
-  String get errorRelapseBeforeStreak;
 
   /// No description provided for @errorQuitDateInFuture.
   ///
   /// In fr, this message translates to:
-  /// **'La date d\'arrêt ne peut pas être dans le futur.'**
+  /// **'La date d’arrêt ne peut pas être dans le futur.'**
   String get errorQuitDateInFuture;
 
   /// No description provided for @errorAddictionArchived.
@@ -235,26 +190,8 @@ abstract class AppLocalizations {
   /// No description provided for @errorTooManyAddictions.
   ///
   /// In fr, this message translates to:
-  /// **'Maximum 6 addictions actives, dont 2 perso. Archive-en une pour en ajouter une autre.'**
+  /// **'6 addictions maximum, dont 2 personnalisées. Archives-en une pour en ajouter une autre.'**
   String get errorTooManyAddictions;
-
-  /// No description provided for @navHome.
-  ///
-  /// In fr, this message translates to:
-  /// **'Accueil'**
-  String get navHome;
-
-  /// No description provided for @navProfile.
-  ///
-  /// In fr, this message translates to:
-  /// **'Profil'**
-  String get navProfile;
-
-  /// No description provided for @authTagline.
-  ///
-  /// In fr, this message translates to:
-  /// **'Arrête avec tes potes.\nLevel up chaque jour.'**
-  String get authTagline;
 
   /// No description provided for @authEmailLabel.
   ///
@@ -313,25 +250,25 @@ abstract class AppLocalizations {
   /// No description provided for @authCodeResent.
   ///
   /// In fr, this message translates to:
-  /// **'Nouveau code envoyé 📬'**
+  /// **'Nouveau code envoyé'**
   String get authCodeResent;
 
   /// No description provided for @authChangeEmail.
   ///
   /// In fr, this message translates to:
-  /// **'Changer d\'email'**
+  /// **'Changer d’email'**
   String get authChangeEmail;
 
   /// No description provided for @onboardingStep.
   ///
   /// In fr, this message translates to:
-  /// **'Étape {current}/{total}'**
+  /// **'Étape {current} sur {total}'**
   String onboardingStep(int current, int total);
 
   /// No description provided for @onboardingProfileTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Crée ton perso'**
+  /// **'Choisis ton pseudo'**
   String get onboardingProfileTitle;
 
   /// No description provided for @onboardingUsernameLabel.
@@ -343,14 +280,8 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingUsernameAvailable.
   ///
   /// In fr, this message translates to:
-  /// **'Dispo ✅'**
+  /// **'Ce pseudo est libre.'**
   String get onboardingUsernameAvailable;
-
-  /// No description provided for @onboardingAvatarTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Choisis ton avatar'**
-  String get onboardingAvatarTitle;
 
   /// No description provided for @onboardingAddictionsTitle.
   ///
@@ -361,7 +292,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingAddictionsSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Choisis une ou plusieurs addictions. Tout reste modifiable plus tard.'**
+  /// **'Une ou plusieurs addictions. Tout se modifie plus tard.'**
   String get onboardingAddictionsSubtitle;
 
   /// No description provided for @onboardingSelectAtLeastOne.
@@ -373,7 +304,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingFinish.
   ///
   /// In fr, this message translates to:
-  /// **'C\'est parti 🚀'**
+  /// **'Commencer'**
   String get onboardingFinish;
 
   /// No description provided for @addictionLabelField.
@@ -397,32 +328,26 @@ abstract class AppLocalizations {
   /// No description provided for @addictionBaselineField.
   ///
   /// In fr, this message translates to:
-  /// **'Conso de base par jour'**
+  /// **'Consommation par jour'**
   String get addictionBaselineField;
 
   /// No description provided for @addictionPrivateToggle.
   ///
   /// In fr, this message translates to:
-  /// **'Privée'**
+  /// **'Addiction privée'**
   String get addictionPrivateToggle;
 
   /// No description provided for @addictionPrivateHint.
   ///
   /// In fr, this message translates to:
-  /// **'Les autres joueurs ne verront jamais cette addiction.'**
+  /// **'Le groupe ne la verra jamais.'**
   String get addictionPrivateHint;
 
   /// No description provided for @addictionQuitDateField.
   ///
   /// In fr, this message translates to:
-  /// **'Date d\'arrêt'**
+  /// **'Date d’arrêt'**
   String get addictionQuitDateField;
-
-  /// No description provided for @addictionXpPerDay.
-  ///
-  /// In fr, this message translates to:
-  /// **'+{xp} XP par jour clean'**
-  String addictionXpPerDay(int xp);
 
   /// No description provided for @addictionFormNewTitle.
   ///
@@ -433,7 +358,7 @@ abstract class AppLocalizations {
   /// No description provided for @addictionFormEditTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Modifier l\'addiction'**
+  /// **'Modifier l’addiction'**
   String get addictionFormEditTitle;
 
   /// No description provided for @addictionTypeLabel.
@@ -442,46 +367,16 @@ abstract class AppLocalizations {
   /// **'{type, select, porn{Porno} snus{Snus} cigarette{Cigarette} vape{Vape} weed{Beuh} alcohol{Alcool} sugar{Sucre} other{Autre}}'**
   String addictionTypeLabel(String type);
 
-  /// No description provided for @homeGreeting.
-  ///
-  /// In fr, this message translates to:
-  /// **'Salut {username} 👋'**
-  String homeGreeting(String username);
-
   /// No description provided for @playerLevel.
   ///
   /// In fr, this message translates to:
-  /// **'Niv. {level}'**
+  /// **'Niveau {level}'**
   String playerLevel(int level);
-
-  /// No description provided for @playerXpProgress.
-  ///
-  /// In fr, this message translates to:
-  /// **'{current} / {total} XP'**
-  String playerXpProgress(int current, int total);
-
-  /// No description provided for @playerHp.
-  ///
-  /// In fr, this message translates to:
-  /// **'{hp} HP'**
-  String playerHp(int hp);
-
-  /// No description provided for @playerKo.
-  ///
-  /// In fr, this message translates to:
-  /// **'KO 😵 Chaque jour clean te rend +5 HP. Tu vas te relever.'**
-  String get playerKo;
-
-  /// No description provided for @playerLevelUp.
-  ///
-  /// In fr, this message translates to:
-  /// **'Niveau {level} ! ⬆️'**
-  String playerLevelUp(int level);
 
   /// No description provided for @homeNoAddictions.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune addiction suivie pour l\'instant.'**
+  /// **'Tu ne suis aucune addiction pour l’instant.'**
   String get homeNoAddictions;
 
   /// No description provided for @homeAddAddiction.
@@ -490,131 +385,29 @@ abstract class AppLocalizations {
   /// **'Ajouter une addiction'**
   String get homeAddAddiction;
 
-  /// No description provided for @cardCleanFor.
-  ///
-  /// In fr, this message translates to:
-  /// **'Clean depuis'**
-  String get cardCleanFor;
-
-  /// No description provided for @cardSaved.
-  ///
-  /// In fr, this message translates to:
-  /// **'Économisés'**
-  String get cardSaved;
-
-  /// No description provided for @cardAvoided.
-  ///
-  /// In fr, this message translates to:
-  /// **'Évités'**
-  String get cardAvoided;
-
-  /// No description provided for @cardRecord.
-  ///
-  /// In fr, this message translates to:
-  /// **'Record'**
-  String get cardRecord;
-
-  /// No description provided for @cardNextMilestone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Prochain palier : {days} j'**
-  String cardNextMilestone(int days);
-
-  /// No description provided for @cardMilestoneBonus.
-  ///
-  /// In fr, this message translates to:
-  /// **'+{xp} XP'**
-  String cardMilestoneBonus(int xp);
-
-  /// No description provided for @cardAllMilestones.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tous les paliers atteints 👑'**
-  String get cardAllMilestones;
-
-  /// No description provided for @cardPrivate.
-  ///
-  /// In fr, this message translates to:
-  /// **'Privée'**
-  String get cardPrivate;
-
-  /// No description provided for @durationCompact.
-  ///
-  /// In fr, this message translates to:
-  /// **'{days}j {hours}h {minutes}m {seconds}s'**
-  String durationCompact(int days, int hours, int minutes, int seconds);
-
   /// No description provided for @durationDays.
   ///
   /// In fr, this message translates to:
   /// **'{count, plural, =0{0 jour} =1{1 jour} other{{count} jours}}'**
   String durationDays(int count);
 
-  /// No description provided for @relapseButton.
-  ///
-  /// In fr, this message translates to:
-  /// **'J\'ai rechuté'**
-  String get relapseButton;
-
-  /// No description provided for @relapseSheetTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rechute · {label}'**
-  String relapseSheetTitle(String label);
-
-  /// No description provided for @relapseSheetSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pas de jugement ici. On note et on repart.'**
-  String get relapseSheetSubtitle;
-
-  /// No description provided for @relapseWhen.
-  ///
-  /// In fr, this message translates to:
-  /// **'Quand ?'**
-  String get relapseWhen;
-
   /// No description provided for @relapseNoteLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Note (optionnelle)'**
+  /// **'Une note, si tu veux'**
   String get relapseNoteLabel;
 
   /// No description provided for @relapseNoteHint.
   ///
   /// In fr, this message translates to:
-  /// **'Ce qui s\'est passé, ce que tu retiens…'**
+  /// **'En soirée, après le repas…'**
   String get relapseNoteHint;
-
-  /// No description provided for @relapseShareToggle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Partager dans le feed'**
-  String get relapseShareToggle;
 
   /// No description provided for @relapseSharePrivateHint.
   ///
   /// In fr, this message translates to:
-  /// **'Addiction privée : le feed affichera seulement « une addiction privée ».'**
+  /// **'Le groupe verra une rechute, sans savoir laquelle.'**
   String get relapseSharePrivateHint;
-
-  /// No description provided for @relapseConfirm.
-  ///
-  /// In fr, this message translates to:
-  /// **'Valider'**
-  String get relapseConfirm;
-
-  /// No description provided for @relapseKindMessage.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ça arrive. Ton XP et ton niveau restent. On repart. 💪'**
-  String get relapseKindMessage;
-
-  /// No description provided for @leaderboardTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Classement général'**
-  String get leaderboardTitle;
 
   /// No description provided for @leaderboardXp.
   ///
@@ -622,154 +415,94 @@ abstract class AppLocalizations {
   /// **'{xp} XP'**
   String leaderboardXp(int xp);
 
-  /// No description provided for @leaderboardYou.
-  ///
-  /// In fr, this message translates to:
-  /// **'toi'**
-  String get leaderboardYou;
-
   /// No description provided for @feedTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Le feed'**
+  /// **'Ce qui s’est passé'**
   String get feedTitle;
 
   /// No description provided for @feedEmpty.
   ///
   /// In fr, this message translates to:
-  /// **'Rien pour l\'instant. Le premier palier arrive vite !'**
+  /// **'Rien pour l’instant.'**
   String get feedEmpty;
 
   /// No description provided for @feedJoined.
   ///
   /// In fr, this message translates to:
-  /// **'{username} a rejoint Detox 👋'**
-  String feedJoined(String username);
+  /// **'a rejoint le groupe'**
+  String get feedJoined;
 
   /// No description provided for @feedMilestone.
   ///
   /// In fr, this message translates to:
-  /// **'{username} : {days, plural, =1{1 jour clean} other{{days} jours clean}} ({label})'**
-  String feedMilestone(String username, int days, String label);
+  /// **'{days, plural, =1{a tenu 1 jour} other{a tenu {days} jours}} sans rechute ({label})'**
+  String feedMilestone(int days, String label);
 
   /// No description provided for @feedLevelUp.
   ///
   /// In fr, this message translates to:
-  /// **'{username} passe niveau {level}'**
-  String feedLevelUp(String username, int level);
+  /// **'passe au niveau {level}'**
+  String feedLevelUp(int level);
 
   /// No description provided for @feedRelapse.
   ///
   /// In fr, this message translates to:
-  /// **'{username} a rechuté ({label}). Envoie-lui de la force 💪'**
-  String feedRelapse(String username, String label);
-
-  /// No description provided for @feedUnknown.
-  ///
-  /// In fr, this message translates to:
-  /// **'{username} a fait un truc'**
-  String feedUnknown(String username);
+  /// **'a partagé une rechute ({label})'**
+  String feedRelapse(String label);
 
   /// No description provided for @timeAgoNow.
   ///
   /// In fr, this message translates to:
-  /// **'à l\'instant'**
+  /// **'À l’instant'**
   String get timeAgoNow;
 
   /// No description provided for @timeAgoMinutes.
   ///
   /// In fr, this message translates to:
-  /// **'il y a {n} min'**
+  /// **'Il y a {n} min'**
   String timeAgoMinutes(int n);
 
   /// No description provided for @timeAgoHours.
   ///
   /// In fr, this message translates to:
-  /// **'il y a {n} h'**
+  /// **'Il y a {n} h'**
   String timeAgoHours(int n);
 
   /// No description provided for @timeAgoDays.
   ///
   /// In fr, this message translates to:
-  /// **'il y a {n} j'**
+  /// **'{n, plural, =1{Hier} other{Il y a {n} jours}}'**
   String timeAgoDays(int n);
 
   /// No description provided for @profileEdit.
   ///
   /// In fr, this message translates to:
-  /// **'Modifier le profil'**
+  /// **'Changer de pseudo'**
   String get profileEdit;
 
   /// No description provided for @profileUpdated.
   ///
   /// In fr, this message translates to:
-  /// **'Profil mis à jour ✅'**
+  /// **'Pseudo mis à jour'**
   String get profileUpdated;
-
-  /// No description provided for @profileAddictionsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mes addictions'**
-  String get profileAddictionsTitle;
-
-  /// No description provided for @profileArchivedTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Archivées'**
-  String get profileArchivedTitle;
-
-  /// No description provided for @profileArchive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Archiver'**
-  String get profileArchive;
-
-  /// No description provided for @profileArchiveConfirmTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Archiver « {label} » ?'**
-  String profileArchiveConfirmTitle(String label);
-
-  /// No description provided for @profileArchiveConfirmBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le suivi s\'arrête. Ton XP et ton niveau restent.'**
-  String get profileArchiveConfirmBody;
-
-  /// No description provided for @profileSignOut.
-  ///
-  /// In fr, this message translates to:
-  /// **'Se déconnecter'**
-  String get profileSignOut;
-
-  /// No description provided for @profileStats.
-  ///
-  /// In fr, this message translates to:
-  /// **'Niv. {level} · {xp} XP'**
-  String profileStats(int level, int xp);
-
-  /// No description provided for @navQuests.
-  ///
-  /// In fr, this message translates to:
-  /// **'Quêtes'**
-  String get navQuests;
 
   /// No description provided for @errorTooManyQuests.
   ///
   /// In fr, this message translates to:
-  /// **'Maximum 8 quêtes actives. Archive-en une pour en ajouter une autre.'**
+  /// **'8 habitudes maximum. Archives-en une pour en ajouter une autre.'**
   String get errorTooManyQuests;
 
   /// No description provided for @errorQuestDayOutOfRange.
   ///
   /// In fr, this message translates to:
-  /// **'Tu peux seulement noter aujourd’hui ou hier.'**
+  /// **'Ce jour ne peut plus être modifié.'**
   String get errorQuestDayOutOfRange;
 
   /// No description provided for @errorQuestArchived.
   ///
   /// In fr, this message translates to:
-  /// **'Cette quête est archivée.'**
+  /// **'Cette habitude est archivée.'**
   String get errorQuestArchived;
 
   /// No description provided for @errorCravingInFuture.
@@ -784,371 +517,59 @@ abstract class AppLocalizations {
   /// **'Tu peux noter les envies des 7 derniers jours seulement.'**
   String get errorCravingTooOld;
 
-  /// No description provided for @errorSosNotFound.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce SOS n’existe plus.'**
-  String get errorSosNotFound;
-
-  /// No description provided for @errorSosOwnAlert.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tu ne peux pas soutenir ton propre SOS.'**
-  String get errorSosOwnAlert;
-
-  /// No description provided for @errorSosExpired.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce SOS est trop ancien.'**
-  String get errorSosExpired;
-
-  /// No description provided for @errorSosAlreadyResolved.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ce SOS est déjà terminé.'**
-  String get errorSosAlreadyResolved;
-
   /// No description provided for @errorTooManyMotivations.
   ///
   /// In fr, this message translates to:
   /// **'5 raisons maximum.'**
   String get errorTooManyMotivations;
 
-  /// No description provided for @homeSosButton.
-  ///
-  /// In fr, this message translates to:
-  /// **'SOS'**
-  String get homeSosButton;
-
-  /// No description provided for @homeLogCraving.
-  ///
-  /// In fr, this message translates to:
-  /// **'Noter une envie'**
-  String get homeLogCraving;
-
-  /// No description provided for @pledgeTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Engagement du jour'**
-  String get pledgeTitle;
-
-  /// No description provided for @pledgeBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Engage-toi devant tout le monde à tenir aujourd’hui.'**
-  String get pledgeBody;
-
   /// No description provided for @pledgeButton.
   ///
   /// In fr, this message translates to:
-  /// **'Je m’engage 🤝'**
+  /// **'Je m’engage pour aujourd’hui'**
   String get pledgeButton;
 
   /// No description provided for @pledgeDone.
   ///
   /// In fr, this message translates to:
-  /// **'Engagé pour aujourd’hui ✅'**
+  /// **'Engagé pour aujourd’hui'**
   String get pledgeDone;
-
-  /// No description provided for @xpGain.
-  ///
-  /// In fr, this message translates to:
-  /// **'+{xp} XP'**
-  String xpGain(int xp);
-
-  /// No description provided for @cravingSheetTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une envie ?'**
-  String get cravingSheetTitle;
-
-  /// No description provided for @cravingSheetSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'La noter aide à repérer tes moments à risque.'**
-  String get cravingSheetSubtitle;
-
-  /// No description provided for @cravingAddictionLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envie de quoi ?'**
-  String get cravingAddictionLabel;
-
-  /// No description provided for @cravingIntensity.
-  ///
-  /// In fr, this message translates to:
-  /// **'Intensité : {value}/5'**
-  String cravingIntensity(int value);
-
-  /// No description provided for @cravingTriggerTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Déclencheur'**
-  String get cravingTriggerTitle;
 
   /// No description provided for @cravingTriggerLabel.
   ///
   /// In fr, this message translates to:
-  /// **'{trigger, select, stress{Stress} boredom{Ennui} party{Soirée} after_meal{Après le repas} morning{Réveil} screen{Écran} social{Avec des potes} tired{Fatigue} other{Autre}}'**
+  /// **'{trigger, select, stress{Stress} boredom{Ennui} party{Soirée} after_meal{Après le repas} morning{Au réveil} screen{Écran} social{Avec des potes} tired{Fatigue} other{Autre}}'**
   String cravingTriggerLabel(String trigger);
-
-  /// No description provided for @cravingNoteLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Note (optionnel)'**
-  String get cravingNoteLabel;
-
-  /// No description provided for @cravingResisted.
-  ///
-  /// In fr, this message translates to:
-  /// **'J’ai résisté 💪'**
-  String get cravingResisted;
-
-  /// No description provided for @cravingGaveIn.
-  ///
-  /// In fr, this message translates to:
-  /// **'J’ai craqué'**
-  String get cravingGaveIn;
 
   /// No description provided for @cravingSavedXp.
   ///
   /// In fr, this message translates to:
-  /// **'Bien joué ! +{xp} XP'**
+  /// **'Envie notée, bien joué. {xp} XP de plus'**
   String cravingSavedXp(int xp);
 
   /// No description provided for @cravingSaved.
   ///
   /// In fr, this message translates to:
-  /// **'Envie notée 📝'**
+  /// **'Envie notée, bien joué'**
   String get cravingSaved;
-
-  /// No description provided for @cravingJournalTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Journal des envies'**
-  String get cravingJournalTitle;
-
-  /// No description provided for @cravingJournalEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune envie notée pour l’instant. Note la prochaine : c’est comme ça qu’on repère ses pièges.'**
-  String get cravingJournalEmpty;
-
-  /// No description provided for @cravingStats.
-  ///
-  /// In fr, this message translates to:
-  /// **'{resisted}/{total} envies résistées ({percent} %)'**
-  String cravingStats(int resisted, int total, int percent);
-
-  /// No description provided for @cravingTopTrigger.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ton déclencheur n°1 : {trigger}'**
-  String cravingTopTrigger(String trigger);
-
-  /// No description provided for @cravingResistedTag.
-  ///
-  /// In fr, this message translates to:
-  /// **'Résistée'**
-  String get cravingResistedTag;
-
-  /// No description provided for @cravingGaveInTag.
-  ///
-  /// In fr, this message translates to:
-  /// **'Craquée'**
-  String get cravingGaveInTag;
-
-  /// No description provided for @cravingDelete.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer'**
-  String get cravingDelete;
-
-  /// No description provided for @sosPickAddiction.
-  ///
-  /// In fr, this message translates to:
-  /// **'SOS : envie de quoi ?'**
-  String get sosPickAddiction;
-
-  /// No description provided for @sosTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tiens bon'**
-  String get sosTitle;
-
-  /// No description provided for @sosSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Une envie dure rarement plus de quelques minutes. Respire avec le cercle.'**
-  String get sosSubtitle;
-
-  /// No description provided for @sosBreathIn.
-  ///
-  /// In fr, this message translates to:
-  /// **'Inspire'**
-  String get sosBreathIn;
-
-  /// No description provided for @sosBreathHold.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bloque'**
-  String get sosBreathHold;
-
-  /// No description provided for @sosBreathOut.
-  ///
-  /// In fr, this message translates to:
-  /// **'Expire'**
-  String get sosBreathOut;
-
-  /// No description provided for @sosTimeLeft.
-  ///
-  /// In fr, this message translates to:
-  /// **'Encore {time}'**
-  String sosTimeLeft(String time);
-
-  /// No description provided for @sosTimeUp.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le plus dur est passé 💪'**
-  String get sosTimeUp;
-
-  /// No description provided for @sosReasonsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tes raisons'**
-  String get sosReasonsTitle;
-
-  /// No description provided for @sosNoReasons.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoute tes raisons d’arrêter dans ton profil : elles s’afficheront ici.'**
-  String get sosNoReasons;
-
-  /// No description provided for @sosGroundingTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ancrage 5-4-3-2-1'**
-  String get sosGroundingTitle;
-
-  /// No description provided for @sosGrounding5.
-  ///
-  /// In fr, this message translates to:
-  /// **'5 choses que tu vois'**
-  String get sosGrounding5;
-
-  /// No description provided for @sosGrounding4.
-  ///
-  /// In fr, this message translates to:
-  /// **'4 choses que tu peux toucher'**
-  String get sosGrounding4;
-
-  /// No description provided for @sosGrounding3.
-  ///
-  /// In fr, this message translates to:
-  /// **'3 sons que tu entends'**
-  String get sosGrounding3;
-
-  /// No description provided for @sosGrounding2.
-  ///
-  /// In fr, this message translates to:
-  /// **'2 odeurs que tu sens'**
-  String get sosGrounding2;
-
-  /// No description provided for @sosGrounding1.
-  ///
-  /// In fr, this message translates to:
-  /// **'1 goût dans ta bouche'**
-  String get sosGrounding1;
-
-  /// No description provided for @sosSupportsReceived.
-  ///
-  /// In fr, this message translates to:
-  /// **'Soutien reçu'**
-  String get sosSupportsReceived;
-
-  /// No description provided for @sosResisted.
-  ///
-  /// In fr, this message translates to:
-  /// **'J’ai tenu 💪'**
-  String get sosResisted;
-
-  /// No description provided for @sosGaveIn.
-  ///
-  /// In fr, this message translates to:
-  /// **'J’ai craqué'**
-  String get sosGaveIn;
-
-  /// No description provided for @sosVictory.
-  ///
-  /// In fr, this message translates to:
-  /// **'Victoire ! Envie résistée 🏆'**
-  String get sosVictory;
-
-  /// No description provided for @sosLeaveConfirmTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Quitter le SOS ?'**
-  String get sosLeaveConfirmTitle;
-
-  /// No description provided for @sosLeaveConfirmBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Dis-nous comment ça s’est fini : ça compte pour ton journal.'**
-  String get sosLeaveConfirmBody;
-
-  /// No description provided for @sosCardTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'{username} traverse une envie ({label})'**
-  String sosCardTitle(String username, String label);
-
-  /// No description provided for @sosCardSupport.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envoie-lui de la force'**
-  String get sosCardSupport;
-
-  /// No description provided for @sosCardSent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Soutien envoyé {emoji}'**
-  String sosCardSent(String emoji);
 
   /// No description provided for @feedPledge.
   ///
   /// In fr, this message translates to:
-  /// **'{username} s’engage pour aujourd’hui 🤝'**
-  String feedPledge(String username);
+  /// **'s’engage pour la journée'**
+  String get feedPledge;
 
   /// No description provided for @feedBadge.
   ///
   /// In fr, this message translates to:
-  /// **'{username} débloque le badge « {badge} »'**
-  String feedBadge(String username, String badge);
-
-  /// No description provided for @feedSos.
-  ///
-  /// In fr, this message translates to:
-  /// **'{username} lance un SOS ({label}). Envoie-lui de la force !'**
-  String feedSos(String username, String label);
-
-  /// No description provided for @feedSosSupport.
-  ///
-  /// In fr, this message translates to:
-  /// **'{username} envoie {emoji} à {to}'**
-  String feedSosSupport(String username, String emoji, String to);
-
-  /// No description provided for @feedSosResolved.
-  ///
-  /// In fr, this message translates to:
-  /// **'{username} a résisté à son envie ({label}) 🏆'**
-  String feedSosResolved(String username, String label);
+  /// **'a obtenu le badge « {badge} »'**
+  String feedBadge(String badge);
 
   /// No description provided for @feedQuestsAllDone.
   ///
   /// In fr, this message translates to:
-  /// **'{username} a bouclé toutes ses quêtes du jour ✅'**
-  String feedQuestsAllDone(String username);
+  /// **'a tenu toutes ses habitudes du jour'**
+  String get feedQuestsAllDone;
 
   /// No description provided for @badgesTitle.
   ///
@@ -1156,167 +577,23 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get badgesTitle;
 
-  /// No description provided for @badgesProgress.
-  ///
-  /// In fr, this message translates to:
-  /// **'{unlocked}/{total} débloqués'**
-  String badgesProgress(int unlocked, int total);
-
   /// No description provided for @badgeName.
   ///
   /// In fr, this message translates to:
-  /// **'{badge, select, first_pledge{Premier engagement} pledge_streak_7{Parole tenue} first_resist{Première victoire} resist_10{Mur de briques} sos_first{Appel à l\'aide} helper{Pote en or} streak_7{Une semaine} streak_30{Un mois} streak_90{Trois mois} comeback{Comeback} quest_streak_7{Régulier} level_5{Niveau 5} level_10{Niveau 10} other{Badge}}'**
+  /// **'{badge, select, first_pledge{Premier engagement} pledge_streak_7{Parole tenue} first_resist{Première victoire} resist_10{Mur de briques} sos_first{Appel à l’aide} helper{Pote en or} streak_7{Une semaine} streak_30{Un mois} streak_90{Trois mois} comeback{Comeback} quest_streak_7{Régulier} level_5{Niveau 5} level_10{Niveau 10} other{Badge}}'**
   String badgeName(String badge);
 
   /// No description provided for @badgeDescription.
   ///
   /// In fr, this message translates to:
-  /// **'{badge, select, first_pledge{Faire ton premier engagement du matin.} pledge_streak_7{T\'engager 7 jours d\'affilée.} first_resist{Résister à ta première envie.} resist_10{Résister à 10 envies.} sos_first{Tenir bon grâce au SOS.} helper{Soutenir 5 fois un pote en SOS.} streak_7{7 jours clean sur une addiction.} streak_30{30 jours clean sur une addiction.} streak_90{90 jours clean sur une addiction.} comeback{30 jours clean après une rechute.} quest_streak_7{Boucler une quête 7 jours d\'affilée.} level_5{Atteindre le niveau 5.} level_10{Atteindre le niveau 10.} other{}}'**
+  /// **'{badge, select, first_pledge{S’engager une première fois.} pledge_streak_7{S’engager 7 jours d’affilée.} first_resist{Noter une première envie tenue.} resist_10{Tenir face à 10 envies.} sos_first{Tenir bon grâce à l’ancien bouton SOS.} helper{Soutenir 5 fois un pote avec l’ancien bouton SOS.} streak_7{7 jours sans rechute.} streak_30{30 jours sans rechute.} streak_90{90 jours sans rechute.} comeback{30 jours sans rechute après une rechute.} quest_streak_7{Tenir une habitude 7 jours d’affilée.} level_5{Atteindre le niveau 5.} level_10{Atteindre le niveau 10.} other{}}'**
   String badgeDescription(String badge);
-
-  /// No description provided for @badgeLocked.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pas encore débloqué'**
-  String get badgeLocked;
-
-  /// No description provided for @badgeUnlockedOn.
-  ///
-  /// In fr, this message translates to:
-  /// **'Débloqué le {date}'**
-  String badgeUnlockedOn(String date);
-
-  /// No description provided for @questsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Quêtes du jour'**
-  String get questsTitle;
-
-  /// No description provided for @questsSummary.
-  ///
-  /// In fr, this message translates to:
-  /// **'{done}/{total} quêtes'**
-  String questsSummary(int done, int total);
-
-  /// No description provided for @questsAllDoneHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Boucle toutes tes quêtes (3 min.) : +{xp} XP bonus'**
-  String questsAllDoneHint(int xp);
-
-  /// No description provided for @questsAllDone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Journée bouclée ✅'**
-  String get questsAllDone;
-
-  /// No description provided for @questsEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajoute tes premières quêtes : eau, sport, sommeil…'**
-  String get questsEmpty;
-
-  /// No description provided for @questsAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter une quête'**
-  String get questsAdd;
-
-  /// No description provided for @questStreak.
-  ///
-  /// In fr, this message translates to:
-  /// **'🔥 {days} j'**
-  String questStreak(int days);
 
   /// No description provided for @questTypeLabel.
   ///
   /// In fr, this message translates to:
-  /// **'{type, select, water{Eau} sport{Sport} sleep{Sommeil} steps{Pas} meditation{Méditation} reading{Lecture} no_screen{Sans écran} other{Perso}}'**
+  /// **'{type, select, water{Eau} sport{Sport} sleep{Sommeil} steps{Pas} meditation{Méditation} reading{Lecture} no_screen{Sans écran} other{Personnalisée}}'**
   String questTypeLabel(String type);
-
-  /// No description provided for @questFormNewTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle quête'**
-  String get questFormNewTitle;
-
-  /// No description provided for @questFormEditTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Modifier la quête'**
-  String get questFormEditTitle;
-
-  /// No description provided for @questLabelField.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom'**
-  String get questLabelField;
-
-  /// No description provided for @questUnitField.
-  ///
-  /// In fr, this message translates to:
-  /// **'Unité'**
-  String get questUnitField;
-
-  /// No description provided for @questTargetField.
-  ///
-  /// In fr, this message translates to:
-  /// **'Objectif par jour'**
-  String get questTargetField;
-
-  /// No description provided for @questArchive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Archiver la quête'**
-  String get questArchive;
-
-  /// No description provided for @questSetValueTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'{label} aujourd’hui'**
-  String questSetValueTitle(String label);
-
-  /// No description provided for @questDone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Fait'**
-  String get questDone;
-
-  /// No description provided for @questsLimit.
-  ///
-  /// In fr, this message translates to:
-  /// **'Maximum {max} quêtes actives.'**
-  String questsLimit(int max);
-
-  /// No description provided for @motivationsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mes raisons d’arrêter'**
-  String get motivationsTitle;
-
-  /// No description provided for @motivationsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Elles s’affichent pendant un SOS.'**
-  String get motivationsSubtitle;
-
-  /// No description provided for @motivationsAdd.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ajouter une raison'**
-  String get motivationsAdd;
-
-  /// No description provided for @motivationsHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ex : avoir du souffle au foot'**
-  String get motivationsHint;
-
-  /// No description provided for @motivationsEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune raison pour l’instant.'**
-  String get motivationsEmpty;
 
   /// No description provided for @commonDelete.
   ///
@@ -1330,16 +607,10 @@ abstract class AppLocalizations {
   /// **'Modifier'**
   String get commonEdit;
 
-  /// No description provided for @navCommunity.
-  ///
-  /// In fr, this message translates to:
-  /// **'Classement'**
-  String get navCommunity;
-
   /// No description provided for @leaderboardEmpty.
   ///
   /// In fr, this message translates to:
-  /// **'Personne dans le classement pour l’instant.'**
+  /// **'Personne dans le groupe pour l’instant.'**
   String get leaderboardEmpty;
 
   /// No description provided for @errorProfilePrivate.
@@ -1354,59 +625,17 @@ abstract class AppLocalizations {
   /// **'Joueur introuvable.'**
   String get errorPlayerNotFound;
 
-  /// No description provided for @sosCommunityNotified.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tout le monde est prévenu'**
-  String get sosCommunityNotified;
-
-  /// No description provided for @sosPrivateNotShared.
-  ///
-  /// In fr, this message translates to:
-  /// **'Profil privé : personne n’est prévenu'**
-  String get sosPrivateNotShared;
-
   /// No description provided for @playerPrivate.
   ///
   /// In fr, this message translates to:
-  /// **'Le profil de {username} est privé 🔒'**
+  /// **'Le profil de {username} est privé.'**
   String playerPrivate(String username);
 
   /// No description provided for @playerPrivateBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ce profil est privé. Seuls son pseudo, son niveau et son XP apparaissent dans le classement.'**
+  /// **'Ce profil est privé. Seuls son pseudo, son niveau et son XP sont visibles.'**
   String get playerPrivateBody;
-
-  /// No description provided for @playerSince.
-  ///
-  /// In fr, this message translates to:
-  /// **'Sur Detox depuis le {date}'**
-  String playerSince(String date);
-
-  /// No description provided for @playerRankLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Rang'**
-  String get playerRankLabel;
-
-  /// No description provided for @playerLevelLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Niveau'**
-  String get playerLevelLabel;
-
-  /// No description provided for @playerNoBadges.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun badge pour l’instant.'**
-  String get playerNoBadges;
-
-  /// No description provided for @playerAddictionsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ses défis'**
-  String get playerAddictionsTitle;
 
   /// No description provided for @playerNoAddictions.
   ///
@@ -1423,68 +652,32 @@ abstract class AppLocalizations {
   /// No description provided for @profilePrivateOn.
   ///
   /// In fr, this message translates to:
-  /// **'Tu restes dans le classement (pseudo, niveau, XP), mais personne ne peut ouvrir ton profil ni voir ton feed ou tes SOS.'**
+  /// **'Le groupe voit seulement ton pseudo, ton niveau et ton XP.'**
   String get profilePrivateOn;
 
   /// No description provided for @profilePrivateOff.
   ///
   /// In fr, this message translates to:
-  /// **'Tout le monde peut voir ton niveau, tes badges et tes addictions non privées.'**
+  /// **'Le groupe voit tes compteurs, tes jours de sport et les rechutes que tu partages.'**
   String get profilePrivateOff;
-
-  /// No description provided for @onboardingQuestsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tes défis du jour'**
-  String get onboardingQuestsTitle;
-
-  /// No description provided for @onboardingQuestsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les habitudes que tu veux tenir chaque jour. Chaque défi bouclé rapporte de l’XP, et tous les boucler donne un bonus.'**
-  String get onboardingQuestsSubtitle;
-
-  /// No description provided for @onboardingQuestsNone.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun défi choisi : tu pourras en ajouter plus tard dans l’onglet Quêtes.'**
-  String get onboardingQuestsNone;
-
-  /// No description provided for @onboardingCustomQuestHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ex : prendre l’air 15 min'**
-  String get onboardingCustomQuestHint;
-
-  /// No description provided for @onboardingQuestToggleHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'À cocher une fois par jour.'**
-  String get onboardingQuestToggleHint;
 
   /// No description provided for @onboardingPrefsTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Tes préférences'**
+  /// **'Derniers réglages'**
   String get onboardingPrefsTitle;
 
   /// No description provided for @onboardingPrefsSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Tout reste modifiable plus tard dans ton profil.'**
+  /// **'Tout se modifie plus tard dans ton profil.'**
   String get onboardingPrefsSubtitle;
-
-  /// No description provided for @onboardingMotivationsSubtitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pourquoi tu arrêtes ? Elles s’afficheront quand tu appuieras sur SOS. Optionnel.'**
-  String get onboardingMotivationsSubtitle;
 
   /// No description provided for @updateTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Nouvelle version dispo (build {build})'**
-  String updateTitle(int build);
+  /// **'Une nouvelle version est disponible'**
+  String get updateTitle;
 
   /// No description provided for @updateInstall.
   ///
@@ -1501,7 +694,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateDownloadHint.
   ///
   /// In fr, this message translates to:
-  /// **'Téléchargement lancé : ouvre le fichier .apk depuis la notification pour installer. Tes données sont conservées.'**
+  /// **'Téléchargement lancé. Ouvre le fichier depuis la notification pour installer, tes données sont conservées.'**
   String get updateDownloadHint;
 
   /// No description provided for @updateOpenFailed.
@@ -1509,90 +702,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible d’ouvrir le lien de mise à jour.'**
   String get updateOpenFailed;
-
-  /// No description provided for @levelUpTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'LEVEL UP !'**
-  String get levelUpTitle;
-
-  /// No description provided for @levelUpBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tu passes niveau {level}. Continue comme ça 💪'**
-  String levelUpBody(int level);
-
-  /// No description provided for @levelUpContinue.
-  ///
-  /// In fr, this message translates to:
-  /// **'Let’s go'**
-  String get levelUpContinue;
-
-  /// No description provided for @statsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mes stats'**
-  String get statsTitle;
-
-  /// No description provided for @statsCleanDays.
-  ///
-  /// In fr, this message translates to:
-  /// **'Jours clean'**
-  String get statsCleanDays;
-
-  /// No description provided for @statsBestStreak.
-  ///
-  /// In fr, this message translates to:
-  /// **'Meilleure série'**
-  String get statsBestStreak;
-
-  /// No description provided for @statsXpTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'XP des {days} derniers jours'**
-  String statsXpTitle(int days);
-
-  /// No description provided for @statsXpTotal.
-  ///
-  /// In fr, this message translates to:
-  /// **'{xp} XP gagnés'**
-  String statsXpTotal(int xp);
-
-  /// No description provided for @statsQuestsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Quêtes bouclées · {days} jours'**
-  String statsQuestsTitle(int days);
-
-  /// No description provided for @statsCravingsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tes moments à risque'**
-  String get statsCravingsTitle;
-
-  /// No description provided for @statsRiskiest.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pic d’envies : {day}, {slot}'**
-  String statsRiskiest(String day, String slot);
-
-  /// No description provided for @statsWeekday.
-  ///
-  /// In fr, this message translates to:
-  /// **'{day, select, 0{lundi} 1{mardi} 2{mercredi} 3{jeudi} 4{vendredi} 5{samedi} other{dimanche}}'**
-  String statsWeekday(String day);
-
-  /// No description provided for @statsWeekdayShort.
-  ///
-  /// In fr, this message translates to:
-  /// **'{day, select, 0{Lun} 1{Mar} 2{Mer} 3{Jeu} 4{Ven} 5{Sam} other{Dim}}'**
-  String statsWeekdayShort(String day);
-
-  /// No description provided for @statsFootnote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Jours clean et argent : séries en cours de tes addictions actives. Envies : tes 50 dernières.'**
-  String get statsFootnote;
 
   /// No description provided for @healthTitle.
   ///
@@ -1603,7 +712,7 @@ abstract class AppLocalizations {
   /// No description provided for @healthBody.
   ///
   /// In fr, this message translates to:
-  /// **'Remplis automatiquement tes quêtes pas, sommeil et sport depuis ton téléphone ou ta montre.'**
+  /// **'Remplit tes pas, ton sommeil et ton sport.'**
   String get healthBody;
 
   /// No description provided for @healthConnect.
@@ -1615,49 +724,31 @@ abstract class AppLocalizations {
   /// No description provided for @healthInstall.
   ///
   /// In fr, this message translates to:
-  /// **'Installer Health Connect'**
+  /// **'Installer'**
   String get healthInstall;
 
   /// No description provided for @healthDenied.
   ///
   /// In fr, this message translates to:
-  /// **'Accès refusé : tu peux toujours remplir tes quêtes à la main.'**
+  /// **'Accès refusé. Tu peux toujours noter à la main.'**
   String get healthDenied;
-
-  /// No description provided for @healthSynced.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count, plural, =0{Health Connect connecté ✅} =1{1 quête mise à jour depuis Health Connect} other{{count} quêtes mises à jour depuis Health Connect}}'**
-  String healthSynced(int count);
 
   /// No description provided for @healthConnected.
   ///
   /// In fr, this message translates to:
-  /// **'Pas, sommeil et sport synchronisés avec Health Connect'**
+  /// **'Connecté'**
   String get healthConnected;
-
-  /// No description provided for @notifySosToggle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Alertes SOS'**
-  String get notifySosToggle;
-
-  /// No description provided for @notifySosHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Être prévenu quand quelqu’un lance un SOS, et quand on te soutient.'**
-  String get notifySosHint;
 
   /// No description provided for @notifyRemindersToggle.
   ///
   /// In fr, this message translates to:
-  /// **'Rappels du jour'**
+  /// **'Notifications'**
   String get notifyRemindersToggle;
 
   /// No description provided for @notifyRemindersHint.
   ///
   /// In fr, this message translates to:
-  /// **'Engagement à {pledge} h, quêtes restantes à {quests} h.'**
+  /// **'Engagement à {pledge} h, habitudes à {quests} h.'**
   String notifyRemindersHint(int pledge, int quests);
 
   /// No description provided for @timelineBodyTitle.
@@ -1669,26 +760,8 @@ abstract class AppLocalizations {
   /// No description provided for @timelineProgressTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Ta progression'**
+  /// **'Les étapes'**
   String get timelineProgressTitle;
-
-  /// No description provided for @timelineHeader.
-  ///
-  /// In fr, this message translates to:
-  /// **'{label} : {reached}/{total} étapes franchies'**
-  String timelineHeader(String label, int reached, int total);
-
-  /// No description provided for @timelineAllReached.
-  ///
-  /// In fr, this message translates to:
-  /// **'Toutes les étapes franchies'**
-  String get timelineAllReached;
-
-  /// No description provided for @timelineEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pas encore de repères pour cette addiction.'**
-  String get timelineEmpty;
 
   /// No description provided for @timelineSource.
   ///
@@ -1762,94 +835,16 @@ abstract class AppLocalizations {
   /// **'Développé par NeatLovin'**
   String get brandDevelopedBy;
 
-  /// No description provided for @settingsTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Paramètres'**
-  String get settingsTitle;
-
-  /// No description provided for @settingsPrivacySection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Confidentialité'**
-  String get settingsPrivacySection;
-
-  /// No description provided for @settingsNotificationsSection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Notifications'**
-  String get settingsNotificationsSection;
-
-  /// No description provided for @settingsAccountSection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Compte'**
-  String get settingsAccountSection;
-
-  /// No description provided for @settingsSignedInAs.
-  ///
-  /// In fr, this message translates to:
-  /// **'Connecté avec {email}'**
-  String settingsSignedInAs(String email);
-
-  /// No description provided for @settingsDeleteAccount.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer mon compte'**
-  String get settingsDeleteAccount;
-
-  /// No description provided for @settingsDeleteAccountHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Efface définitivement ton profil et toutes tes données.'**
-  String get settingsDeleteAccountHint;
-
-  /// No description provided for @settingsDeleteTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer ton compte ?'**
-  String get settingsDeleteTitle;
-
-  /// No description provided for @settingsDeleteBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ton profil, ton XP, tes badges, tes addictions, ton journal d’envies et tes quêtes seront effacés pour de bon, et tu disparaîtras du classement. Impossible de revenir en arrière.'**
-  String get settingsDeleteBody;
-
-  /// No description provided for @settingsDeleteConfirmLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Tape {word} pour confirmer'**
-  String settingsDeleteConfirmLabel(String word);
-
-  /// No description provided for @settingsDeleteConfirmButton.
-  ///
-  /// In fr, this message translates to:
-  /// **'Supprimer définitivement'**
-  String get settingsDeleteConfirmButton;
-
-  /// No description provided for @settingsDeleted.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ton compte a été supprimé. Prends soin de toi 💜'**
-  String get settingsDeleted;
-
-  /// No description provided for @donateSection.
-  ///
-  /// In fr, this message translates to:
-  /// **'Soutenir Detox'**
-  String get donateSection;
-
   /// No description provided for @donateBody.
   ///
   /// In fr, this message translates to:
-  /// **'Detox est gratuit et sans pub. Si l’app t’aide, tu peux soutenir son développement avec un don TWINT, du montant que tu veux.'**
+  /// **'Detox est gratuite et sans pub. Si elle t’aide, tu peux soutenir son développement par TWINT, du montant que tu veux.'**
   String get donateBody;
 
   /// No description provided for @donateSteps.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvre TWINT → Envoyer → colle ce numéro. Merci 💜'**
+  /// **'Dans TWINT : Envoyer, puis colle ce numéro.'**
   String get donateSteps;
 
   /// No description provided for @donateCopy.
@@ -1861,20 +856,8 @@ abstract class AppLocalizations {
   /// No description provided for @donateCopied.
   ///
   /// In fr, this message translates to:
-  /// **'Numéro copié, colle-le dans TWINT'**
+  /// **'Numéro copié'**
   String get donateCopied;
-
-  /// No description provided for @aboutSection.
-  ///
-  /// In fr, this message translates to:
-  /// **'À propos'**
-  String get aboutSection;
-
-  /// No description provided for @aboutVersion.
-  ///
-  /// In fr, this message translates to:
-  /// **'Version {version}'**
-  String aboutVersion(String version);
 
   /// No description provided for @leaderboardWeekTab.
   ///
@@ -1885,56 +868,20 @@ abstract class AppLocalizations {
   /// No description provided for @leaderboardAllTimeTab.
   ///
   /// In fr, this message translates to:
-  /// **'Général'**
+  /// **'Depuis le début'**
   String get leaderboardAllTimeTab;
-
-  /// No description provided for @leaderboardWeekTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Classement de la semaine'**
-  String get leaderboardWeekTitle;
-
-  /// No description provided for @leaderboardWeekEndsDays.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle semaine dans {days} j {hours} h'**
-  String leaderboardWeekEndsDays(int days, int hours);
-
-  /// No description provided for @leaderboardWeekEndsHours.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle semaine dans {hours} h'**
-  String leaderboardWeekEndsHours(int hours);
-
-  /// No description provided for @leaderboardWeekEndsMinutes.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nouvelle semaine dans {minutes} min'**
-  String leaderboardWeekEndsMinutes(int minutes);
-
-  /// No description provided for @leaderboardWeekEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Personne n’a encore gagné d’XP cette semaine. À toi d’ouvrir le score !'**
-  String get leaderboardWeekEmpty;
 
   /// No description provided for @feedWeekWinner.
   ///
   /// In fr, this message translates to:
-  /// **'{username} remporte la semaine avec {xp} XP 🏆'**
-  String feedWeekWinner(String username, int xp);
+  /// **'termine la semaine en tête avec {xp} XP'**
+  String feedWeekWinner(int xp);
 
   /// No description provided for @feedWeekWinnerTie.
   ///
   /// In fr, this message translates to:
-  /// **'{username} remporte la semaine ex æquo avec {xp} XP 🏆'**
-  String feedWeekWinnerTie(String username, int xp);
-
-  /// No description provided for @feedReact.
-  ///
-  /// In fr, this message translates to:
-  /// **'Réagir'**
-  String get feedReact;
+  /// **'termine la semaine en tête, ex æquo, avec {xp} XP'**
+  String feedWeekWinnerTie(int xp);
 
   /// No description provided for @errorOwnEvent.
   ///
@@ -1945,7 +892,7 @@ abstract class AppLocalizations {
   /// No description provided for @errorInvalidReaction.
   ///
   /// In fr, this message translates to:
-  /// **'Cette réaction n’est pas disponible ici.'**
+  /// **'Cette réaction n’est pas possible ici.'**
   String get errorInvalidReaction;
 
   /// No description provided for @errorEventNotFound.
@@ -1953,6 +900,1182 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Cet événement n’est plus visible.'**
   String get errorEventNotFound;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get commonClose;
+
+  /// No description provided for @commonLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins'**
+  String get commonLess;
+
+  /// No description provided for @commonMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get commonMore;
+
+  /// No description provided for @navToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd’hui'**
+  String get navToday;
+
+  /// No description provided for @navTracking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi'**
+  String get navTracking;
+
+  /// No description provided for @navGroup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Groupe'**
+  String get navGroup;
+
+  /// No description provided for @errorRelapseBeforeQuit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette date est avant le jour où tu as arrêté.'**
+  String get errorRelapseBeforeQuit;
+
+  /// No description provided for @errorRelapseNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette rechute n’existe plus.'**
+  String get errorRelapseNotFound;
+
+  /// No description provided for @errorHistoryNotShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet historique n’est pas partagé.'**
+  String get errorHistoryNotShared;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{1 jour} other{{days} jours}} {hours} h'**
+  String streakDays(int days, int hours);
+
+  /// No description provided for @streakHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String streakHours(int hours, int minutes);
+
+  /// No description provided for @streakMinutes.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min'**
+  String streakMinutes(int minutes);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} h'**
+  String durationHours(int count);
+
+  /// No description provided for @weekdayLetter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day, select, 0{L} 1{M} 2{M} 3{J} 4{V} 5{S} other{D}}'**
+  String weekdayLetter(String day);
+
+  /// No description provided for @weekdayName.
+  ///
+  /// In fr, this message translates to:
+  /// **'{day, select, 0{lundi} 1{mardi} 2{mercredi} 3{jeudi} 4{vendredi} 5{samedi} other{dimanche}}'**
+  String weekdayName(String day);
+
+  /// No description provided for @homeOpenProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir ton profil'**
+  String get homeOpenProfile;
+
+  /// No description provided for @homeWithoutSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans {label} depuis'**
+  String homeWithoutSince(String label);
+
+  /// No description provided for @homeWithout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans {label}'**
+  String homeWithout(String label);
+
+  /// No description provided for @homeFirstStreak.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est ta première série.'**
+  String get homeFirstStreak;
+
+  /// No description provided for @homeNewRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est ton record.'**
+  String get homeNewRecord;
+
+  /// No description provided for @homeRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton record est de {record}.'**
+  String homeRecord(String record);
+
+  /// No description provided for @homeWeekTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'7 derniers jours'**
+  String get homeWeekTitle;
+
+  /// No description provided for @legendRelapse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute'**
+  String get legendRelapse;
+
+  /// No description provided for @legendSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport fait'**
+  String get legendSport;
+
+  /// No description provided for @legendGoal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint'**
+  String get legendGoal;
+
+  /// No description provided for @gridDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun jour sur 7} =1{1 jour sur 7} other{{count} jours sur 7}}'**
+  String gridDone(int count);
+
+  /// No description provided for @gridRelapses.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun jour de rechute} =1{1 jour de rechute} other{{count} jours de rechute}}'**
+  String gridRelapses(int count);
+
+  /// No description provided for @noteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter'**
+  String get noteTitle;
+
+  /// No description provided for @noteSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get noteSport;
+
+  /// No description provided for @noteSportHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est fait pour aujourd’hui'**
+  String get noteSportHint;
+
+  /// No description provided for @noteSportAlready.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà noté aujourd’hui'**
+  String get noteSportAlready;
+
+  /// No description provided for @noteSportSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport noté pour aujourd’hui'**
+  String get noteSportSaved;
+
+  /// No description provided for @noteRelapse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute'**
+  String get noteRelapse;
+
+  /// No description provided for @noteRelapseHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le compteur repart de zéro'**
+  String get noteRelapseHint;
+
+  /// No description provided for @noteCraving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envie'**
+  String get noteCraving;
+
+  /// No description provided for @noteCravingHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai eu envie et j’ai tenu'**
+  String get noteCravingHint;
+
+  /// No description provided for @notePastDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter un jour passé'**
+  String get notePastDay;
+
+  /// No description provided for @relapseIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compteur repart de zéro. Ton XP et ton historique ne bougent pas.'**
+  String get relapseIntro;
+
+  /// No description provided for @relapseIntroPast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes séries sont recalculées à partir de cette date. Ton XP ne bouge pas.'**
+  String get relapseIntroPast;
+
+  /// No description provided for @relapseEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute ({label})'**
+  String relapseEditTitle(String label);
+
+  /// No description provided for @relapseNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenant'**
+  String get relapseNow;
+
+  /// No description provided for @relapseEarlier.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tôt'**
+  String get relapseEarlier;
+
+  /// No description provided for @relapseShare.
+  ///
+  /// In fr, this message translates to:
+  /// **'Partager avec le groupe'**
+  String get relapseShare;
+
+  /// No description provided for @relapseShareHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta note reste privée.'**
+  String get relapseShareHint;
+
+  /// No description provided for @relapseSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer la rechute'**
+  String get relapseSave;
+
+  /// No description provided for @relapseSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est noté. Tu repars d’ici.'**
+  String get relapseSaved;
+
+  /// No description provided for @relapseUpdated.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute modifiée'**
+  String get relapseUpdated;
+
+  /// No description provided for @relapseDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute supprimée'**
+  String get relapseDeleted;
+
+  /// No description provided for @relapseDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette rechute'**
+  String get relapseDelete;
+
+  /// No description provided for @relapseDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette rechute ?'**
+  String get relapseDeleteTitle;
+
+  /// No description provided for @relapseDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compteur et ton record seront recalculés sans elle.'**
+  String get relapseDeleteBody;
+
+  /// No description provided for @cravingReasons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi tu arrêtes'**
+  String get cravingReasons;
+
+  /// No description provided for @cravingStrength.
+  ///
+  /// In fr, this message translates to:
+  /// **'Force de l’envie'**
+  String get cravingStrength;
+
+  /// No description provided for @cravingLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légère'**
+  String get cravingLight;
+
+  /// No description provided for @cravingMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyenne'**
+  String get cravingMedium;
+
+  /// No description provided for @cravingStrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Forte'**
+  String get cravingStrong;
+
+  /// No description provided for @cravingContext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contexte, si tu veux'**
+  String get cravingContext;
+
+  /// No description provided for @cravingSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai tenu'**
+  String get cravingSave;
+
+  /// No description provided for @habitTargetToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif du jour : {target}'**
+  String habitTargetToday(String target);
+
+  /// No description provided for @habitReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif atteint'**
+  String get habitReached;
+
+  /// No description provided for @habitNewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelle habitude'**
+  String get habitNewTitle;
+
+  /// No description provided for @habitEditTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier l’habitude'**
+  String get habitEditTitle;
+
+  /// No description provided for @habitNameField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get habitNameField;
+
+  /// No description provided for @habitTargetField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Objectif par jour'**
+  String get habitTargetField;
+
+  /// No description provided for @habitUnitField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Unité'**
+  String get habitUnitField;
+
+  /// No description provided for @habitArchive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver cette habitude'**
+  String get habitArchive;
+
+  /// No description provided for @habitYesNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait ou pas fait'**
+  String get habitYesNo;
+
+  /// No description provided for @habitYesNoHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu notes simplement si c’est fait ou pas.'**
+  String get habitYesNoHint;
+
+  /// No description provided for @habitsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu ne suis aucune habitude pour l’instant.'**
+  String get habitsEmpty;
+
+  /// No description provided for @habitsAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une habitude'**
+  String get habitsAdd;
+
+  /// No description provided for @habitsLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'{max} habitudes maximum.'**
+  String habitsLimit(int max);
+
+  /// No description provided for @habitsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elles apparaissent sur l’écran Aujourd’hui. Le sport est aussi suivi dans le calendrier.'**
+  String get habitsHint;
+
+  /// No description provided for @trackingPreviousMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois précédent'**
+  String get trackingPreviousMonth;
+
+  /// No description provided for @trackingNextMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mois suivant'**
+  String get trackingNextMonth;
+
+  /// No description provided for @trackingSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get trackingSport;
+
+  /// No description provided for @trackingSportDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport fait'**
+  String get trackingSportDone;
+
+  /// No description provided for @trackingRelapseCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 rechute} other{{count} rechutes}}'**
+  String trackingRelapseCount(int count);
+
+  /// No description provided for @trackingCleanDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun jour sans rechute} =1{1 jour sans rechute} other{{count} jours sans rechute}}'**
+  String trackingCleanDays(int count);
+
+  /// No description provided for @trackingSportDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun avec sport} =1{1 avec sport} other{{count} avec sport}}'**
+  String trackingSportDays(int count);
+
+  /// No description provided for @trackingSportOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{aucun jour de sport} =1{1 jour de sport} other{{count} jours de sport}}'**
+  String trackingSportOnly(int count);
+
+  /// No description provided for @dayRelapse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechute ({label}) à {time}'**
+  String dayRelapse(String label, String time);
+
+  /// No description provided for @dayCraving.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envie tenue ({label}) à {time}'**
+  String dayCraving(String label, String time);
+
+  /// No description provided for @dayEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de noté ce jour-là.'**
+  String get dayEmpty;
+
+  /// No description provided for @dayAddRelapse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une rechute'**
+  String get dayAddRelapse;
+
+  /// No description provided for @dayNoXp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Corriger un jour passé met à jour tes stats. Ça ne donne pas d’XP.'**
+  String get dayNoXp;
+
+  /// No description provided for @trendMomentsQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand est-ce que je craque ?'**
+  String get trendMomentsQuestion;
+
+  /// No description provided for @trendMomentsQuestionOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quels moments sont difficiles ?'**
+  String get trendMomentsQuestionOther;
+
+  /// No description provided for @trendMomentsNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune rechute ces 12 dernières semaines.'**
+  String get trendMomentsNone;
+
+  /// No description provided for @trendMomentsFew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop peu de rechutes pour voir une tendance.'**
+  String get trendMomentsFew;
+
+  /// No description provided for @trendMomentsBoth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surtout le {day}, et {slot}.'**
+  String trendMomentsBoth(String day, String slot);
+
+  /// No description provided for @trendMomentsDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surtout le {day}.'**
+  String trendMomentsDay(String day);
+
+  /// No description provided for @trendMomentsSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'Surtout {slot}.'**
+  String trendMomentsSlot(String slot);
+
+  /// No description provided for @trendMomentsSpread.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun moment ne ressort vraiment.'**
+  String get trendMomentsSpread;
+
+  /// No description provided for @trendSlot.
+  ///
+  /// In fr, this message translates to:
+  /// **'{slot, select, 0{la nuit, avant 6 h} 1{le matin} 2{l’après-midi} other{après 18 h}}'**
+  String trendSlot(String slot);
+
+  /// No description provided for @trendHour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{hour} h'**
+  String trendHour(int hour);
+
+  /// No description provided for @trendMomentsLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechutes par jour et par heure, sur {weeks} semaines.'**
+  String trendMomentsLegend(int weeks);
+
+  /// No description provided for @trendMomentsNeeds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une tendance s’affiche à partir de {count} rechutes sur 12 semaines.'**
+  String trendMomentsNeeds(int count);
+
+  /// No description provided for @trendSportQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Est-ce que le sport m’aide ?'**
+  String get trendSportQuestion;
+
+  /// No description provided for @trendSportQuestionOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Est-ce que le sport l’aide ?'**
+  String get trendSportQuestionOther;
+
+  /// No description provided for @trendSportFewer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu craques moins les jours de sport.'**
+  String get trendSportFewer;
+
+  /// No description provided for @trendSportFewerOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins de rechutes les jours de sport.'**
+  String get trendSportFewerOther;
+
+  /// No description provided for @trendSportMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu craques plus les jours de sport.'**
+  String get trendSportMore;
+
+  /// No description provided for @trendSportMoreOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de rechutes les jours de sport.'**
+  String get trendSportMoreOther;
+
+  /// No description provided for @trendSportSame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de vraie différence pour l’instant.'**
+  String get trendSportSame;
+
+  /// No description provided for @trendSportFew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore assez de jours pour le dire.'**
+  String get trendSportFew;
+
+  /// No description provided for @trendWithSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec sport'**
+  String get trendWithSport;
+
+  /// No description provided for @trendWithoutSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans sport'**
+  String get trendWithoutSport;
+
+  /// No description provided for @trendRatio.
+  ///
+  /// In fr, this message translates to:
+  /// **'{relapses} sur {days} jours'**
+  String trendRatio(int relapses, int days);
+
+  /// No description provided for @trendSportChance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours de rechute sur les {days} derniers jours. Avec si peu de jours, ça peut être le hasard.'**
+  String trendSportChance(int days);
+
+  /// No description provided for @trendSportLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jours de rechute sur les {days} derniers jours.'**
+  String trendSportLegend(int days);
+
+  /// No description provided for @trendEvolutionQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Est-ce que ça va mieux ?'**
+  String get trendEvolutionQuestion;
+
+  /// No description provided for @trendEvolutionQuestionOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Et par rapport au mois dernier ?'**
+  String get trendEvolutionQuestionOther;
+
+  /// No description provided for @trendEvolutionEarly.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune rechute ces 30 derniers jours.} =1{1 rechute ces 30 derniers jours.} other{{count} rechutes ces 30 derniers jours.}}'**
+  String trendEvolutionEarly(int count);
+
+  /// No description provided for @trendEvolutionFewer.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 rechute de moins que le mois d’avant.} other{{count} rechutes de moins que le mois d’avant.}}'**
+  String trendEvolutionFewer(int count);
+
+  /// No description provided for @trendEvolutionMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 rechute de plus que le mois d’avant.} other{{count} rechutes de plus que le mois d’avant.}}'**
+  String trendEvolutionMore(int count);
+
+  /// No description provided for @trendEvolutionSame.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autant de rechutes que le mois d’avant.'**
+  String get trendEvolutionSame;
+
+  /// No description provided for @trendEvolutionNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune rechute depuis deux mois.'**
+  String get trendEvolutionNone;
+
+  /// No description provided for @trendEvolutionLegend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechutes par semaine.'**
+  String get trendEvolutionLegend;
+
+  /// No description provided for @leaderboardWeekPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jusqu’à dimanche soir'**
+  String get leaderboardWeekPeriod;
+
+  /// No description provided for @leaderboardAllTimePeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Joueur'**
+  String get leaderboardAllTimePeriod;
+
+  /// No description provided for @leaderboardSportColumn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sport'**
+  String get leaderboardSportColumn;
+
+  /// No description provided for @leaderboardLevelColumn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau'**
+  String get leaderboardLevelColumn;
+
+  /// No description provided for @leaderboardXpColumn.
+  ///
+  /// In fr, this message translates to:
+  /// **'XP'**
+  String get leaderboardXpColumn;
+
+  /// No description provided for @rankSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{rank}, {name}'**
+  String rankSemantics(int rank, String name);
+
+  /// No description provided for @feedSportDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'a fait son sport'**
+  String get feedSportDone;
+
+  /// No description provided for @reactionBravo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bravo'**
+  String get reactionBravo;
+
+  /// No description provided for @reactionSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soutien'**
+  String get reactionSupport;
+
+  /// No description provided for @playerRecord.
+  ///
+  /// In fr, this message translates to:
+  /// **'Record'**
+  String get playerRecord;
+
+  /// No description provided for @playerXpTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'XP au total'**
+  String get playerXpTotal;
+
+  /// No description provided for @playerHistoryNotShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'{username} n’a pas encore choisi de montrer son historique.'**
+  String playerHistoryNotShared(String username);
+
+  /// No description provided for @playerShared.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vois ce que {username} partage avec le groupe. Ses notes et ses addictions privées restent cachées.'**
+  String playerShared(String username);
+
+  /// No description provided for @playerSharedMine.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est ce que le groupe voit de toi. Tes notes, tes addictions privées et tes rechutes non partagées restent cachées.'**
+  String get playerSharedMine;
+
+  /// No description provided for @profileNone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune'**
+  String get profileNone;
+
+  /// No description provided for @profileLevel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau {level}, encore {left} XP avant le {next}'**
+  String profileLevel(int level, int left, int next);
+
+  /// No description provided for @profileTrackingSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton suivi'**
+  String get profileTrackingSection;
+
+  /// No description provided for @profileSettingsSection.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get profileSettingsSection;
+
+  /// No description provided for @profileAddictions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Addictions'**
+  String get profileAddictions;
+
+  /// No description provided for @profileHabits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Habitudes'**
+  String get profileHabits;
+
+  /// No description provided for @profileReasons.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes raisons'**
+  String get profileReasons;
+
+  /// No description provided for @profileArchived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivées'**
+  String get profileArchived;
+
+  /// No description provided for @profileArchivedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis le {date}'**
+  String profileArchivedOn(String date);
+
+  /// No description provided for @badgesCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{unlocked} sur {total}'**
+  String badgesCount(int unlocked, int total);
+
+  /// No description provided for @badgesUnlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Obtenus'**
+  String get badgesUnlocked;
+
+  /// No description provided for @badgesLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'À obtenir'**
+  String get badgesLeft;
+
+  /// No description provided for @levelReached.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu passes au niveau {level}'**
+  String levelReached(int level);
+
+  /// No description provided for @reasonsEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note pourquoi tu arrêtes.'**
+  String get reasonsEmpty;
+
+  /// No description provided for @reasonsAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une raison'**
+  String get reasonsAdd;
+
+  /// No description provided for @reasonsEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier la raison'**
+  String get reasonsEdit;
+
+  /// No description provided for @reasonsExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avoir du souffle au foot'**
+  String get reasonsExample;
+
+  /// No description provided for @reasonsHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elles s’affichent quand tu notes une envie. Toi seul les vois.'**
+  String get reasonsHint;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceMode.
+  ///
+  /// In fr, this message translates to:
+  /// **'{mode, select, light{Clair} dark{Sombre} other{Automatique}}'**
+  String appearanceMode(String mode);
+
+  /// No description provided for @appearanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Automatique suit le réglage de ton téléphone.'**
+  String get appearanceHint;
+
+  /// No description provided for @donateTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soutenir l’app'**
+  String get donateTitle;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get accountTitle;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Email'**
+  String get accountEmail;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get accountSignOut;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer mon compte'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Efface ton profil et toutes tes données.'**
+  String get accountDeleteHint;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ton compte ?'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton profil, ton XP, tes badges, tes addictions, tes rechutes et tes habitudes seront effacés. Impossible de revenir en arrière.'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleteConfirmLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tape {word} pour confirmer'**
+  String accountDeleteConfirmLabel(String word);
+
+  /// No description provided for @accountDeleteConfirmButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get accountDeleteConfirmButton;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compte a été supprimé. Prends soin de toi.'**
+  String get accountDeleted;
+
+  /// No description provided for @accountVersion.
+  ///
+  /// In fr, this message translates to:
+  /// **'{app}, build {build}'**
+  String accountVersion(String app, int build);
+
+  /// No description provided for @addictionNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette addiction n’existe plus.'**
+  String get addictionNotFound;
+
+  /// No description provided for @addictionSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économisé'**
+  String get addictionSaved;
+
+  /// No description provided for @addictionAvoided.
+  ///
+  /// In fr, this message translates to:
+  /// **'Évité'**
+  String get addictionAvoided;
+
+  /// No description provided for @addictionNextMilestone.
+  ///
+  /// In fr, this message translates to:
+  /// **'{days, plural, =1{Prochain palier : 1 jour} other{Prochain palier : {days} jours}}'**
+  String addictionNextMilestone(int days);
+
+  /// No description provided for @addictionMilestoneXp.
+  ///
+  /// In fr, this message translates to:
+  /// **'{xp} XP de bonus'**
+  String addictionMilestoneXp(int xp);
+
+  /// No description provided for @addictionSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêt depuis le'**
+  String get addictionSince;
+
+  /// No description provided for @addictionVisibility.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visibilité'**
+  String get addictionVisibility;
+
+  /// No description provided for @addictionPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Privée'**
+  String get addictionPrivate;
+
+  /// No description provided for @addictionPublic.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible par le groupe'**
+  String get addictionPublic;
+
+  /// No description provided for @archiveAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver cette addiction'**
+  String get archiveAction;
+
+  /// No description provided for @archiveTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver « {label} » ?'**
+  String archiveTitle(String label);
+
+  /// No description provided for @archiveBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le suivi s’arrête. Ton XP, ton niveau et ton historique restent.'**
+  String get archiveBody;
+
+  /// No description provided for @archiveConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archiver'**
+  String get archiveConfirm;
+
+  /// No description provided for @noticeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrer ton suivi au groupe ?'**
+  String get noticeTitle;
+
+  /// No description provided for @noticeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque joueur a maintenant une page avec son calendrier et ses tendances. Rien n’est visible tant que tu n’as pas choisi.'**
+  String get noticeBody;
+
+  /// No description provided for @noticeVisibleTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que les autres verront'**
+  String get noticeVisibleTitle;
+
+  /// No description provided for @noticeVisibleSport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes jours de sport'**
+  String get noticeVisibleSport;
+
+  /// No description provided for @noticeVisibleRelapses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rechutes que tu as partagées'**
+  String get noticeVisibleRelapses;
+
+  /// No description provided for @noticeVisibleRelapsesHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Y compris les anciennes.'**
+  String get noticeVisibleRelapsesHint;
+
+  /// No description provided for @noticeHiddenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui reste caché'**
+  String get noticeHiddenTitle;
+
+  /// No description provided for @noticeHiddenNotes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes notes et tes envies'**
+  String get noticeHiddenNotes;
+
+  /// No description provided for @noticeHiddenAddictions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes addictions privées'**
+  String get noticeHiddenAddictions;
+
+  /// No description provided for @noticeHiddenRelapses.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes rechutes non partagées'**
+  String get noticeHiddenRelapses;
+
+  /// No description provided for @noticeLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu peux changer d’avis à tout moment dans ton profil.'**
+  String get noticeLater;
+
+  /// No description provided for @noticeKeepVisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrer mon suivi'**
+  String get noticeKeepVisible;
+
+  /// No description provided for @noticeGoPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer en profil privé'**
+  String get noticeGoPrivate;
+
+  /// No description provided for @onboardingProfileSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est le nom que le groupe verra.'**
+  String get onboardingProfileSubtitle;
+
+  /// No description provided for @onboardingHabitsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelles habitudes tu veux suivre ?'**
+  String get onboardingHabitsTitle;
+
+  /// No description provided for @onboardingHabitsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu les notes chaque jour. Tu peux aussi n’en choisir aucune.'**
+  String get onboardingHabitsSubtitle;
+
+  /// No description provided for @onboardingCustomHabitHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre l’air 15 min'**
+  String get onboardingCustomHabitHint;
+
+  /// No description provided for @trackingSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{summary}.'**
+  String trackingSummary(String summary);
 }
 
 class _AppLocalizationsDelegate

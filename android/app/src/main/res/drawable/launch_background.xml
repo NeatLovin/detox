@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dark splash with the Detox logo (Android 11 and older). -->
+<!-- Splash with the Detox logo (Android 11 and older). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/detox_background" />
     <item>

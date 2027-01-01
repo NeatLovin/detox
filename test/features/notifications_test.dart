@@ -6,7 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('a tapped notification only opens known in-app routes', () {
     expect(routeForNotification({'route': '/community'}), '/community');
-    expect(routeForNotification({'route': '/quests'}), '/quests');
+    // Tab of the builds before the redesign.
+    expect(routeForNotification({'route': '/quests'}), '/home');
     expect(routeForNotification({'route': 'https://evil.example'}), '/home');
     expect(routeForNotification({'route': 42}), '/home');
     expect(routeForNotification({}), '/home');

@@ -43,16 +43,6 @@ class AddictionRepository {
   Future<void> archive(String id) =>
       _client.rpc<void>('archive_addiction', params: {'p_id': id});
 
-  /// The SQL trigger resets the streak, costs 25 HP and posts to the feed if shared.
-  Future<void> declareRelapse(RelapseInput input) =>
-      _client.from('relapses').insert({
-        'addiction_id': input.addictionId,
-        'occurred_at': input.occurredAt.toUtc().toIso8601String(),
-        if (input.note != null && input.note!.trim().isNotEmpty)
-          'note': input.note!.trim(),
-        'shared': input.shared,
-      });
-
   Map<String, dynamic> _insertPayload(AddictionDraft draft) => {
     'type': draft.type.dbValue,
     'label': draft.label.trim(),

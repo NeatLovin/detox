@@ -1,19 +1,18 @@
 /// Must match the CHECK constraint on `cravings.trigger`.
 enum CravingTrigger {
-  stress('stress', '😤'),
-  boredom('boredom', '🥱'),
-  party('party', '🎉'),
-  afterMeal('after_meal', '🍽️'),
-  morning('morning', '🌅'),
-  screen('screen', '📱'),
-  social('social', '👥'),
-  tired('tired', '😴'),
-  other('other', '❔');
+  stress('stress'),
+  boredom('boredom'),
+  party('party'),
+  afterMeal('after_meal'),
+  morning('morning'),
+  screen('screen'),
+  social('social'),
+  tired('tired'),
+  other('other');
 
-  const CravingTrigger(this.dbValue, this.emoji);
+  const CravingTrigger(this.dbValue);
 
   final String dbValue;
-  final String emoji;
 
   static CravingTrigger fromDb(String? value) => CravingTrigger.values
       .firstWhere((t) => t.dbValue == value, orElse: () => CravingTrigger.other);
@@ -69,41 +68,4 @@ class CravingInput {
   final CravingTrigger trigger;
   final bool resisted;
   final String? note;
-}
-
-/// Simple stats over recent cravings, shown above the journal.
-class CravingStats {
-  const CravingStats({
-    required this.total,
-    required this.resisted,
-    this.topTrigger,
-  });
-
-  factory CravingStats.of(Iterable<Craving> cravings) {
-    final list = cravings.toList();
-    final counts = <CravingTrigger, int>{};
-    for (final c in list) {
-      counts[c.trigger] = (counts[c.trigger] ?? 0) + 1;
-    }
-    CravingTrigger? top;
-    var best = 0;
-    for (final entry in counts.entries) {
-      if (entry.key != CravingTrigger.other && entry.value > best) {
-        top = entry.key;
-        best = entry.value;
-      }
-    }
-    return CravingStats(
-      total: list.length,
-      resisted: list.where((c) => c.resisted).length,
-      topTrigger: top,
-    );
-  }
-
-  final int total;
-  final int resisted;
-  final CravingTrigger? topTrigger;
-
-  /// Percentage of cravings resisted (0 when there are none).
-  int get resistedPercent => total == 0 ? 0 : (resisted * 100 / total).round();
 }

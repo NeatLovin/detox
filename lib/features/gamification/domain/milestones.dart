@@ -29,10 +29,4 @@ abstract final class Milestones {
     Milestone(180, 1000),
     Milestone(365, 2000),
   ];
-
-  /// HP gained for each full clean day.
-  static const hpPerCleanDay = 5;
-
-  /// HP lost on a relapse. XP is never lost.
-  static const hpPerRelapse = 25;
 }

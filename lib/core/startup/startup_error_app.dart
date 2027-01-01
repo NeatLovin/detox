@@ -15,7 +15,8 @@ class StartupErrorApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(brightness: Brightness.dark, useMaterial3: true),
+      theme: ThemeData(useMaterial3: true),
+      darkTheme: ThemeData(brightness: Brightness.dark, useMaterial3: true),
       home: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
@@ -24,15 +25,13 @@ class StartupErrorApp extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 48),
-                const Text('🔧', style: TextStyle(fontSize: 48)),
-                const SizedBox(height: 16),
                 Text(title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 12),
                 SelectableText(details, style: const TextStyle(fontSize: 15)),
                 const SizedBox(height: 24),
                 const Text(
                   'Fais une capture de cet écran et envoie-la pour corriger le problème.',
-                  style: TextStyle(fontSize: 13, color: Colors.white70),
+                  style: TextStyle(fontSize: 14),
                 ),
               ],
             ),

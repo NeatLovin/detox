@@ -11,6 +11,10 @@ class ProfileRepository {
 
   final SupabaseClient _client;
 
+  /// The column is required and still drawn by builds older than the
+  /// redesign; this one shows the first letter of the name instead.
+  static const _defaultAvatar = '\u{1F60E}';
+
   Future<Profile?> fetchProfile(String userId) async {
     final row = await _client
         .from('profiles')
@@ -31,7 +35,6 @@ class ProfileRepository {
   Future<Profile> createProfile({
     required String userId,
     required String username,
-    required String avatarEmoji,
     bool isPrivate = false,
   }) async {
     final row = await _client
@@ -39,8 +42,10 @@ class ProfileRepository {
         .insert({
           'id': userId,
           'username': username.trim(),
-          'avatar_emoji': avatarEmoji,
+          'avatar_emoji': _defaultAvatar,
           'is_private': isPrivate,
+          // The onboarding says what others can see.
+          'history_visible': true,
         })
         .select()
         .single();
@@ -50,11 +55,10 @@ class ProfileRepository {
   Future<Profile> updateProfile({
     required String userId,
     required String username,
-    required String avatarEmoji,
   }) async {
     final row = await _client
         .from('profiles')
-        .update({'username': username.trim(), 'avatar_emoji': avatarEmoji})
+        .update({'username': username.trim()})
         .eq('id', userId)
         .select()
         .single();
@@ -65,14 +69,14 @@ class ProfileRepository {
   Future<Profile> updateSettings({
     required String userId,
     bool? isPrivate,
-    bool? notifySos,
+    bool? historyVisible,
     bool? notifyReminders,
   }) async {
     final row = await _client
         .from('profiles')
         .update({
           if (isPrivate != null) 'is_private': isPrivate,
-          if (notifySos != null) 'notify_sos': notifySos,
+          if (historyVisible != null) 'history_visible': historyVisible,
           if (notifyReminders != null) 'notify_reminders': notifyReminders,
         })
         .eq('id', userId)

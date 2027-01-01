@@ -5,7 +5,7 @@ import '../../../core/supabase/supabase_providers.dart';
 
 part 'motivation_repository.g.dart';
 
-/// "My reasons to quit", shown on the SOS screen. Owner only (RLS), max 5.
+/// "My reasons to quit", shown when a craving is noted. Owner only (RLS), max 5.
 class Motivation {
   const Motivation({required this.id, required this.text});
 

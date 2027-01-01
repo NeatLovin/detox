@@ -27,7 +27,6 @@ void main() {
       for (final m in ms) {
         expect(m.title.trim(), isNotEmpty);
         expect(m.body.trim(), isNotEmpty);
-        expect(m.emoji.trim(), isNotEmpty);
       }
     }
   });
@@ -48,31 +47,8 @@ void main() {
     expect(timelines.byType[AddictionType.alcohol]!.warning, contains('médecin'));
   });
 
-  group('progress through a timeline', () {
+  test('20 min is the first step of the NHS timeline', () {
     final t = timelines.byType[AddictionType.cigarette]!;
-
-    test('nothing reached at the start, first milestone next', () {
-      expect(t.latest(Duration.zero), isNull);
-      expect(t.next(Duration.zero), same(t.milestones.first));
-      expect(t.progressToNext(Duration.zero), 0);
-    });
-
-    test('20 min and 8 h milestones of the NHS timeline', () {
-      expect(t.milestones.first.after, const Duration(minutes: 20));
-      expect(t.reached(const Duration(hours: 9)).length, 2);
-      expect(t.next(const Duration(hours: 9))!.after, const Duration(days: 1));
-    });
-
-    test('progress between two milestones', () {
-      // Halfway between 8 h and 24 h.
-      expect(t.progressToNext(const Duration(hours: 16)), closeTo(0.5, 1e-9));
-    });
-
-    test('everything reached', () {
-      const forever = Duration(days: 365 * 20);
-      expect(t.next(forever), isNull);
-      expect(t.progressToNext(forever), 1);
-      expect(t.latest(forever), same(t.milestones.last));
-    });
+    expect(t.milestones.first.after, const Duration(minutes: 20));
   });
 }

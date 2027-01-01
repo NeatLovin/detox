@@ -40,7 +40,7 @@ final class PledgedTodayProvider
   }
 }
 
-String _$pledgedTodayHash() => r'959a3af28858da66b98acbae815f0563bfc742a3';
+String _$pledgedTodayHash() => r'bcb1dfdfcc96374c61dbf1e33ceb0191d46e7795';
 
 @ProviderFor(myBadges)
 final myBadgesProvider = MyBadgesProvider._();

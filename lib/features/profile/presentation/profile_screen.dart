@@ -6,232 +6,204 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/session/session_providers.dart';
-import '../../../shared/widgets/empty_state.dart';
-import '../../addictions/data/addiction_repository.dart';
-import '../../addictions/domain/addiction.dart';
-import '../../addictions/domain/addiction_catalog.dart';
-import '../../addictions/domain/addiction_limits.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/theme_mode_controller.dart';
+import '../../../shared/widgets/marks.dart';
+import '../../../shared/widgets/rows.dart';
 import '../../addictions/presentation/addiction_providers.dart';
-import '../../gamification/presentation/badges_grid.dart';
-import 'motivations_section.dart';
+import '../../gamification/domain/badges.dart';
+import '../../gamification/domain/leveling.dart';
+import '../../gamification/presentation/engagement_providers.dart';
+import '../../health/data/health_repository.dart';
+import '../../health/presentation/health_providers.dart';
+import '../../notifications/domain/notification_prefs.dart';
+import '../../quests/presentation/habit_text.dart';
+import '../../quests/presentation/quest_providers.dart';
+import '../../settings/data/settings_repository.dart';
+import '../../settings/presentation/appearance_sheet.dart';
+import '../../settings/presentation/donation_sheet.dart';
+import '../data/motivation_repository.dart';
+import '../data/profile_repository.dart';
 
-class ProfileScreen extends ConsumerWidget {
+enum _Setting { isPrivate, notifyReminders }
+
+/// Who the player is, what they follow, and the settings of the app.
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _archive(
-    BuildContext context,
-    WidgetRef ref,
-    Addiction addiction,
-  ) async {
+  @override
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
+  /// Values switched by the player but not confirmed by the server yet.
+  final _pending = <_Setting, bool>{};
+
+  Future<void> _toggle(_Setting setting, bool value) async {
     final l10n = context.l10n;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.profileArchiveConfirmTitle(addiction.label)),
-        content: Text(l10n.profileArchiveConfirmBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(l10n.profileArchive),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final profile = ref.read(currentProfileProvider).value;
+    if (profile == null) return;
+    setState(() => _pending[setting] = value);
     try {
-      await ref.read(addictionRepositoryProvider).archive(addiction.id);
-      ref.invalidate(myAddictionsProvider);
+      await ref
+          .read(profileRepositoryProvider)
+          .updateSettings(
+            userId: profile.id,
+            isPrivate: setting == _Setting.isPrivate ? value : null,
+            // The line under the switch says what a public profile shows.
+            historyVisible: setting == _Setting.isPrivate && !value ? true : null,
+            notifyReminders: setting == _Setting.notifyReminders ? value : null,
+          );
+      if (!mounted) return;
+      ref.invalidate(currentProfileProvider);
+      await ref.read(currentProfileProvider.future);
     } catch (error) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(errorMessage(l10n, error))));
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, error))));
+    } finally {
+      if (mounted) setState(() => _pending.remove(setting));
+    }
+  }
+
+  Future<void> _connectHealth(HealthState state) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final repo = ref.read(healthRepositoryProvider);
+    try {
+      if (state.availability == HealthAvailability.notInstalled) {
+        await repo.install();
+      } else if (!await repo.requestAccess()) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.healthDenied)));
+      }
+      if (!mounted) return;
+      ref.invalidate(healthStateProvider);
+      ref.invalidate(healthSyncProvider);
+    } catch (error) {
+      messenger.showSnackBar(SnackBar(content: Text(errorMessage(l10n, error))));
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final c = context.colors;
+    final text = Theme.of(context).textTheme;
     final profile = ref.watch(currentProfileProvider).value;
     final stats = ref.watch(playerStatsProvider).value;
-    final addictions = ref.watch(myAddictionsProvider);
-    final canAdd =
-        addictions.hasValue &&
-        AddictionLimits.canAddAny(
-          AddictionLimits.activeTypes(addictions.requireValue),
-        );
+    final level = stats == null ? null : LevelProgress.fromXp(stats.xp);
+    final addictions = ref.watch(activeAddictionsProvider).value;
+    final habits = ref.watch(activeQuestsProvider).value;
+    final reasons = ref.watch(myMotivationsProvider).value;
+    final badges = ref.watch(myBadgesProvider).value;
+    final health = ref.watch(healthStateProvider).value;
+    final hasDonation = ref.watch(twintPhoneProvider).value != null;
+    final isPrivate = _pending[_Setting.isPrivate] ?? profile?.isPrivate ?? false;
+
+    ValueChanged<bool>? onChanged(_Setting setting) =>
+        profile == null || _pending.containsKey(setting) ? null : (v) => _toggle(setting, v);
+    String names(Iterable<String>? list) =>
+        list == null || list.isEmpty ? l10n.profileNone : list.join(', ');
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.navProfile),
         actions: [
-          IconButton(
-            tooltip: l10n.settingsTitle,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push(Routes.settings),
+          TextButton(
+            onPressed: () => context.push(Routes.editProfile),
+            child: Text(l10n.commonEdit),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 4, AppTheme.gutter, 32),
         children: [
-          Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(16),
-              leading: Text(
-                profile?.avatarEmoji ?? '😎',
-                style: const TextStyle(fontSize: 40),
-              ),
-              title: Text(
-                profile?.username ?? '',
-                style: theme.textTheme.titleLarge,
-              ),
-              subtitle: stats == null
-                  ? null
-                  : Text(l10n.profileStats(stats.level, stats.xp)),
-              trailing: IconButton(
-                tooltip: l10n.profileEdit,
-                icon: const Icon(Icons.edit_outlined),
-                onPressed: () => context.push(Routes.editProfile),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          const BadgesGrid(),
-          const SizedBox(height: 12),
-          const MotivationsSection(),
-          const SizedBox(height: 12),
-          Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.insights),
-                  title: Text(l10n.statsTitle),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.stats),
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  leading: const Icon(Icons.edit_note),
-                  title: Text(l10n.cravingJournalTitle),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push(Routes.cravings),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
           Row(
             children: [
+              InitialAvatar(name: profile?.username ?? '', isMe: true, size: 64),
+              const SizedBox(width: 16),
               Expanded(
-                child: Text(
-                  l10n.profileAddictionsTitle,
-                  style: theme.textTheme.titleLarge,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(profile?.username ?? '', style: text.headlineMedium),
+                    ),
+                    if (level != null)
+                      Text(
+                        l10n.profileLevel(level.level, level.xpLeft, level.level + 1),
+                        style: text.bodyMedium?.copyWith(color: c.muted),
+                      ),
+                  ],
                 ),
-              ),
-              IconButton.filledTonal(
-                tooltip: canAdd
-                    ? l10n.homeAddAddiction
-                    : l10n.errorTooManyAddictions,
-                icon: const Icon(Icons.add),
-                onPressed: canAdd
-                    ? () => context.push(Routes.newAddiction)
-                    : null,
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          addictions.when(
-            data: (all) {
-              final active = all.where((a) => !a.isArchived).toList();
-              final archived = all.where((a) => a.isArchived).toList();
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (!canAdd)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Text(
-                        l10n.errorTooManyAddictions,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                  if (active.isEmpty)
-                    EmptyState(emoji: '🌱', message: l10n.homeNoAddictions),
-                  for (final addiction in active)
-                    _AddictionTile(
-                      addiction: addiction,
-                      onTap: () =>
-                          context.push(Routes.editAddiction(addiction.id)),
-                      onArchive: () => _archive(context, ref, addiction),
-                    ),
-                  if (archived.isNotEmpty)
-                    ExpansionTile(
-                      tilePadding: EdgeInsets.zero,
-                      title: Text(
-                        '${l10n.profileArchivedTitle} (${archived.length})',
-                      ),
-                      children: [
-                        for (final addiction in archived)
-                          _AddictionTile(addiction: addiction),
-                      ],
-                    ),
-                ],
-              );
-            },
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (error, _) => ErrorState(
-              error: error,
-              onRetry: () => ref.invalidate(myAddictionsProvider),
+          const SizedBox(height: 18),
+          ExcludeSemantics(
+            child: LinearProgressIndicator(
+              value: level?.ratio ?? 0,
+              minHeight: 6,
+              borderRadius: BorderRadius.circular(3),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AddictionTile extends StatelessWidget {
-  const _AddictionTile({required this.addiction, this.onTap, this.onArchive});
-
-  final Addiction addiction;
-  final VoidCallback? onTap;
-  final VoidCallback? onArchive;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      onTap: onTap,
-      enabled: !addiction.isArchived,
-      leading: Text(
-        AddictionCatalog.of(addiction.type).emoji,
-        style: const TextStyle(fontSize: 28),
-      ),
-      title: Row(
-        children: [
-          Flexible(
-            child: Text(addiction.label, overflow: TextOverflow.ellipsis),
+          GroupLabel(l10n.profileTrackingSection),
+          LinkRow(
+            label: l10n.profileAddictions,
+            value: names(addictions?.map((a) => a.label)),
+            onTap: () => context.push(Routes.addictions),
           ),
-          if (addiction.isPrivate) ...[
-            const SizedBox(width: 6),
-            const Icon(Icons.lock, size: 14),
-          ],
+          LinkRow(
+            label: l10n.profileHabits,
+            value: names(habits?.map((h) => habitName(l10n, h))),
+            onTap: () => context.push(Routes.habits),
+          ),
+          LinkRow(
+            label: l10n.profileReasons,
+            value: reasons == null || reasons.isEmpty ? l10n.profileNone : '${reasons.length}',
+            onTap: () => context.push(Routes.reasons),
+          ),
+          LinkRow(
+            label: l10n.badgesTitle,
+            value: badges == null
+                ? null
+                : l10n.badgesCount(badges.length, BadgeKey.shown(badges).length),
+            onTap: () => context.push(Routes.badges),
+          ),
+          GroupLabel(l10n.profileSettingsSection),
+          SwitchRow(
+            label: l10n.profilePrivateToggle,
+            detail: isPrivate ? l10n.profilePrivateOn : l10n.profilePrivateOff,
+            value: isPrivate,
+            onChanged: onChanged(_Setting.isPrivate),
+          ),
+          SwitchRow(
+            label: l10n.notifyRemindersToggle,
+            detail: l10n.notifyRemindersHint(ReminderHours.pledge, ReminderHours.quests),
+            value: _pending[_Setting.notifyReminders] ?? profile?.notifyReminders ?? true,
+            onChanged: onChanged(_Setting.notifyReminders),
+          ),
+          if (health != null && health.availability != HealthAvailability.unsupported)
+            LinkRow(
+              label: l10n.healthTitle,
+              detail: l10n.healthBody,
+              value: health.hasAccess
+                  ? l10n.healthConnected
+                  : health.availability == HealthAvailability.available
+                  ? l10n.healthConnect
+                  : l10n.healthInstall,
+              onTap: health.hasAccess ? null : () => _connectHealth(health),
+            ),
+          LinkRow(
+            label: l10n.appearanceTitle,
+            value: l10n.appearanceMode(ref.watch(themeModeControllerProvider).name),
+            onTap: () => showAppearanceSheet(context),
+          ),
+          if (hasDonation)
+            LinkRow(label: l10n.donateTitle, onTap: () => showDonationSheet(context)),
+          LinkRow(label: l10n.accountTitle, onTap: () => context.push(Routes.account)),
         ],
       ),
-      subtitle: Text(addiction.unitLabel),
-      trailing: onArchive == null
-          ? null
-          : IconButton(
-              tooltip: l10n.profileArchive,
-              icon: const Icon(Icons.archive_outlined),
-              onPressed: onArchive,
-            ),
     );
   }
 }

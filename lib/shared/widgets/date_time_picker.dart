@@ -8,25 +8,24 @@ Future<DateTime?> pickPastDateTime(
   required DateTime first,
   required DateTime last,
 }) async {
+  final start = initial.isAfter(last)
+      ? last
+      : initial.isBefore(first)
+      ? first
+      : initial;
   final date = await showDatePicker(
     context: context,
-    initialDate: initial.isAfter(last) ? last : initial,
+    initialDate: start,
     firstDate: first,
     lastDate: last,
   );
   if (date == null || !context.mounted) return null;
   final time = await showTimePicker(
     context: context,
-    initialTime: TimeOfDay.fromDateTime(initial),
+    initialTime: TimeOfDay.fromDateTime(start),
   );
   if (time == null) return null;
-  final picked = DateTime(
-    date.year,
-    date.month,
-    date.day,
-    time.hour,
-    time.minute,
-  );
+  final picked = DateTime(date.year, date.month, date.day, time.hour, time.minute);
   if (picked.isAfter(last)) return last;
   if (picked.isBefore(first)) return first;
   return picked;

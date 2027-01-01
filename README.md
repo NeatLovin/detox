@@ -1,64 +1,57 @@
-# detox
-Gamified Flutter app to quit addictions and build healthy habits — with a public leaderboard.
+# Detox
 
-> **Detox** — arrête avec tes potes. Level up chaque jour.
+> Arrête avec tes potes, et vois ce qui t'aide vraiment.
 
-Une app mobile pour décrocher du porno, du snus, de la clope, de la beuh, du sucre, de l'alcool… et tenir un bon rythme de vie. Chaque jour clean, chaque envie résistée, chaque quête bouclée rapporte de l'XP. Tout le monde voit le classement général et les profils publics des autres. Une rechute coûte des HP, **jamais** d'XP ni de niveau : on repart.
+Une app mobile pour décrocher du snus, de la clope, de la vape, de la beuh, de l'alcool, du porno, du sucre… et garder de bonnes habitudes. Elle compte le temps tenu, montre dans un calendrier les jours de sport et les rechutes, et en tire les tendances : quand ça craque, si le sport aide, si ça va mieux. Une rechute remet le compteur à zéro, **jamais** l'XP ni l'historique.
 
 ## Captures
 
 <table>
   <tr>
-    <th>Accueil</th><th>Quêtes du jour</th><th>SOS</th>
+    <th>Aujourd'hui</th><th>Suivi</th><th>Tendances</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/home.png" width="260" alt="Accueil : carte joueur, engagement, timer par addiction"></td>
-    <td><img src="docs/screenshots/quests.png" width="260" alt="Quêtes du jour avec séries et Health Connect"></td>
-    <td><img src="docs/screenshots/sos.png" width="260" alt="SOS : respiration guidée, soutiens reçus, raisons"></td>
+    <td><img src="docs/screenshots/today.png" width="260" alt="Temps tenu, engagement du jour et 7 derniers jours"></td>
+    <td><img src="docs/screenshots/tracking.png" width="260" alt="Calendrier du mois : sport et rechutes"></td>
+    <td><img src="docs/screenshots/trends.png" width="260" alt="Moments difficiles, effet du sport et évolution"></td>
   </tr>
   <tr>
-    <th>Classement de la semaine</th><th>Feed et réactions</th><th>Profil d'un joueur</th>
+    <th>Groupe</th><th>Page d'un joueur</th><th>Thème sombre</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/community.png" width="260" alt="Classement de la semaine avec podium et compte à rebours"></td>
-    <td><img src="docs/screenshots/feed.png" width="260" alt="Feed global avec réactions"></td>
-    <td><img src="docs/screenshots/player.png" width="260" alt="Profil public : rang, niveau, badges, défis"></td>
+    <td><img src="docs/screenshots/group.png" width="260" alt="Classement de la semaine et activité du groupe"></td>
+    <td><img src="docs/screenshots/player.png" width="260" alt="Compteur, calendrier et tendances d’un autre joueur"></td>
+    <td><img src="docs/screenshots/today-dark.png" width="260" alt="L’écran Aujourd’hui en sombre"></td>
   </tr>
   <tr>
-    <th>Ce qui change dans ton corps</th><th></th><th></th>
+    <th>Noter une rechute</th><th>Corriger un jour</th><th>Une addiction</th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/timeline.png" width="260" alt="Timeline santé du snus"></td>
-    <td></td><td></td>
+    <td><img src="docs/screenshots/relapse.png" width="260" alt="Addiction, moment, note et partage"></td>
+    <td><img src="docs/screenshots/day.png" width="260" alt="Sport, rechutes et envies d’un jour passé"></td>
+    <td><img src="docs/screenshots/addiction.png" width="260" alt="Record, économies, paliers et santé"></td>
   </tr>
 </table>
 
-<sub>Rendus par la CI à partir des vrais écrans avec des joueurs fictifs (workflow <code>Screenshots</code>, test <code>test/screenshots</code>).</sub>
+<sub>Rendues par la CI à partir des vrais écrans, avec des données inventées (workflow <code>Screenshots</code>, test <code>test/screenshots</code>).</sub>
 
 ## Fonctionnalités
 
-- **Connexion** par email + code à 6 chiffres
-- **Onboarding** : pseudo, avatar, addictions suivies (catalogue + perso, option « privée »), quêtes du jour, préférences et motivations
-- **Accueil** : carte joueur (niveau, XP, HP), engagement du matin, timer live par addiction, CHF économisés, record, prochain palier, bouton **SOS**, « Noter une envie »
-- **SOS** : 5 min de respiration guidée, raisons perso, ancrage 5-4-3-2-1, soutiens des autres joueurs en direct
-- **Journal des envies** : intensité, déclencheur, part des envies résistées
-- **Quêtes du jour** : eau, sport, sommeil, pas, méditation, lecture, sans écran, perso ; séries et bonus « journée bouclée » ; pas, sommeil et sport remplis via **Health Connect**
-- **Ce qui change dans ton corps** : étapes santé par addiction (sources citées), avec compte à rebours vers la prochaine
-- **Classement de la semaine** (XP gagnée depuis lundi, le gagnant est annoncé chaque lundi) et **classement général** (XP total)
-- **Feed global** temps réel avec **réactions** (👏 🔥 💪 ❤️ 😂 ; seulement 💪 ❤️ sur une rechute ou un SOS) ; profils publics : rang, niveau, XP, HP, badges, addictions non privées
-- **Profil privé** : reste dans le classement (pseudo, niveau, XP), mais profil, feed et SOS invisibles pour les autres
-- **Stats** : jours clean, meilleure série, XP et quêtes bouclées sur la période, moments à risque des envies
-- **Notifications push** : SOS des autres, soutiens reçus, rappels à 9 h (engagement) et 20 h (quêtes restantes)
-- **Paramètres** : confidentialité, notifications, suppression du compte (effacement complet côté serveur), don TWINT
-- **13 badges**, rechute en 2 taps : elle coûte des HP, jamais d'XP (le nom d'une addiction privée ne sort jamais)
-- **Mises à jour dans l'app** : chaque build de `main` est proposé directement aux joueurs
-- **Remontée des plantages** : les erreurs inattendues de l'app sont regroupées dans Supabase (30 jours) et lisibles via le workflow `Supabase db push`, mode `errors-log`
+- **Aujourd'hui** : temps tenu par addiction et record, engagement du jour, 7 derniers jours d'un coup d'œil, un seul bouton pour noter un sport, une rechute ou une envie
+- **Suivi** : calendrier du mois (sport, rechutes), filtres, et correction d'un jour passé (les séries sont recalculées, sans XP)
+- **Tendances** : jours et heures difficiles, rechutes avec et sans sport, évolution par rapport au mois d'avant. Une tendance n'est annoncée que si les données suffisent
+- **Habitudes** : sport (fait ou pas), sommeil, pas, eau, méditation, lecture, sans écran, perso. Pas, sommeil et sport se remplissent avec **Health Connect**
+- **Une addiction** : argent économisé, unités évitées, prochain palier, étapes santé avec sources citées
+- **Groupe** : classement de la semaine et depuis le début, activité en temps réel avec deux réactions, page complète de chaque joueur
+- **Confidentialité** : l'historique n'est visible qu'après accord ; notes, envies, addictions privées et rechutes non partagées restent cachées ; un profil privé ne montre que pseudo, niveau et XP
+- **Réglages** : clair, sombre ou automatique, rappels à 9 h et 20 h, don TWINT, suppression du compte
+- **Badges et niveaux**, **mises à jour dans l'app**, **remontée des plantages** (30 jours, workflow `Supabase db push`, mode `errors-log`)
 
-Toute la gamification (XP, HP, niveaux, paliers, badges, feed) est calculée **côté serveur** par des fonctions et triggers Postgres, avec des plafonds journaliers anti-farming.
+L'XP, les niveaux, les paliers, les badges et l'activité du groupe sont calculés **côté serveur** par des fonctions et triggers Postgres, avec des plafonds journaliers.
 
 ## Stack
 
-Flutter (Android + iOS) · Dart 3 · Riverpod (codegen) · go_router · freezed / json_serializable · Supabase (Auth OTP, Postgres + RLS, Realtime, pg_cron, Edge Functions, Storage) · Firebase Cloud Messaging · Health Connect · flutter_animate · Material 3 (thème sombre)
+Flutter · Dart 3 · Riverpod (codegen) · go_router · freezed / json_serializable · Supabase (Auth OTP, Postgres + RLS, Realtime, pg_cron, Edge Functions, Storage) · Firebase Cloud Messaging · Health Connect · police Hanken Grotesk (licence OFL)
 
 ## Structure
 
@@ -69,20 +62,20 @@ lib/
 ├── features/
 │   ├── auth/         domain · data · presentation
 │   ├── onboarding/
-│   ├── community/    classement, feed, profils joueurs
-│   ├── cravings/
-│   ├── quests/
-│   ├── sos/
+│   ├── today/        écran Aujourd'hui
+│   ├── tracking/     calendrier, tendances, corrections
+│   ├── community/    classement, activité, pages des joueurs
 │   ├── addictions/
-│   ├── gamification/
+│   ├── quests/       habitudes
+│   ├── cravings/     envies
+│   ├── gamification/ XP, niveaux, badges
 │   ├── health/       Health Connect
 │   ├── health_timeline/
 │   ├── notifications/
 │   ├── profile/
 │   ├── settings/
-│   ├── stats/
 │   └── updates/      mises à jour dans l'app
-└── shared/         widgets communs (XpBar, HpBar, StatTile, EmptyState…)
+└── shared/         widgets communs
 
 supabase/
 ├── migrations/     schéma, fonctions de gamification, RLS / grants / realtime / cron
@@ -108,9 +101,10 @@ tool/sql_tests/run.sh                   # tests SQL anti-triche (Postgres local,
 
 ## Roadmap
 
-- **V1 — Tenir le coup** ✅ : SOS, journal des envies, quêtes du jour, engagement du matin, badges, classement général.
-- **V2 — Hygiène de vie** ✅ : notifications push, Health Connect, stats, timeline santé, paramètres et suppression de compte.
-- **V3 — Défis et garde-fous** : défis entre joueurs, mode réduction progressive, version iPhone (HealthKit), offline-first.
+- **V1** : compteurs, envies, habitudes, engagement du jour, badges, classement.
+- **V2** : notifications, Health Connect, étapes santé, suppression du compte.
+- **V3** : refonte complète, calendrier, tendances, pages des joueurs, thème clair.
+- **Ensuite** : défis entre joueurs, réduction progressive, version iPhone (HealthKit).
 
 ## Licence
 

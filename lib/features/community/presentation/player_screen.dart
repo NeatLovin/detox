@@ -3,159 +3,195 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/error_messages.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/session/session_providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/clock.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../shared/widgets/empty_state.dart';
-import '../../../shared/widgets/stat_tile.dart';
-import '../../addictions/presentation/widgets/addiction_card.dart';
+import '../../../shared/widgets/marks.dart';
+import '../../../shared/widgets/rows.dart';
+import '../../addictions/domain/addiction.dart';
+import '../../addictions/domain/addiction_progress.dart';
+import '../../addictions/presentation/addiction_text.dart';
 import '../../gamification/domain/badges.dart';
+import '../../tracking/presentation/tracking_providers.dart';
+import '../../tracking/presentation/widgets/history_view.dart';
 import '../domain/player_profile.dart';
 import 'community_providers.dart';
 
-/// Someone's public profile: level, XP, HP, badges and non-private addictions.
+/// Everything a player shares: streaks, level, calendar and trends.
 class PlayerScreen extends ConsumerWidget {
   const PlayerScreen({super.key, required this.userId});
 
   final String userId;
 
+  Future<void> _refresh(WidgetRef ref) async {
+    ref.invalidate(playerProfileProvider(userId));
+    ref.invalidate(playerHistoryProvider(userId));
+    await ref.read(playerProfileProvider(userId).future);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final player = ref.watch(playerProfileProvider(userId));
-
     return Scaffold(
-      appBar: AppBar(title: Text(player.value?.username ?? '')),
-      body: player.when(
-        data: (p) => RefreshIndicator(
-          onRefresh: () => ref.refresh(playerProfileProvider(userId).future),
-          child: _PlayerBody(player: p),
+      appBar: AppBar(),
+      body: RefreshIndicator(
+        onRefresh: () => _refresh(ref),
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(AppTheme.gutter, 4, AppTheme.gutter, 32),
+          children: [
+            player.when(
+              skipLoadingOnReload: true,
+              data: (p) => _Player(player: p),
+              loading: () => const LoadingState(),
+              error: (error, _) => errorCode(error) == 'profile_private'
+                  ? EmptyState(message: l10n.playerPrivateBody)
+                  : ErrorState(error: error, onRetry: () => _refresh(ref)),
+            ),
+          ],
         ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => errorCode(error) == 'profile_private'
-            ? EmptyState(emoji: '🔒', message: l10n.playerPrivateBody)
-            : ErrorState(
-                error: error,
-                onRetry: () => ref.invalidate(playerProfileProvider(userId)),
-              ),
       ),
     );
   }
 }
 
-class _PlayerBody extends ConsumerWidget {
-  const _PlayerBody({required this.player});
+class _Player extends ConsumerWidget {
+  const _Player({required this.player});
 
   final PlayerProfile player;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final c = context.colors;
+    final text = Theme.of(context).textTheme;
+    final isMe = ref.watch(authStateProvider).value == player.userId;
     final now = ref.watch(nowTickerProvider).value ?? DateTime.now();
-    final unlocked = {for (final b in player.badges) b.key};
+    final history = ref.watch(playerHistoryProvider(player.userId));
+    Duration clean(Addiction a) => AddictionProgress.cleanDuration(a.streakStartedAt, now);
+    final main = player.addictions.firstOrNull;
+    const separator = Padding(padding: EdgeInsets.symmetric(vertical: 20), child: Divider());
 
-    return ListView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Text(player.avatarEmoji, style: const TextStyle(fontSize: 56)),
-                Text(player.username, style: theme.textTheme.headlineMedium),
-                Text(
-                  l10n.playerSince(formatDate(player.joinedAt)),
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: StatTile(
-                        icon: Icons.military_tech_outlined,
-                        label: l10n.playerRankLabel,
-                        value: player.rank == null ? '—' : '#${player.rank}',
-                        color: AppColors.gold,
-                      ),
-                    ),
-                    Expanded(
-                      child: StatTile(
-                        icon: Icons.keyboard_double_arrow_up,
-                        label: l10n.playerLevelLabel,
-                        value: '${player.level}',
-                        color: AppColors.xp,
-                      ),
-                    ),
-                    Expanded(
-                      child: StatTile(
-                        icon: Icons.bolt,
-                        label: 'XP',
-                        value: formatCount(player.xp),
-                        color: AppColors.xp,
-                      ),
-                    ),
-                    Expanded(
-                      child: StatTile(
-                        icon: Icons.favorite,
-                        label: 'HP',
-                        value: '${player.hp}',
-                        color: AppColors.hp,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${l10n.badgesTitle} · '
-                  '${l10n.badgesProgress(unlocked.length, BadgeKey.values.length)}',
-                  style: theme.textTheme.titleMedium,
-                ),
-                const SizedBox(height: 12),
-                if (unlocked.isEmpty)
-                  Text(l10n.playerNoBadges)
-                else
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final key in BadgeKey.values.where(unlocked.contains))
-                        Tooltip(
-                          message: l10n.badgeName(key.dbValue),
-                          child: Chip(
-                            avatar: Text(key.emoji),
-                            label: Text(l10n.badgeName(key.dbValue)),
-                          ),
-                        ),
-                    ],
+        Row(
+          children: [
+            InitialAvatar(name: player.username, isMe: isMe, size: 64),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(player.username, style: text.headlineMedium),
                   ),
-              ],
+                  Text(
+                    l10n.playerLevel(player.level),
+                    style: text.bodyMedium?.copyWith(color: c.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        if (main == null)
+          Text(l10n.playerNoAddictions, style: text.bodyMedium?.copyWith(color: c.muted))
+        else ...[
+          Text(
+            l10n.homeWithoutSince(labelInSentence(main)),
+            style: text.bodyMedium?.copyWith(color: c.muted),
+          ),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              streakText(l10n, clean(main)),
+              maxLines: 1,
+              style: text.displayMedium,
             ),
           ),
+          for (final a in player.addictions.skip(1))
+            LinkRow(
+              label: l10n.homeWithout(labelInSentence(a)),
+              value: streakText(l10n, clean(a)),
+            ),
+        ],
+        const SizedBox(height: 20),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (main != null)
+              _Figure(
+                value: recordText(
+                  l10n,
+                  AddictionProgress.bestStreak(
+                    bestStreakSeconds: main.bestStreakSeconds,
+                    current: clean(main),
+                  ),
+                ),
+                label: l10n.playerRecord,
+              ),
+            _Figure(value: formatCount(player.xp), label: l10n.playerXpTotal),
+            _Figure(
+              value: l10n.badgesCount(player.badges.length, BadgeKey.shown(player.badges).length),
+              label: l10n.badgesTitle,
+            ),
+          ],
+        ),
+        separator,
+        history.when(
+          skipLoadingOnReload: true,
+          data: (h) => HistoryView(history: h, today: ref.watch(todayProvider), isMine: false),
+          loading: () => const LoadingState(),
+          error: (error, _) => errorCode(error) == 'history_not_shared'
+              ? Text(
+                  l10n.playerHistoryNotShared(player.username),
+                  style: text.bodyMedium?.copyWith(color: c.muted),
+                )
+              : ErrorState(
+                  error: error,
+                  onRetry: () => ref.invalidate(playerHistoryProvider(player.userId)),
+                ),
         ),
         const SizedBox(height: 24),
-        Text(l10n.playerAddictionsTitle, style: theme.textTheme.titleLarge),
-        const SizedBox(height: 8),
-        if (player.addictions.isEmpty)
-          EmptyState(emoji: '🌱', message: l10n.playerNoAddictions)
-        else
-          for (final addiction in player.addictions) ...[
-            AddictionCardView(addiction: addiction, now: now),
-            const SizedBox(height: 12),
-          ],
+        Text(
+          isMe ? l10n.playerSharedMine : l10n.playerShared(player.username),
+          style: text.bodySmall,
+        ),
       ],
+    );
+  }
+}
+
+class _Figure extends StatelessWidget {
+  const _Figure({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Expanded(
+      child: MergeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              value,
+              maxLines: 1,
+              style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            Text(label, style: text.bodySmall),
+          ],
+        ),
+      ),
     );
   }
 }

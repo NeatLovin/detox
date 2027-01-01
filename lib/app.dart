@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/l10n.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_mode_controller.dart';
 
 const _localizationsDelegates = <LocalizationsDelegate<Object>>[
   AppLocalizations.delegate,
@@ -24,9 +25,9 @@ class DetoxApp extends ConsumerWidget {
       locale: const Locale('fr'),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
-      theme: AppTheme.dark(),
+      theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.dark,
+      themeMode: ref.watch(themeModeControllerProvider),
       routerConfig: ref.watch(appRouterProvider),
     );
   }

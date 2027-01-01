@@ -16,6 +16,7 @@ on:
       - '.github/workflows/supabase-db-push.yml'
       - 'docs/**'
       - 'test/screenshots/**'
+      - 'test/support/**'
       - '.github/workflows/screenshots.yml'
   workflow_dispatch:
     inputs:

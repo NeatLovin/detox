@@ -15,11 +15,13 @@ final leaderboardProvider = LeaderboardProvider._();
 final class LeaderboardProvider
     extends
         $FunctionalProvider<
-          AsyncValue<LeaderboardView>,
-          LeaderboardView,
-          FutureOr<LeaderboardView>
+          AsyncValue<List<LeaderboardEntry>>,
+          List<LeaderboardEntry>,
+          FutureOr<List<LeaderboardEntry>>
         >
-    with $FutureModifier<LeaderboardView>, $FutureProvider<LeaderboardView> {
+    with
+        $FutureModifier<List<LeaderboardEntry>>,
+        $FutureProvider<List<LeaderboardEntry>> {
   LeaderboardProvider._()
     : super(
         from: null,
@@ -36,17 +38,17 @@ final class LeaderboardProvider
 
   @$internal
   @override
-  $FutureProviderElement<LeaderboardView> $createElement(
+  $FutureProviderElement<List<LeaderboardEntry>> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<LeaderboardView> create(Ref ref) {
+  FutureOr<List<LeaderboardEntry>> create(Ref ref) {
     return leaderboard(ref);
   }
 }
 
-String _$leaderboardHash() => r'62d23d575472f361c918dd7a8104bcee3e2b7fb8';
+String _$leaderboardHash() => r'7bcefb5ccb75dd8fcc250faa5877a7aef97f2f90';
 
 /// Realtime global feed (newest first).
 
@@ -173,11 +175,13 @@ final weekLeaderboardProvider = WeekLeaderboardProvider._();
 final class WeekLeaderboardProvider
     extends
         $FunctionalProvider<
-          AsyncValue<LeaderboardView>,
-          LeaderboardView,
-          FutureOr<LeaderboardView>
+          AsyncValue<List<LeaderboardEntry>>,
+          List<LeaderboardEntry>,
+          FutureOr<List<LeaderboardEntry>>
         >
-    with $FutureModifier<LeaderboardView>, $FutureProvider<LeaderboardView> {
+    with
+        $FutureModifier<List<LeaderboardEntry>>,
+        $FutureProvider<List<LeaderboardEntry>> {
   WeekLeaderboardProvider._()
     : super(
         from: null,
@@ -194,17 +198,17 @@ final class WeekLeaderboardProvider
 
   @$internal
   @override
-  $FutureProviderElement<LeaderboardView> $createElement(
+  $FutureProviderElement<List<LeaderboardEntry>> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<LeaderboardView> create(Ref ref) {
+  FutureOr<List<LeaderboardEntry>> create(Ref ref) {
     return weekLeaderboard(ref);
   }
 }
 
-String _$weekLeaderboardHash() => r'e8e161337e471ece4e34aa66fd1509be8111af89';
+String _$weekLeaderboardHash() => r'de576b52907da71b8ef3be66645e4fcb1590a042';
 
 /// Leaderboard tab picked on the community screen (the week by default).
 

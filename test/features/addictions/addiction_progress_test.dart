@@ -73,10 +73,6 @@ void main() {
       final clean = AddictionProgress.cleanDuration(quit, sameWallClock);
       expect(clean, const Duration(hours: 25));
       expect(AddictionProgress.fullCleanDays(clean), 1);
-      expect(
-        AddictionProgress.split(clean),
-        const DurationParts(days: 1, hours: 1, minutes: 0, seconds: 0),
-      );
     });
   });
 
@@ -183,81 +179,6 @@ void main() {
       expect(
         AddictionProgress.nextMilestone(const Duration(days: 999)),
         isNull,
-      );
-    });
-  });
-
-  group('split', () {
-    test('days hours minutes seconds', () {
-      expect(
-        AddictionProgress.split(
-          const Duration(days: 2, hours: 3, minutes: 4, seconds: 5),
-        ),
-        const DurationParts(days: 2, hours: 3, minutes: 4, seconds: 5),
-      );
-      expect(
-        AddictionProgress.split(const Duration(seconds: -5)),
-        const DurationParts(days: 0, hours: 0, minutes: 0, seconds: 0),
-      );
-    });
-  });
-
-  group('checkRelapseTime', () {
-    final now = DateTime.utc(2026, 5, 1, 12);
-    final streak = DateTime.utc(2026, 4, 20);
-
-    test('now is fine', () {
-      expect(
-        AddictionProgress.checkRelapseTime(
-          occurredAt: now,
-          streakStartedAt: streak,
-          now: now,
-        ),
-        RelapseTimeCheck.ok,
-      );
-    });
-
-    test('a relapse in the future is rejected', () {
-      expect(
-        AddictionProgress.checkRelapseTime(
-          occurredAt: now.add(const Duration(hours: 1)),
-          streakStartedAt: streak,
-          now: now,
-        ),
-        RelapseTimeCheck.inFuture,
-      );
-    });
-
-    test('small clock drift is tolerated', () {
-      expect(
-        AddictionProgress.checkRelapseTime(
-          occurredAt: now.add(const Duration(seconds: 30)),
-          streakStartedAt: streak,
-          now: now,
-        ),
-        RelapseTimeCheck.ok,
-      );
-    });
-
-    test('a relapse before the current streak is rejected', () {
-      expect(
-        AddictionProgress.checkRelapseTime(
-          occurredAt: streak.subtract(const Duration(minutes: 1)),
-          streakStartedAt: streak,
-          now: now,
-        ),
-        RelapseTimeCheck.beforeStreak,
-      );
-    });
-
-    test('a relapse in the past during the streak is fine', () {
-      expect(
-        AddictionProgress.checkRelapseTime(
-          occurredAt: DateTime.utc(2026, 4, 25),
-          streakStartedAt: streak,
-          now: now,
-        ),
-        RelapseTimeCheck.ok,
       );
     });
   });

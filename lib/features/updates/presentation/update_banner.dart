@@ -31,7 +31,7 @@ class DismissedUpdate extends _$DismissedUpdate {
   void dismiss(int versionCode) => state = versionCode;
 }
 
-/// "New version available" card on the home screen. Hidden when up to date.
+/// "New version available" on the home screen. Hidden when up to date.
 class UpdateBanner extends ConsumerWidget {
   const UpdateBanner({super.key});
 
@@ -57,7 +57,8 @@ class UpdateBanner extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final c = context.colors;
+    final text = Theme.of(context).textTheme;
     final release = updateToOffer(
       currentBuild: Env.buildNumber,
       latest: ref.watch(latestReleaseProvider).value,
@@ -65,52 +66,34 @@ class UpdateBanner extends ConsumerWidget {
     );
     if (release == null) return const SizedBox.shrink();
 
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Card(
-        color: AppColors.money.withValues(alpha: 0.12),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(16, 14, 8, 6),
+      decoration: BoxDecoration(color: c.day, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.updateTitle, style: text.titleMedium),
+          if (release.notes case final notes? when notes.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(right: 8, top: 2),
+              child: Text(notes, style: text.bodySmall),
+            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Row(
-                children: [
-                  const Icon(Icons.system_update, color: AppColors.money),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      l10n.updateTitle(release.versionCode),
-                      style: theme.textTheme.titleMedium,
-                    ),
-                  ),
-                ],
+              TextButton(
+                onPressed: () =>
+                    ref.read(dismissedUpdateProvider.notifier).dismiss(release.versionCode),
+                child: Text(l10n.updateLater),
               ),
-              if (release.notes != null && release.notes!.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                Text(release.notes!, style: theme.textTheme.bodySmall),
-              ],
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  TextButton(
-                    onPressed: () => ref
-                        .read(dismissedUpdateProvider.notifier)
-                        .dismiss(release.versionCode),
-                    child: Text(l10n.updateLater),
-                  ),
-                  const Spacer(),
-                  FilledButton.icon(
-                    style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                    onPressed: () => _install(context, release),
-                    icon: const Icon(Icons.download),
-                    label: Text(l10n.updateInstall),
-                  ),
-                ],
+              TextButton(
+                onPressed: () => _install(context, release),
+                child: Text(l10n.updateInstall),
               ),
             ],
           ),
-        ),
+        ],
       ),
     );
   }

@@ -20,6 +20,11 @@ int levelForXp(int xp) {
   return math.max(level, 1);
 }
 
+/// True when a known level went up. The first value received is not an
+/// achievement: the app has just started.
+bool isLevelUp({required int? previousLevel, required int nextLevel}) =>
+    previousLevel != null && nextLevel > previousLevel;
+
 /// Progress inside the current level, for the XP bar.
 class LevelProgress {
   const LevelProgress({
@@ -42,6 +47,8 @@ class LevelProgress {
   final int level;
   final int xpIntoLevel;
   final int xpForNextLevel;
+
+  int get xpLeft => xpForNextLevel - xpIntoLevel;
 
   /// 0.0 → 1.0
   double get ratio =>

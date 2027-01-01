@@ -108,7 +108,7 @@ jobs:
         if: inputs.mode == 'dry-run'
         run: |
           set -o pipefail
-          supabase db push --dry-run 2>&1 | tee dry-run.log
+          supabase db push --linked --dry-run 2>&1 | tee dry-run.log
           # Surface the pending migrations as annotations (readable without the raw log).
           grep -oE '[0-9]{14}_[A-Za-z0-9_]+\.sql' dry-run.log | sort -u | while read -r f; do
             echo "::notice::Pending migration: $f"
@@ -259,7 +259,8 @@ jobs:
         if: inputs.mode == 'apply'
         run: |
           set -o pipefail
-          supabase db push 2>&1 | tee push.log
+          # The CLI cannot ask here: choosing the mode "apply" is the confirmation.
+          supabase db push --linked --yes 2>&1 | tee push.log
           grep -oE '[0-9]{14}_[A-Za-z0-9_]+\.sql' push.log | sort -u | while read -r f; do
             echo "::notice::Applied migration: $f"
           done
