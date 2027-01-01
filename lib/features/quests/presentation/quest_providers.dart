@@ -30,8 +30,17 @@ Future<List<QuestLog>> questLogs(Ref ref) async {
 /// Today's progress of every active quest.
 @riverpod
 Future<QuestDay> questDay(Ref ref) async {
-  final quests = await ref.watch(activeQuestsProvider.future);
-  final logs = await ref.watch(questLogsProvider.future);
+  final questsLoading = ref.watch(activeQuestsProvider.future);
+  final logsLoading = ref.watch(questLogsProvider.future);
+  final quests = await questsLoading;
+  final logs = await logsLoading;
   final today = DateTime.now();
   return QuestDay([for (final q in quests) QuestProgress.of(q, logs, today)]);
+}
+
+/// The active sport habit, or null when sport is not followed.
+@riverpod
+Future<DailyQuest?> sportHabit(Ref ref) async {
+  final quests = await ref.watch(activeQuestsProvider.future);
+  return quests.where((q) => q.type == QuestType.sport).firstOrNull;
 }

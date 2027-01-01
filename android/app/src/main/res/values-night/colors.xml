@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="detox_background">#FF111722</color>
+    <color name="detox_accent">#FF5C7CFF</color>
+</resources>

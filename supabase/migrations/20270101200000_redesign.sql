@@ -381,6 +381,64 @@ begin
 end;
 $$;
 
+-- Sport days of the current week, for the group table. Only for players whose
+-- activity the caller may see (see player_activity); the others are left out.
+create function public.sport_week()
+returns table (user_id uuid, sport_days int)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select p.id, count(distinct l.day)::int
+  from public.profiles p
+  left join public.daily_quests q on q.user_id = p.id and q.type = 'sport'
+  left join public.quest_logs l on l.quest_id = q.id and l.done
+    and l.day >= (private.zurich_week_start() at time zone 'Europe/Zurich')::date
+  where auth.uid() is not null
+    and (p.id = auth.uid() or (not p.is_private and p.history_visible))
+  group by p.id;
+$$;
+
+-- Sport done today is worth a line in the feed: one per player and day, gone
+-- when the player unticks it.
+alter table public.feed_events drop constraint feed_events_type_check;
+alter table public.feed_events add constraint feed_events_type_check check (type in (
+  'joined', 'milestone', 'level_up', 'relapse',
+  'pledge', 'badge', 'sos', 'sos_support', 'sos_resolved', 'quests_all_done',
+  'week_winner', 'sport_done'
+));
+
+create function private.on_sport_log()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_was_done boolean := tg_op = 'UPDATE' and old.done;
+begin
+  if new.day <> private.zurich_today() or new.done = v_was_done
+     or not exists (select 1 from public.daily_quests where id = new.quest_id and type = 'sport') then
+    return new;
+  end if;
+  if not new.done then
+    delete from public.feed_events
+    where user_id = new.user_id and type = 'sport_done' and payload ->> 'day' = new.day::text;
+  elsif not exists (
+    select 1 from public.feed_events
+    where user_id = new.user_id and type = 'sport_done' and payload ->> 'day' = new.day::text
+  ) then
+    perform private.push_feed(new.user_id, 'sport_done', jsonb_build_object('day', new.day));
+  end if;
+  return new;
+end;
+$$;
+
+create trigger on_sport_log
+  after insert or update of done on public.quest_logs
+  for each row execute function private.on_sport_log();
+
 -- ---------------------------------------------------------------------------
 -- 4. Notification texts without emojis, in the words of the new app
 -- ---------------------------------------------------------------------------
@@ -489,13 +547,15 @@ revoke all on function
   public.update_relapse(uuid, timestamptz, text, boolean),
   public.delete_relapse(uuid),
   public.set_quest_day(uuid, date, numeric),
-  public.player_activity(uuid)
+  public.player_activity(uuid),
+  public.sport_week()
   from public, anon;
 grant execute on function
   public.add_relapse(uuid, timestamptz, text, boolean),
   public.update_relapse(uuid, timestamptz, text, boolean),
   public.delete_relapse(uuid),
   public.set_quest_day(uuid, date, numeric),
-  public.player_activity(uuid)
+  public.player_activity(uuid),
+  public.sport_week()
   to authenticated;
 revoke all on all functions in schema private from public, anon, authenticated;

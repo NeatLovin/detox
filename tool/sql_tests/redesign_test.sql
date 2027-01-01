@@ -170,6 +170,22 @@ select t5.eq((select j::text like '%note%' or j::text like '%Secret%' or j::text
   'no note, no private addiction');
 select t5.eq(jsonb_array_length((select j -> 'sport_days' from seen)), 1, 'sport days, not the other habits');
 select t5.eq((select count(*) from public.relapses), 0::bigint, 'the relapses table itself stays owner-only');
+-- Sport of the week and its feed line.
+select t5.login('ffffffff-0000-0000-0000-00000000000a');
+select public.log_quest(t5.id('sport'), 30);
+select public.log_quest(t5.id('sport'), 45);
+select t5.eq(t5.feed('ffffffff-0000-0000-0000-00000000000a', 'sport_done'), 1::bigint, 'sport done today is posted once');
+select public.log_quest(t5.id('sport'), 0);
+select t5.eq(t5.feed('ffffffff-0000-0000-0000-00000000000a', 'sport_done'), 0::bigint, 'and removed when unticked');
+select public.log_quest(t5.id('sport'), 30);
+select public.log_quest(t5.id('water'), 8);
+select t5.eq(t5.feed('ffffffff-0000-0000-0000-00000000000a', 'sport_done'), 1::bigint, 'other habits post nothing');
+select t5.login('ffffffff-0000-0000-0000-00000000000b');
+select t5.eq((select sport_days >= 1 from public.sport_week() where user_id = 'ffffffff-0000-0000-0000-00000000000a'), true,
+  'the group sees the sport days of the week');
+select t5.eq((select sport_days from public.sport_week() where user_id = 'ffffffff-0000-0000-0000-00000000000b'), 0, 'one''s own row is always there');
+select t5.eq((select count(*) from public.sport_week() where user_id = 'ffffffff-0000-0000-0000-00000000000c'), 0::bigint,
+  'a private player is left out');
 select t5.fails($$select public.player_activity('ffffffff-0000-0000-0000-00000000000c')$$, 'profile_private', 'a private profile shows nothing');
 select t5.fails($$select public.player_activity(gen_random_uuid())$$, 'player_not_found', 'unknown player');
 update public.profiles set history_visible = false where id = 'ffffffff-0000-0000-0000-00000000000a';

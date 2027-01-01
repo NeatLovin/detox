@@ -2,37 +2,33 @@ import 'package:flutter/material.dart';
 
 import '../../core/errors/error_messages.dart';
 import '../../core/l10n/l10n.dart';
+import '../../core/theme/app_theme.dart';
 
+/// What to do when there is nothing to show yet.
 class EmptyState extends StatelessWidget {
-  const EmptyState({
-    super.key,
-    required this.emoji,
-    required this.message,
-    this.action,
-  });
+  const EmptyState({super.key, required this.message, this.action});
 
-  final String emoji;
   final String message;
   final Widget? action;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(emoji, style: const TextStyle(fontSize: 48)),
-          const SizedBox(height: 12),
-          Text(message, textAlign: TextAlign.center),
-          if (action != null) ...[const SizedBox(height: 16), action!],
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 24),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          message,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: context.colors.muted),
+        ),
+        if (action != null) ...[const SizedBox(height: 16), action!],
+      ],
+    ),
+  );
 }
 
-/// Friendly error with a retry button.
+/// An error and the way to try again.
 class ErrorState extends StatelessWidget {
   const ErrorState({super.key, required this.error, required this.onRetry});
 
@@ -41,11 +37,17 @@ class ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => EmptyState(
-    emoji: '📡',
     message: errorMessage(context.l10n, error),
-    action: OutlinedButton(
-      onPressed: onRetry,
-      child: Text(context.l10n.commonRetry),
-    ),
+    action: OutlinedButton(onPressed: onRetry, child: Text(context.l10n.commonRetry)),
+  );
+}
+
+class LoadingState extends StatelessWidget {
+  const LoadingState({super.key});
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.all(32),
+    child: Center(child: CircularProgressIndicator()),
   );
 }
