@@ -1972,13 +1972,13 @@ abstract class AppLocalizations {
   /// No description provided for @noticeTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Le groupe peut maintenant voir ton suivi'**
+  /// **'Montrer ton suivi au groupe ?'**
   String get noticeTitle;
 
   /// No description provided for @noticeBody.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque joueur a une page avec son calendrier et ses tendances. Choisis si tu montres les tiens.'**
+  /// **'Chaque joueur a maintenant une page avec son calendrier et ses tendances. Rien n’est visible tant que tu n’as pas choisi.'**
   String get noticeBody;
 
   /// No description provided for @noticeVisibleTitle.

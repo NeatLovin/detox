@@ -1339,11 +1339,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get archiveConfirm => 'Archiver';
 
   @override
-  String get noticeTitle => 'Le groupe peut maintenant voir ton suivi';
+  String get noticeTitle => 'Montrer ton suivi au groupe ?';
 
   @override
   String get noticeBody =>
-      'Chaque joueur a une page avec son calendrier et ses tendances. Choisis si tu montres les tiens.';
+      'Chaque joueur a maintenant une page avec son calendrier et ses tendances. Rien n’est visible tant que tu n’as pas choisi.';
 
   @override
   String get noticeVisibleTitle => 'Ce que les autres verront';
