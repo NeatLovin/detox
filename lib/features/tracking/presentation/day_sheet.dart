@@ -105,6 +105,10 @@ class _DaySheetState extends ConsumerState<DaySheet> {
     final isToday = widget.day == ref.watch(todayProvider);
     final addictions = ref.watch(myAddictionsProvider).value ?? const <Addiction>[];
     final labels = {for (final a in addictions) a.id: a.label};
+    final archived = {
+      for (final a in addictions)
+        if (a.isArchived) a.id,
+    };
     final relapses = [
       for (final r in ref.watch(myRelapsesProvider).value ?? const <Relapse>[])
         if (dayKey(r.occurredAt) == key) r,
@@ -135,7 +139,10 @@ class _DaySheetState extends ConsumerState<DaySheet> {
             label: l10n.dayRelapse(labels[r.addictionId] ?? '', formatTime(r.occurredAt)),
             detail: r.note,
             leading: DotMark(color: c.relapse),
-            onTap: () => Navigator.of(context).pop(_EditRelapse(r)),
+            // An archived addiction is history: nothing to recompute.
+            onTap: archived.contains(r.addictionId)
+                ? null
+                : () => Navigator.of(context).pop(_EditRelapse(r)),
           ),
         for (final e in cravings)
           LinkRow(
